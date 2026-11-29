@@ -49,8 +49,26 @@ function importWorkbook(file=DEFAULT_FILE,out=path.join(ROOT,'dist')){
  unique('论文分区');unique('论文库');
  const publicationCategories=sorted(rows['论文分区'].filter(enabled).map(r=>({id:id(r),title:pair(r,'名称中文','名称英文',true),_order:order(r)})));
  const categoryIds=new Set(publicationCategories.map(c=>c.id));
- const tokens=v=>v.split(/[,，;；\n]/).map(s=>s.trim()).filter(Boolean);
- const publications=sorted(rows['论文库'].filter(enabled).map(r=>{const categories=tokens(text(r,'分区编号')),personIds=tokens(text(r,'关联人员编号'));for(const k of categories)if(!categoryIds.has(k))fail(r,'论文分区不存在或未发布：'+k);for(const k of personIds)if(!allPeopleIds.has(k))fail(r,'关联人员编号不存在：'+k);const featured=text(r,'精选');if(featured&&!['是','否'].includes(featured))fail(r,'精选请填写是或否。');let url=text(r,'DOI或链接');if(url&&!/^https?:\/\//i.test(url)){if(!/^10\.\d{4,9}\/.+/i.test(url))fail(r,'请填写 DOI 或完整 https 链接。');url='https://doi.org/'+url;}if(url){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error();}catch{fail(r,'论文链接无效。');}}return {id:id(r),year:year(r,'年份'),title:pair(r,'标题中文','标题英文',true),authors:text(r,'作者'),journal:text(r,'期刊或出版社'),citation:text(r,'完整引文',true),categories,personIds:personIds.filter(k=>lookup.has(k)),featured:featured==='是',cover:picture(r,'封面图片'),url,abstract:pair(r,'摘要中文','摘要英文'),_order:order(r)};}));
+ const publicationFile=process.env.SITE_PUBLICATIONS_FILE || path.join(ROOT,'content','verified-publications.json');
+ const approved=JSON.parse(fs.readFileSync(publicationFile,'utf8'));
+ if(!Array.isArray(approved))throw Error('已核验论文数据必须为数组。');
+ const paperIds=new Set(), dois=new Set();
+ const publications=approved.map((paper,index)=>{
+  const invalid=()=>{throw Error('已核验论文数据第 '+(index+1)+' 条格式无效。');};
+  if(!paper||typeof paper.id!=='string'||!/^[a-zA-Z0-9_-]+$/.test(paper.id)||paperIds.has(paper.id)||
+    !Number.isInteger(paper.year)||!paper.title?.zh||!paper.title?.en||!paper.authors||!paper.journal||!paper.citation||
+    !Array.isArray(paper.categories)||paper.categories.some(id=>!categoryIds.has(id))||
+    !Array.isArray(paper.personIds)||!paper.personIds.length||paper.personIds.some(id=>!allPeopleIds.has(id)))invalid();
+  if(paper.doi&&(!/^10\.\d{4,9}\/\S+$/i.test(paper.doi)||dois.has(paper.doi.toLowerCase())))invalid();
+  try{const url=new URL(paper.url);if(!['http:','https:'].includes(url.protocol)||url.username||url.password)invalid();}catch{invalid();}
+  const cover=paper.cover||'';
+  if(cover&&(!/^assets\/[a-z0-9/_-]+\.(png|jpe?g|webp|gif|svg)$/i.test(cover)||!fs.existsSync(path.join(out,cover))))invalid();
+  paperIds.add(paper.id);
+  if(paper.doi)dois.add(paper.doi.toLowerCase());
+  return {id:paper.id,year:paper.year,title:{zh:paper.title.zh,en:paper.title.en},authors:paper.authors,journal:paper.journal,
+   doi:paper.doi||'',citation:paper.citation,personIds:paper.personIds.filter(id=>lookup.has(id)),categories:paper.categories,
+   featured:paper.featured===true,cover,url:paper.url,abstract:{zh:paper.abstract?.zh||'',en:paper.abstract?.en||''},_order:index+1};
+ }).filter(paper=>paper.personIds.length);
  for(const paper of publications)paper.scholarUrl='https://scholar.google.com/scholar?q='+encodeURIComponent('"'+paper.title.en+'"');
  for(const paper of publications)paper.peopleNames=paper.personIds.flatMap(id=>{const p=lookup.get(id);return [p.name.zh,p.name.en];});
  // One publication source feeds both the explorer and each faculty CV.

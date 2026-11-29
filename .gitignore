@@ -12,3 +12,5 @@ Thumbs.db
 !.env.example
 ~$*.xlsx
 content/~$*
+content/local/
+__pycache__/

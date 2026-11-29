@@ -40,7 +40,7 @@ function collect(relative) {
   if (stat.isDirectory()) {
     for (const name of fs.readdirSync(from)) {
       if (relative === 'dist' && ignoredLegacy.has(name)) continue;
-      if (name.startsWith('~$')) continue;
+      if (name.startsWith('~$') || name === '__pycache__' || (relative === 'content' && name === 'local')) continue;
       collect(path.posix.join(relative, name));
     }
   } else if (stat.isFile()) files.push(relative);
