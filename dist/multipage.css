@@ -21,3 +21,33 @@ html[lang=en] .page-heading h1{font-size:43px}html[lang=en] .article-header h1{f
 @media(max-width:1100px) and (min-width:761px){.nav-wrap{flex-wrap:wrap;justify-content:space-between}#navigation{flex:1 0 100%;justify-content:space-between;padding:0 0 15px}.group-leader{grid-template-columns:300px 1fr;gap:35px}}
 @media(max-width:760px){.publication-head{align-items:stretch;flex-direction:column;gap:20px}.publication-search{width:100%}.topic-filters{gap:7px}.topic-filters button{font-size:11px;padding:9px 10px}.publication-selects{display:grid;grid-template-columns:1fr 1fr;gap:14px}.publication-selects label{min-width:0}.publication-selects select{max-width:100%;width:100%}.publication-selects label:nth-child(2){grid-column:1/-1;grid-row:2}.paper-row h3{font-size:18px}.paper-row{gap:15px;padding:23px 0}.paper-thumb{width:65px;height:95px}.paper-journal,.paper-authors{font-size:11px}.journal-directory>div{grid-template-columns:1fr}.group-leader{grid-template-columns:1fr;gap:28px;margin-bottom:45px}.leader-photo{max-width:380px}.group-leader h2{font-size:34px}.leader-role{font-size:14px}.leader-intro{font-size:13px}.member-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}.member-open h3{font-size:22px}.member-open p{font-size:11px}.member-photo{aspect-ratio:3/4}.member-open>span{font-size:11px}.member-panel{padding:23px 20px}.member-panel-heading h3{font-size:20px}.member-panel li{font-size:12px}.member-panel>p{font-size:12px}.member-cv-link{font-size:10px}.member-section-heading h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.member-photo img{transition:none}}
+.submitted-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem;margin:2rem 0}
+.submitted-gallery img{display:block;width:100%;border-radius:4px}
+
+/* Alumni directory */
+.alumni-toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #d5e4e8;padding-bottom:17px}
+.alumni-toolbar h2{margin:0 auto 0 0;font-size:29px;font-weight:500}
+.alumni-toolbar label,.alumni-count{color:#456777;font-size:.84rem}
+.alumni-toolbar input{width:min(100%,255px);border:1px solid #b2cbd3;background:#fff;color:#103b4c;padding:10px 12px;border-radius:4px;font:inherit}
+.alumni-count{margin:16px 0 20px}
+.alumni-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.alumni-card{min-width:0;padding:19px;background:#fff;border:1px solid #d5e4e8;border-top:3px solid #248197;scroll-margin-top:88px;overflow-wrap:anywhere}
+.alumni-card:target{outline:2px solid #248197;outline-offset:3px}
+.alumni-card-top{display:flex;gap:16px;align-items:flex-start}
+.alumni-card-top>div{min-width:0}
+.alumni-portrait{width:clamp(60px,8vw,96px);height:auto;aspect-ratio:4/5;object-fit:cover;background:#e6eef0}
+.alumni-card h3{margin:0 0 7px;color:#123b4d;font-size:1.32rem;font-weight:500}
+.alumni-degree,.alumni-employer{margin:3px 0;color:#3c6171;font-size:.9rem;line-height:1.55}
+.alumni-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:15px 0 0;padding-top:12px;border-top:1px solid #dce9ec}
+.alumni-facts dt{font-size:.74rem;color:#4d6c79}
+.alumni-facts dd{margin:3px 0 0;color:#143a4a;font-size:.9rem}
+.alumni-details{margin-top:14px;font-size:.88rem;color:#365c6d}
+.alumni-details summary{width:fit-content;color:#126d81;cursor:pointer;font-weight:600}
+.alumni-details section{margin-top:13px;padding-top:10px;border-top:1px solid #dce9ec}
+.alumni-details h4{margin:0 0 6px;font-size:.85rem;color:#173d50}
+.alumni-details p{margin:0;white-space:pre-line;line-height:1.65}
+.alumni-details ul{margin:0;padding-left:1rem;line-height:1.65}
+.alumni-links{display:flex;flex-wrap:wrap;gap:10px}
+.alumni-toolbar input:focus-visible,.alumni-details summary:focus-visible{outline:2px solid #0c758b;outline-offset:3px}
+@media(max-width:950px){.alumni-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.alumni-grid{grid-template-columns:1fr}.alumni-toolbar label{flex-basis:100%}.alumni-toolbar input{width:100%}.alumni-card{padding:16px}}

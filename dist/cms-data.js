@@ -4409,9 +4409,19 @@ window.SITE_CMS = {
       "projects": [],
       "awards": [],
       "_order": 270,
-      "websites": [],
-      "phone": "",
-      "email": ""
+      "teamEntry": "",
+      "teamExit": "",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [],
+      "websites": []
     },
     {
       "id": "demo-alumni-02",
@@ -4447,9 +4457,19 @@ window.SITE_CMS = {
       "projects": [],
       "awards": [],
       "_order": 280,
-      "websites": [],
-      "phone": "",
-      "email": ""
+      "teamEntry": "",
+      "teamExit": "",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [],
+      "websites": []
     }
   ],
   "news": [

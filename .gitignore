@@ -1,5 +1,8 @@
 node_modules/
 .wrangler/
+.collection-local/
+.dev.vars
+.dev.vars.*
 *.zip
 *.tar.gz
 .DS_Store

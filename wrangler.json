@@ -1,7 +1,10 @@
 {
   "name": "zhulab",
+  "main": "collection/worker.mjs",
   "compatibility_date": "2026-11-10",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/collection/*"]
   }
 }

@@ -5,6 +5,7 @@ const pages=[['index','home','首页'],['about','about','团队概况'],['resear
 for(const id of ['converter','eaf','process','carbon','resources','jets'])pages.push(['research-'+id,'research-detail','科研方向',id]);
 for(const p of cms.faculty)pages.push(['profile-'+p.id,'profile','学术履历',p.id]);
 for(const n of cms.news)pages.push(['news-'+n.id,'article','新闻详情',n.id]);
+pages.push(['news-update','article','新闻详情']);
 // Remove only obsolete generated detail pages after an item is hidden or deleted.
 const wanted=new Set(pages.map(p=>p[0]+'.html'));
 for(const file of fs.readdirSync('dist'))if(/^(profile-|news-)[a-z0-9-]+\.html$/.test(file)&&!wanted.has(file)&&/data-page="(?:profile|article)"/.test(fs.readFileSync('dist/'+file,'utf8')))fs.unlinkSync('dist/'+file);

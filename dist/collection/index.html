@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062d42">
+  <meta name="referrer" content="no-referrer">
+  <title>团队资料收集 · 朱荣院士团队</title>
+  <link rel="stylesheet" href="./collection.css">
+  <script type="module" src="./submit.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="../index.html"><span>北京科技大学</span><strong>朱荣院士团队</strong></a>
+      <a class="header-link" href="../index.html">返回团队官网</a>
+    </div>
+  </header>
+  <main class="form-shell">
+    <div class="headline">
+      <nav class="form-tabs" aria-label="选择收集表">
+        <a href="./index.html?form=contact" data-kind="contact">通讯录收集</a>
+        <a href="./index.html?form=news" data-kind="news">新闻投稿</a>
+      </nav>
+      <h1 id="form-title">团队通讯录收集表</h1>
+      <p id="form-description"></p>
+    </div>
+    <p class="notice" id="connection" role="status" hidden></p>
+    <form class="paper" id="submission">
+      <div id="fields"></div>
+      <fieldset class="photo-field">
+        <legend id="photo-label">近照</legend>
+        <p class="help" id="photo-help"></p>
+        <label class="upload-button" id="picker-label" for="picker">添加照片</label>
+        <input type="file" id="picker" class="visually-hidden" accept="image/*" aria-describedby="photo-help">
+        <div class="photo-grid" id="photos"></div>
+      </fieldset>
+      <div class="form-bottom">
+        <label class="check">
+          <input name="consent" type="checkbox" value="yes" required>
+          <span id="consent-label"></span>
+        </label>
+        <p class="notice" id="form-message" role="status" hidden></p>
+        <button class="primary" id="submit-button" type="submit" disabled>提交表单</button>
+      </div>
+    </form>
+    <section class="paper receipt" id="receipt" hidden tabindex="-1">
+      <p class="overline">提交成功</p>
+      <h2>已收到你的资料</h2>
+      <p>提交编号</p>
+      <output id="receipt-id"></output>
+      <a class="secondary" href="./index.html" id="restart">继续填写</a>
+    </section>
+  </main>
+</body>
+</html>

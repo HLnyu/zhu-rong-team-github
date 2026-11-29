@@ -1,22 +1,44 @@
-name: Deploy website to GitHub Pages
+name: Check website (optional GitHub Pages deploy)
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      deploy_pages:
+        description: 'Publish to GitHub Pages (enable Pages in repository settings first)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: website-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  check:
+    name: Build and check website
     runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Build static pages from Excel
+        run: node build-pages.cjs
+      - name: Check content and page links
+        run: node scripts/check-catalog.cjs
+
+  deploy:
+    name: Publish to GitHub Pages (manual opt-in)
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

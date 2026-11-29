@@ -1,5 +1,9 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),data=JSON.parse(fs.readFileSync(path.join(root,'dist/cms-data.json'))),catalog=require('../dist/catalog.js'),p=data.publications;
+const root=path.resolve(__dirname,'..'),data=JSON.parse(fs.readFileSync(path.join(root,'dist/cms-data.json'))),p=data.publications;
+const catalogModule={exports:{}};
+const catalogScript=vm.compileFunction(fs.readFileSync(path.join(root,'dist/catalog.js'),'utf8'),['module'],{filename:'catalog.js'});
+catalogScript(catalogModule);
+const catalog=catalogModule.exports;
 assert.equal(data.publicationCategories.length,6);assert(p.length>=18);
 assert.deepEqual(catalog.filter(p,{q:'CO2'}).map(p=>p.id),catalog.filter(p,{q:'CO₂'}).map(p=>p.id));assert(catalog.filter(p,{q:'CO2'}).length>0);
 assert(catalog.filter(p,{q:'Steel Research International',year:2014}).every(p=>p.year===2014&&p.journal==='Steel Research International'));

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062d42">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>收集管理 · 朱荣院士团队</title>
+  <link rel="stylesheet" href="./collection.css">
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="../index.html"><span>北京科技大学</span><strong>朱荣院士团队</strong></a>
+      <a class="header-link" href="../index.html">返回团队官网</a>
+    </div>
+  </header>
+  <main class="admin-shell">
+    <div class="headline"><h1>收集管理</h1><p>在这里查看通讯录、审核新闻和下载收集二维码。</p></div>
+    <p class="notice" id="service-message" role="status" hidden></p>
+    <form class="paper login" id="login">
+      <h2>管理员入口</h2>
+      <label class="field">访问密钥<input type="password" name="token" required autocomplete="current-password"></label>
+      <button class="primary" type="submit">进入管理</button>
+    </form>
+    <section class="paper workspace" id="workspace" hidden>
+      <div class="toolbar">
+        <nav class="form-tabs" aria-label="选择管理表格">
+          <button type="button" data-kind="contact" aria-pressed="true">通讯录</button>
+          <button type="button" data-kind="news" aria-pressed="false">新闻投稿</button>
+        </nav>
+        <div class="actions">
+          <button class="secondary" type="button" id="show-qr">分享二维码</button>
+          <button class="secondary" type="button" id="export">导出 CSV</button>
+          <button class="plain" type="button" id="logout">退出</button>
+        </div>
+      </div>
+      <form class="filter-bar" id="filters">
+        <label class="field">搜索<input type="search" name="q" id="search" placeholder="姓名、年级、工作单位或电话"></label>
+        <label class="field">状态<select name="status" id="status-filter"></select></label>
+        <button class="primary" type="submit">查询</button>
+      </form>
+      <div class="table-scroll" tabindex="0" aria-label="收集记录">
+        <table>
+          <caption class="visually-hidden" id="records-caption">通讯录</caption>
+          <thead><tr id="table-head"></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="results" role="status"></span>
+        <button class="secondary" type="button" id="more" hidden>加载更多</button>
+      </div>
+    </section>
+  </main>
+  <dialog class="collection-dialog review-dialog" id="review">
+    <div class="dialog-head">
+      <div><h2 id="review-title">查看资料</h2><p id="review-meta"></p></div>
+      <button class="plain" type="button" data-close="review">关闭</button>
+    </div>
+    <form id="review-form">
+      <div id="review-fields"></div>
+      <div id="review-photos" class="photo-grid"></div>
+      <p class="notice" id="recognition-message" role="status" hidden></p>
+      <div id="recognition-actions" class="actions" hidden>
+        <button class="secondary" type="button" id="recognize">识别选中的海报</button>
+      </div>
+      <p class="notice" id="review-message" role="status" hidden></p>
+      <div class="actions" id="review-actions"></div>
+    </form>
+  </dialog>
+  <dialog class="collection-dialog qr-dialog" id="qr">
+    <div class="dialog-head"><h2 id="qr-title">分享二维码</h2><button class="plain" type="button" data-close="qr">关闭</button></div>
+    <canvas id="qr-image" aria-label="手机扫码进入收集表"></canvas>
+    <p class="help" id="qr-note"></p>
+    <label class="field">表单链接<input id="qr-url" readonly></label>
+    <div class="actions"><a class="primary" id="qr-download" download>下载二维码</a><a class="secondary" id="open-form" target="_blank" rel="noopener">打开表单</a></div>
+  </dialog>
+</body>
+</html>

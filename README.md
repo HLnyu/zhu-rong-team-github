@@ -52,6 +52,16 @@
 
 ## 用Excel维护网站内容
 
+### 毕业生资料
+
+在 `人员` 表中用稳定编号录入毕业生。`职称或培养层次中文／英文` 填学位，`任职中文／英文` 填工作单位。`照片`、`简介` 和 `个人主页链接` 沿用现有字段。可在第 3 行表头 `联系电话` 右侧追加以下字段：
+
+`进入团队时间`、`离开团队时间`、`导师姓名中文`、`导师姓名英文`、`副导师姓名中文`、`副导师姓名英文`、`教育经历中文`、`教育经历英文`、`工作经历中文`、`工作经历英文`。
+
+进入、离开团队支持 `YYYY` 或 `YYYY-MM`。教育与工作经历在单元格中逐行录入，中英文逐行对应。毕业生卡片只展示已填写的字段。首条正式毕业生发布后，毕业生页自动使用实际名录。论文关联继续使用论文库的「关联人员编号」。完整采集表单独保管，毕业生职务、电话、邮箱和微信号留在内部台账。
+
+
+
 日常修改的唯一入口是 **content/网站内容管理.xlsx**。不要编辑生成的 `dist/cms-data.js` 或 `dist/cms-data.json`。
 
 | 工作表 | 可以修改什么 |
@@ -83,11 +93,11 @@
 
 1. 创建 GitHub 仓库，默认分支使用 main。
 2. 将本文件夹里面的全部文件和目录上传到仓库根目录，包括 .github、dist、build-pages.cjs 和 package.json。不要只上传 ZIP，也不要额外套一层项目文件夹。
-3. 打开仓库 Settings → Pages → Build and deployment → Source，选择 GitHub Actions。
-4. 提交文件到 main，内置 .github/workflows/pages.yml 会生成页面并发布 dist。
-5. 在 Actions → Deploy website to GitHub Pages 查看部署结果，或点击 Run workflow 手动部署。实际网址以工作流结果及 Pages 设置为准。
+3. 当前使用 Cloudflare Workers 托管：在 Cloudflare 连接本仓库，并按下方配置构建及部署。无需启用 GitHub Pages。
+4. 提交文件到 main 后，Cloudflare 按其 Git 集成自动部署；GitHub 中的 `.github/workflows/pages.yml` 只进行构建和内容检查。
+5. 在 GitHub Actions 的 **Check website (optional GitHub Pages deploy)** 查看检查结果；Cloudflare 的部署结果在 Cloudflare 项目内查看。
 
-首次启用 GitHub Actions 后，如果先前的提交没有触发发布，手动运行一次工作流即可。网页上传时注意保留 .github/workflows/pages.yml；使用 GitHub Desktop 或 Git 提交整个目录更容易保留完整结构。上传文件后仍需完成第3步的 Pages 设置。
+如果另外需要发布 GitHub Pages，先在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。再到上述工作流点击 **Run workflow**，勾选 **Publish to GitHub Pages**。只有手动勾选时才执行 Pages 配置和发布。若未开启 Pages，直接执行该发布任务会出现 `Get Pages site failed / Not Found`；当前 Cloudflare 部署不依赖这一步。
 
 参考：[GitHub Pages 官方工作流说明](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
 
@@ -121,6 +131,55 @@ npm start
 ```
 
 浏览器打开 http://127.0.0.1:4173。不需要 npm install；dist 中已经包含生成好的页面。
+
+## 团队资料收集
+
+手机表单有「通讯录收集」和「新闻投稿」两个入口。管理员可以在管理页切换表格、搜索记录、预览照片，按表单分别下载二维码。通讯录支持 CSV 导出。历史 Word 模板中的个人资料不随代码交付。
+
+### 本地试用
+
+用 Node.js 24 运行下列命令：
+
+```powershell
+node build-pages.cjs
+node collection/local.mjs
+```
+
+- 手机表单预览：`http://127.0.0.1:4174/collection/index.html?form=contact`
+- 新闻投稿预览：`http://127.0.0.1:4174/collection/index.html?form=news`
+- 管理后台：`http://127.0.0.1:4174/collection/admin.html`
+- 本地管理员密钥会自动生成，保存在 `.collection-local/admin-key.txt`。本地 SQLite 和图片也在该目录，整个目录已排除出 Git 和交付包。用测试资料验证流程。
+- 二维码使用当前网页的正式地址生成。本机预览地址只在本机可用。
+
+### 接入现有 Cloudflare Worker
+
+保留原 GitHub 与 Cloudflare 构建设置。在 Cloudflare 帐号中创建专用的 D1 数据库和私有 R2 桶。将下面的字段合并到仓库根目录的 `wrangler.json`，保留现有 `assets` 与 Worker 名称：
+
+```json
+{
+  "d1_databases": [{
+    "binding": "COLLECTION_DB",
+    "database_name": "zhulab-collection",
+    "database_id": "替换为实际数据库 ID",
+    "migrations_dir": "collection/migrations"
+  }],
+  "r2_buckets": [{
+    "binding": "COLLECTION_FILES",
+    "bucket_name": "zhulab-collection-private"
+  }]
+}
+```
+
+1. 在已登录的 Wrangler 运行 `npx wrangler d1 migrations apply zhulab-collection --remote`，初始化数据库。确认当前帐号与 Worker 一致。
+2. 用 `npx wrangler secret put COLLECTION_ADMIN_TOKEN` 将随机管理员密钥录入 Cloudflare（至少 32 个字符，建议用密码管理器生成 64 位随机十六进制）。保持 R2 私有。
+3. 将配置和代码推送到已连接的 GitHub 仓库，由 Cloudflare 构建发布。在正式域名下打开管理页，使用测试资料验证提交、查看照片、CSV 导出和新闻发布。然后从管理页下载正式二维码。
+
+### 审核与发布
+
+- 通讯录资料、近照和本人选择的官网授权仅在后台查看。班级／年级、职务和联系方式供内部使用。毕业生网站展示仍需单独接入获授权的审核结果。
+- 新闻新稿默认待处理。补齐标题、日期和正文后点「批准发布」，官网首页和新闻栏目会读取该记录。保存已发布新闻的修改时，线上保留已发布版本，点「更新官网」才会覆盖原内容。同一条记录使用固定网址，支持撤下。
+- 海报可以先直接投稿，再由管理员识别补齐。启用该功能须为 Worker 配置 Workers AI 绑定 `AI`，并由有权限人员在 Cloudflare 接受模型条款。识别结果填入编辑窗口的空白字段，仍需管理员核对并补齐正文。
+- 静态预览和 GitHub Pages 支持原 Excel 生成的官网内容。收集、后台和动态新闻由 Cloudflare Worker 提供。绑定尚未配置时，原站可正常浏览。
 
 ## 目录结构
 
