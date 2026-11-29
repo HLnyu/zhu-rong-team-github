@@ -4,7 +4,7 @@ const academicPeople = () => allMembers().filter(person => !person.demo);
 const academicPerson = id => academicPeople().find(person => person.id === id);
 const academicHref = person => profiles.some(p => p.id === person.id)
   ? `profile-${encodeURIComponent(person.id)}.html`
-  : `member.html?id=${encodeURIComponent(person.id)}`;
+  : `member-${encodeURIComponent(person.id)}.html`;
 const academicPersonLink = person => `<a href="${academicHref(person)}">${copy(person.name)}</a>`;
 const academicLinks = ids => [...new Set(ids)].map(academicPerson).filter(Boolean).map(academicPersonLink).join(' · ');
 const academicGroup = person => profiles.includes(person) ? 'people' : person.group === '学生' ? 'students' : person.group === '毕业生' ? 'alumni' : 'staff';
@@ -139,7 +139,7 @@ function archiveProfileRecords(person) {
 }
 
 function renderAcademicMember() {
-  const person = academicPerson(academicQuery.get('id'));
+  const person = academicPerson(itemId || academicQuery.get('id'));
   if (!person) return titleBlock('ACADEMIC PROFILE','未找到成员','Member not found') + peopleNav() + `<section class="section page-body"><a href="people.html">${t('浏览人员队伍','Browse team members')}</a></section>`;
   const milestones = [[person.entryYear || person.teamEntry,t('加入团队 / 入学','Joined / enrolled')],[person.graduationYear,t('毕业','Graduated')],[person.teamExit,t('离开团队','Left the team')]].filter(([year]) => year);
   const sections = [[t('教育经历','Education'),person.education],[t('工作经历','Work experience'),person.workExperience],[t('研究兴趣','Research interests'),person.fields],[t('教育与工作经历','Education & appointments'),person.experience]];

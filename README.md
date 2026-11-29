@@ -4,9 +4,11 @@
 
 ## 学术档案与论文维护
 
+本机统一维护目录为 `D:/Steelmaking/团队论文库`。69 位学生各有固定主页 `member-student-001.html` 等，按稳定人员编号自动关联已核验论文。没有关联成果时显示待补录。
+
 在网站导航选择「学术档案」，可进入论文库、专利库、人物合作树和六个科研方向的时间轴。导师、在读学生与毕业生的档案都从同一份已核验论文数据生成。
 
-新闻、人员、专利和研究板块继续由 `content/网站内容管理.xlsx` 管理。论文入库使用本地 `content/local/团队论文库.xlsx`，公开构建读取 `content/verified-publications.json`。表格和待核验记录留在本机。维护流程见 [论文库维护说明](scripts/paper-workflow/维护说明.md)。
+新闻、人员、专利和研究板块继续由 `content/网站内容管理.xlsx` 管理。论文入库使用本地 `../团队论文库/团队论文库.xlsx`，公开构建读取 `content/verified-publications.json`。表格和待核验记录留在本机。维护流程见 [论文库维护说明](scripts/paper-workflow/维护说明.md)。
 
 ## 最新展示与英文更新
 

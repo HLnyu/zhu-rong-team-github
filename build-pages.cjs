@@ -4,11 +4,12 @@ const cms=importWorkbook(process.env.SITE_CMS_WORKBOOK||undefined);
 const pages=[['index','home','首页'],['about','about','团队概况'],['research','research','科研方向'],['news','news','新闻动态'],['people','people','导师'],['students','students','学生'],['staff','staff','实验室工作人员'],['alumni','alumni','毕业生'],['publications','publications','论文与著作'],['archive','archive','学术档案'],['member','member','个人学术主页'],['results','results','科研成果'],['awards','awards','科研奖项'],['platforms','platforms','实验平台'],['contact','contact','联系与加入']];
 for(const id of ['converter','eaf','process','carbon','resources','jets'])pages.push(['research-'+id,'research-detail','科研方向',id]);
 for(const p of cms.faculty)pages.push(['profile-'+p.id,'profile','学术履历',p.id]);
+for(const person of [...cms.students,...cms.alumni,...cms.staff].filter(person=>!person.demo))pages.push(['member-'+person.id,'member',person.name.zh+' · 学术主页',person.id]);
 for(const n of cms.news)pages.push(['news-'+n.id,'article','新闻详情',n.id]);
 pages.push(['news-update','article','新闻详情']);
 // Remove only obsolete generated detail pages after an item is hidden or deleted.
 const wanted=new Set(pages.map(p=>p[0]+'.html'));
-for(const file of fs.readdirSync('dist'))if(/^(profile-|news-)[a-z0-9-]+\.html$/.test(file)&&!wanted.has(file)&&/data-page="(?:profile|article)"/.test(fs.readFileSync('dist/'+file,'utf8')))fs.unlinkSync('dist/'+file);
+for(const file of fs.readdirSync('dist'))if(/^(profile-|news-|member-)[a-z0-9-]+\.html$/.test(file)&&!wanted.has(file)&&/data-page="(?:profile|article|member)"/.test(fs.readFileSync('dist/'+file,'utf8')))fs.unlinkSync('dist/'+file);
 const link=(href,zh,en)=>`<a href="${href}.html" data-zh="${zh}" data-en="${en}">${zh}</a>`;
 for(const [file,page,title,id='']of pages){
 const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#062d42"><meta name="description" content="北京科技大学朱荣院士团队，绿色低碳炼钢与喷射冶金研究。"><title>${title} · 朱荣院士团队</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="multipage.css"><link rel="stylesheet" href="academic.css"></head><body data-page="${page}" data-id="${id}"><a class="skip" href="#main">跳转到正文 / Skip to content</a>

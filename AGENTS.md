@@ -15,7 +15,7 @@ Before editing, inspect the working tree and compare the delivery folder with it
 
 ## Excel content management
 
-Current publication integration: maintain the verified publication workbook in `content/local/团队论文库.xlsx` and regenerate the public `content/verified-publications.json` with `scripts/paper-workflow/papers.py`. This supersedes the legacy publication sheet as the public paper list. Keep `content/local/` out of Git and delivery exports. Research topic IDs still come from the main workbook. See the paper workflow guide.
+Current publication integration: maintain the verified publication workbook in `../团队论文库/团队论文库.xlsx` and regenerate the public `content/verified-publications.json` with `scripts/paper-workflow/papers.py`. This supersedes the legacy publication sheet as the public paper list. Keep `content/local/` out of Git and delivery exports. Research topic IDs still come from the main workbook. See the paper workflow guide.
 
 The content source is now `content/网站内容管理.xlsx`. News, people, academic entries, research achievements, display metrics, team awards and overview copy must be maintained there. Do not overwrite this workbook by rerunning the initial authoring builder. `dist/cms-data.js` and `dist/cms-data.json` are generated files, not editable sources. `build-pages.cjs` imports and validates the workbook before generating published news and faculty detail pages. English fields may be blank and fall back to Chinese. Draft/hidden rows are excluded from the deployed static output.
 

@@ -17,7 +17,8 @@ from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'dist'
-BOOK = ROOT / 'content' / 'local' / '团队论文库.xlsx'
+LIBRARY = ROOT.parent / '团队论文库'
+BOOK = LIBRARY / '团队论文库.xlsx'
 CATALOG = ROOT / 'content' / 'verified-publications.json'
 FIELDS = ['状态','论文ID','题名','英文题名','年份','作者','期刊或会议','DOI','核验链接','核验成员ID','署名单位证据','冶金主题证据','人工分类','建议分类','检索线索','备注']
 FACULTY_FIELDS = ['成员ID','姓名','英文署名与变体','官方身份来源']
@@ -285,6 +286,14 @@ def build(args):
             env = {**os.environ, 'SITE_PUBLICATIONS_FILE': str(temp.resolve())}
             subprocess.run(['node', 'build-pages.cjs'], cwd=ROOT, env=env, check=True)
         temp.replace(target)
+        if target.resolve() == CATALOG.resolve():
+            LIBRARY.mkdir(exist_ok=True)
+            snapshot = LIBRARY / '已发布论文.json'
+            staging = snapshot.with_suffix('.tmp')
+            shutil.copyfile(target, staging)
+            staging.replace(snapshot)
+            if ROOT.name == 'zhu-rong-team-site':
+                subprocess.run(['node', 'export-github.cjs'], cwd=ROOT, check=True)
     finally:
         temp.unlink(missing_ok=True)
     print(f'官网数据已生成，共 {len(publications)} 篇通过核验的论文。')
