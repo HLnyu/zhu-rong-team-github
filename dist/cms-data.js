@@ -4376,21 +4376,25 @@ window.SITE_CMS = {
   ],
   "alumni": [
     {
-      "id": "demo-alumni-01",
-      "demo": true,
+      "id": "alumni-002",
+      "demo": false,
       "group": "毕业生",
       "name": {
-        "zh": "演示毕业生 A",
-        "en": "Demo alumnus A"
+        "zh": "张艺伯",
+        "en": "Yibo Zhang"
       },
       "role": {
-        "zh": "博士毕业生",
-        "en": "PhD alumnus"
+        "zh": "博士",
+        "en": "Doctoral degree"
       },
-      "photo": "assets/demo-alumni-01.jpg",
+      "photo": "",
       "intro": {
-        "zh": "此卡片仅用于网站布局演示；照片为公开样例人像，不对应团队真实成员。请在人员表中替换为真实资料。",
-        "en": "Layout demonstration only. This stock portrait does not depict a real team member. Replace this row with verified member information."
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "阿里巴巴平头哥半导体",
+        "en": "阿里巴巴平头哥半导体"
       },
       "office": {
         "zh": "",
@@ -4402,15 +4406,129 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": 2020,
-      "graduationYear": 2025,
+      "entryYear": "",
+      "graduationYear": "",
       "papers": [],
       "patents": [],
       "projects": [],
       "awards": [],
-      "_order": 270,
-      "teamEntry": "",
-      "teamExit": "",
+      "_order": 150,
+      "teamEntry": "2014",
+      "teamExit": "2018",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中冶建研院、旷视、阿里",
+          "en": "中冶建研院、旷视、阿里"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-003",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "魏鑫燕",
+        "en": "Xinyan Wei"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "青岛特殊钢铁有限公司",
+        "en": "青岛特殊钢铁有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 160,
+      "teamEntry": "2009",
+      "teamExit": "2012",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "青岛特殊钢铁有限公司",
+          "en": "青岛特殊钢铁有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-004",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "肖绎",
+        "en": "Yi Xiao"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "北京市工程咨询股份有限公司",
+        "en": "北京市工程咨询股份有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 860,
+      "teamEntry": "2011",
+      "teamExit": "2014",
       "advisor": {
         "zh": "",
         "en": ""
@@ -4424,21 +4542,25 @@ window.SITE_CMS = {
       "websites": []
     },
     {
-      "id": "demo-alumni-02",
-      "demo": true,
+      "id": "alumni-005",
+      "demo": false,
       "group": "毕业生",
       "name": {
-        "zh": "演示毕业生 B",
-        "en": "Demo alumna B"
+        "zh": "李桂海",
+        "en": "Guihai Li"
       },
       "role": {
-        "zh": "硕士毕业生",
-        "en": "Master’s alumna"
+        "zh": "学士、硕士、博士",
+        "en": "Bachelor's degree / Master's degree / Doctoral degree"
       },
-      "photo": "assets/demo-alumni-02.jpg",
+      "photo": "",
       "intro": {
-        "zh": "此卡片仅用于网站布局演示；照片为公开样例人像，不对应团队真实成员。请在人员表中替换为真实资料。",
-        "en": "Layout demonstration only. This stock portrait does not depict a real team member. Replace this row with verified member information."
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "北京瑞太智联技术有限公司",
+        "en": "北京瑞太智联技术有限公司"
       },
       "office": {
         "zh": "",
@@ -4450,15 +4572,72 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": 2022,
-      "graduationYear": 2025,
+      "entryYear": "",
+      "graduationYear": "",
       "papers": [],
       "patents": [],
       "projects": [],
       "awards": [],
-      "_order": 280,
-      "teamEntry": "",
-      "teamExit": "",
+      "_order": 870,
+      "teamEntry": "1999",
+      "teamExit": "2012",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "北京金自天正，北京新思维、中冶京诚、太极股份、北京瑞太智联",
+          "en": "北京金自天正，北京新思维、中冶京诚、太极股份、北京瑞太智联"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-006",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "唐逸兴",
+        "en": "Yixing Tang"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "江阴兴澄特种钢铁有限公司",
+        "en": "江阴兴澄特种钢铁有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 880,
+      "teamEntry": "2018",
+      "teamExit": "2021",
       "advisor": {
         "zh": "",
         "en": ""
@@ -4469,6 +4648,2952 @@ window.SITE_CMS = {
       },
       "education": [],
       "workExperience": [],
+      "websites": []
+    },
+    {
+      "id": "alumni-007",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "王云",
+        "en": "Yun Wang"
+      },
+      "role": {
+        "zh": "学士、硕士、博士",
+        "en": "Bachelor's degree / Master's degree / Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中国恩菲工程技术有限公司",
+        "en": "中国恩菲工程技术有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 890,
+      "teamEntry": "2012",
+      "teamExit": "2019",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中国恩菲工程技术有限公司（2019年至今）",
+          "en": "中国恩菲工程技术有限公司（2019年至今）"
+        },
+        {
+          "zh": "中国五矿集团有限公司科技部（2023-2024借调）",
+          "en": "中国五矿集团有限公司科技部（2023-2024借调）"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-008",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "吴学涛",
+        "en": "Xuetao Wu"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中冶赛迪工程技术股份有限公司",
+        "en": "中冶赛迪工程技术股份有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 900,
+      "teamEntry": "2014",
+      "teamExit": "2021",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中冶赛迪工程技术股份有限公司",
+          "en": "中冶赛迪工程技术股份有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-009",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "李博",
+        "en": "Bo Li"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中冶京诚工程技术有限公司",
+        "en": "中冶京诚工程技术有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 910,
+      "teamEntry": "2001",
+      "teamExit": "2004",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中冶京诚工程技术有限公司",
+          "en": "中冶京诚工程技术有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-010",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "田博涵",
+        "en": "Bohan Tian"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "宝山钢铁股份有限公司",
+        "en": "宝山钢铁股份有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 920,
+      "teamEntry": "2017",
+      "teamExit": "2023",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "宝山钢铁股份有限公司",
+          "en": "宝山钢铁股份有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-011",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "刘崇",
+        "en": "Chong Liu"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "河钢材料技术研究院",
+        "en": "河钢材料技术研究院"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 930,
+      "teamEntry": "2015",
+      "teamExit": "2018",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "河钢材料技术研究院、河钢集团石钢公司",
+          "en": "河钢材料技术研究院、河钢集团石钢公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-012",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "董建锋",
+        "en": "Jianfeng Dong"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "马鞍山钢铁股份有限公司",
+        "en": "马鞍山钢铁股份有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 940,
+      "teamEntry": "2017",
+      "teamExit": "2024",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "马鞍山钢铁股份有限公司",
+          "en": "马鞍山钢铁股份有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-013",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "张官祥",
+        "en": "Guanxiang Zhang"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "施耐德电气（中国）有限公司",
+        "en": "施耐德电气（中国）有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 950,
+      "teamEntry": "2017",
+      "teamExit": "2020",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中国恩菲工程技术有限公司、施耐德电气（中国）有限公司",
+          "en": "中国恩菲工程技术有限公司、施耐德电气（中国）有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-014",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "朱青德",
+        "en": "Qingde Zhu"
+      },
+      "role": {
+        "zh": "学士、硕士",
+        "en": "Bachelor's degree / Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "酒钢集团宏兴钢铁股份有限公司",
+        "en": "酒钢集团宏兴钢铁股份有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 960,
+      "teamEntry": "2022",
+      "teamExit": "2025",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "酒钢集团宏兴钢铁股份有限公司",
+          "en": "酒钢集团宏兴钢铁股份有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-015",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "李国丰",
+        "en": "Guofeng Li"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "天津喆丰公司",
+        "en": "天津喆丰公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 970,
+      "teamEntry": "2006",
+      "teamExit": "2020",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "天津钢管，北京荣诚，天津喆丰",
+          "en": "天津钢管，北京荣诚，天津喆丰"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-016",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "林腾昌",
+        "en": "Tengchang Lin"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "assets/people/alumni-016.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "钢铁研究总院有限公司",
+        "en": "钢铁研究总院有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 980,
+      "teamEntry": "2008",
+      "teamExit": "2014",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "钢铁研究总院有限公司",
+          "en": "钢铁研究总院有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-017",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "逯志方",
+        "en": "Zhifang Lu"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "assets/people/alumni-017.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中国铁建重工集团股份有限公司",
+        "en": "中国铁建重工集团股份有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 990,
+      "teamEntry": "2010",
+      "teamExit": "2013",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "邢台钢铁有限责任公司、中国铁建重工集团股份有限公司",
+          "en": "邢台钢铁有限责任公司、中国铁建重工集团股份有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-018",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "杨岩",
+        "en": "Yan Yang"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中国航天科技集团",
+        "en": "中国航天科技集团"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1000,
+      "teamEntry": "2014",
+      "teamExit": "2017",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "北京航天动力研究所，航天推进技术研究院",
+          "en": "北京航天动力研究所，航天推进技术研究院"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-019",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "张庆南",
+        "en": "Qingnan Zhang"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "assets/people/alumni-019.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "北京航空材料研究院",
+        "en": "北京航空材料研究院"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1010,
+      "teamEntry": "2018",
+      "teamExit": "2023",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "2023-至今 北京航空材料研究院",
+          "en": "2023-至今 北京航空材料研究院"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-020",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "陈其洲",
+        "en": "Qizhou Chen"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "北京市委组织部",
+        "en": "北京市委组织部"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1020,
+      "teamEntry": "2015",
+      "teamExit": "2018",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "房山区政府，市人才局、市委组织部",
+          "en": "房山区政府，市人才局、市委组织部"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-021",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "武文合",
+        "en": "Wenhe Wu"
+      },
+      "role": {
+        "zh": "学士、博士",
+        "en": "Bachelor's degree / Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "上海大学",
+        "en": "上海大学"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1030,
+      "teamEntry": "2015",
+      "teamExit": "2022",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "上海大学",
+          "en": "上海大学"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-022",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "姚柳洁",
+        "en": "Liujie Yao"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "首钢技术研究院",
+        "en": "首钢技术研究院"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1040,
+      "teamEntry": "2015",
+      "teamExit": "2021",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "首钢技术研究院",
+          "en": "首钢技术研究院"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-023",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "石立光",
+        "en": "Liguang Shi"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "河南省宏达炉业有限公司",
+        "en": "河南省宏达炉业有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1050,
+      "teamEntry": "2007",
+      "teamExit": "2009",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "1996～2018,河南安阳钢铁集团公司，",
+          "en": "1996～2018,河南安阳钢铁集团公司，"
+        },
+        {
+          "zh": "2018～至今，河南省宏达炉业有限公司",
+          "en": "2018～至今，河南省宏达炉业有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-024",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "韩宝臣",
+        "en": "Baochen Han"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "河北科技大学",
+        "en": "河北科技大学"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1060,
+      "teamEntry": "2017-09",
+      "teamExit": "2021-01",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "河北科技大学",
+          "en": "河北科技大学"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-025",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "胡绍岩",
+        "en": "Shaoyan Hu"
+      },
+      "role": {
+        "zh": "学士、硕士、博士",
+        "en": "Bachelor's degree / Master's degree / Doctoral degree"
+      },
+      "photo": "assets/people/alumni-025.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "苏州大学",
+        "en": "苏州大学"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1070,
+      "teamEntry": "2013",
+      "teamExit": "2019",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "2019年至今 苏州大学",
+          "en": "2019年至今 苏州大学"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-026",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "焦兵",
+        "en": "Bing Jiao"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "宝信软件",
+        "en": "宝信软件"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1080,
+      "teamEntry": "2002",
+      "teamExit": "2005",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "宝钢股份，宝信软件",
+          "en": "宝钢股份，宝信软件"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-027",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "薛志涛",
+        "en": "Zhitao Xue"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中冶南方工程技术有限公司",
+        "en": "中冶南方工程技术有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1090,
+      "teamEntry": "2020",
+      "teamExit": "2023",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中冶南方工程技术有限公司",
+          "en": "中冶南方工程技术有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-028",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "石绍清",
+        "en": "Shaoqing Shi"
+      },
+      "role": {
+        "zh": "",
+        "en": ""
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1100,
+      "teamEntry": "2006",
+      "teamExit": "2010",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "衡阳钢管，迪策资本",
+          "en": "衡阳钢管，迪策资本"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-029",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "李三三",
+        "en": "Sansan Li"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中冶南方炼钢连铸有限公司",
+        "en": "中冶南方炼钢连铸有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1110,
+      "teamEntry": "2008",
+      "teamExit": "2011",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中冶南方连铸技术工程有限责任公司",
+          "en": "中冶南方连铸技术工程有限责任公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-030",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "樊世亮",
+        "en": "Shiliang Fan"
+      },
+      "role": {
+        "zh": "工程硕士",
+        "en": "Master of Engineering"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "江苏镔鑫钢铁",
+        "en": "江苏镔鑫钢铁"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1120,
+      "teamEntry": "2014",
+      "teamExit": "2017",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "西宁特钢",
+          "en": "西宁特钢"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-031",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "李欣",
+        "en": "Xin Li"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中国科学院过程工程研究所",
+        "en": "中国科学院过程工程研究所"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1130,
+      "teamEntry": "2020",
+      "teamExit": "2024",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "河钢石钢、中国科学院过程工程研究所",
+          "en": "河钢石钢、中国科学院过程工程研究所"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-032",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "杜玉涛",
+        "en": "Yutao Du"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "石钢公司盛嘉公司",
+        "en": "石钢公司盛嘉公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1140,
+      "teamEntry": "2011",
+      "teamExit": "2017",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "石钢公司",
+          "en": "石钢公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-033",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "刘纲",
+        "en": "Gang Liu"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中信泰富能源有限公司",
+        "en": "中信泰富能源有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1150,
+      "teamEntry": "2006",
+      "teamExit": "2017",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中国铁路物资集团有限公司、中共湖北孝昌县、中铁现代物流科技股份有限公司、中信泰富能源有限公司",
+          "en": "中国铁路物资集团有限公司、中共湖北孝昌县、中铁现代物流科技股份有限公司、中信泰富能源有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-034",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "吴恩辉",
+        "en": "Enhui Wu"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "assets/people/alumni-034.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "攀枝花学院",
+        "en": "攀枝花学院"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1160,
+      "teamEntry": "2012",
+      "teamExit": "2016",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "攀枝花学院",
+          "en": "攀枝花学院"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-035",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "任鑫",
+        "en": "Xin Ren"
+      },
+      "role": {
+        "zh": "学士、硕士",
+        "en": "Bachelor's degree / Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "马鞍山钢铁有限公司",
+        "en": "马鞍山钢铁有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1170,
+      "teamEntry": "2019",
+      "teamExit": "2025",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "马鞍山钢铁有限公司",
+          "en": "马鞍山钢铁有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-036",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "罗仁辉",
+        "en": "Renhui Luo"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "assets/people/alumni-036.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "新钢集团",
+        "en": "新钢集团"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1180,
+      "teamEntry": "2012",
+      "teamExit": "",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "新余钢铁集团公司",
+          "en": "新余钢铁集团公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-037",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "牟润",
+        "en": "Run Mou"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1190,
+      "teamEntry": "2022",
+      "teamExit": "2025",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [],
+      "websites": []
+    },
+    {
+      "id": "alumni-038",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "陈圣桢",
+        "en": "Shengzhen Chen"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中天钢铁（南通）有限公司",
+        "en": "中天钢铁（南通）有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1200,
+      "teamEntry": "2019",
+      "teamExit": "2022",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中天钢铁集团",
+          "en": "中天钢铁集团"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-039",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "程钰",
+        "en": "Yu Cheng"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "北京首钢国际工程技术有限公司",
+        "en": "北京首钢国际工程技术有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1210,
+      "teamEntry": "2021",
+      "teamExit": "2024",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "北京首钢国际工程技术有限公司",
+          "en": "北京首钢国际工程技术有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-040",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "周赟",
+        "en": "Yun Zhou"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "assets/people/alumni-040.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "安徽工业大学",
+        "en": "安徽工业大学"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1220,
+      "teamEntry": "2017",
+      "teamExit": "2023",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [
+        {
+          "zh": "2023年6月在北京科技大学获冶金工程博士学位。",
+          "en": "PhD in Metallurgical Engineering, University of Science and Technology Beijing, June 2023."
+        }
+      ],
+      "workExperience": [
+        {
+          "zh": "2023年至今 安徽工业大学冶金工程学院",
+          "en": "2023年至今 安徽工业大学冶金工程学院"
+        }
+      ],
+      "websites": [
+        {
+          "url": "https://yjxy.ahut.edu.cn/info/2839/4480.htm",
+          "label": {
+            "zh": "访问个人主页",
+            "en": "Visit personal website"
+          }
+        }
+      ],
+      "source": "https://yjxy.ahut.edu.cn/info/2839/4480.htm"
+    },
+    {
+      "id": "alumni-041",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "王振宙",
+        "en": "Zhenzhou Wang"
+      },
+      "role": {
+        "zh": "硕士、博士",
+        "en": "Master's degree / Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中国五矿集团",
+        "en": "中国五矿集团"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1230,
+      "teamEntry": "2000",
+      "teamExit": "2007",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中国五矿集团",
+          "en": "中国五矿集团"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-042",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "杨凌志",
+        "en": "Lingzhi Yang"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "assets/people/alumni-042.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中南大学",
+        "en": "中南大学"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1240,
+      "teamEntry": "2008",
+      "teamExit": "2015",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "2015年~至今，中南大学",
+          "en": "2015年~至今，中南大学"
+        }
+      ],
+      "websites": [
+        {
+          "url": "https://faculty.csu.edu.cn/yanglingzhi/zh_CN/index.htm",
+          "label": {
+            "zh": "访问个人主页",
+            "en": "Visit personal website"
+          }
+        }
+      ],
+      "source": "https://faculty.csu.edu.cn/yanglingzhi/zh_CN/index.htm"
+    },
+    {
+      "id": "alumni-044",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "唐天平",
+        "en": "Tianping Tang"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "assets/people/alumni-044.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "有研稀土新材料股份有限公司",
+        "en": "有研稀土新材料股份有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1250,
+      "teamEntry": "2016",
+      "teamExit": "2019",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "有研稀土新材料股份有限公司，京磁材料科技股份有限公司",
+          "en": "有研稀土新材料股份有限公司，京磁材料科技股份有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-045",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "何春来",
+        "en": "Chunlai He"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "assets/people/alumni-045.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "敬业钢铁有限公司",
+        "en": "敬业钢铁有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1260,
+      "teamEntry": "2008",
+      "teamExit": "2011",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "2011-2023 中冶赛迪工程股份有限公司",
+          "en": "2011-2023 中冶赛迪工程股份有限公司"
+        },
+        {
+          "zh": "2023-2025 中国联通钢铁军团",
+          "en": "2023-2025 中国联通钢铁军团"
+        },
+        {
+          "zh": "2025-至今 敬业钢铁有限公司钢后数智赋能",
+          "en": "2025-至今 敬业钢铁有限公司钢后数智赋能"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-046",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "王俊海",
+        "en": "Junhai Wang"
+      },
+      "role": {
+        "zh": "工程硕士",
+        "en": "Master of Engineering"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "山东泰山钢铁",
+        "en": "山东泰山钢铁"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1270,
+      "teamEntry": "2014",
+      "teamExit": "2017",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "山东泰山钢铁集团有限公司",
+          "en": "山东泰山钢铁集团有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-047",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "赵志刚",
+        "en": "Zhigang Zhao"
+      },
+      "role": {
+        "zh": "学士、硕士",
+        "en": "Bachelor's degree / Master's degree"
+      },
+      "photo": "assets/people/alumni-047.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "太钢",
+        "en": "太钢"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1280,
+      "teamEntry": "2012",
+      "teamExit": "2018",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "山西太钢不锈钢股份有限公司技术中心",
+          "en": "山西太钢不锈钢股份有限公司技术中心"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-048",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "张宇航",
+        "en": "Yuhang Zhang"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中冶京诚",
+        "en": "中冶京诚"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1290,
+      "teamEntry": "2020",
+      "teamExit": "2023",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中冶京诚技术研究院",
+          "en": "中冶京诚技术研究院"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-049",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "吕明",
+        "en": "Ming Lv"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "西安建筑科技大学",
+        "en": "西安建筑科技大学"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1300,
+      "teamEntry": "2008",
+      "teamExit": "2014",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "西安建筑科技大学",
+          "en": "西安建筑科技大学"
+        }
+      ],
+      "websites": [
+        {
+          "url": "https://faculty.xauat.edu.cn/lvming/en/index/96723/list/index.htm",
+          "label": {
+            "zh": "访问个人主页",
+            "en": "Visit personal website"
+          }
+        }
+      ],
+      "source": "https://faculty.xauat.edu.cn/lvming/en/index/96723/list/index.htm"
+    },
+    {
+      "id": "alumni-050",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "陈培敦",
+        "en": "Peidun Chen"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "assets/people/alumni-050.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "济南大学",
+        "en": "济南大学"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1310,
+      "teamEntry": "2012",
+      "teamExit": "2016",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "济南大学机械工程学院",
+          "en": "济南大学机械工程学院"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-052",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "庞宗旭",
+        "en": "Zongxu Pang"
+      },
+      "role": {
+        "zh": "学士、硕士",
+        "en": "Bachelor's degree / Master's degree"
+      },
+      "photo": "assets/people/alumni-052.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "鞍山钢铁集团有限公司",
+        "en": "鞍山钢铁集团有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1320,
+      "teamEntry": "2014",
+      "teamExit": "2018",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "鞍钢集团钢铁研究院",
+          "en": "鞍钢集团钢铁研究院"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-053",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "王成杰",
+        "en": "Chengjie Wang"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "河钢石钢",
+        "en": "河钢石钢"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1330,
+      "teamEntry": "2011",
+      "teamExit": "2014",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "邢钢、石钢",
+          "en": "邢钢、石钢"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-054",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "姜娟娟",
+        "en": "Juanjuan Jiang"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "assets/people/alumni-054.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "华北理工大学",
+        "en": "华北理工大学"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1340,
+      "teamEntry": "2017",
+      "teamExit": "2023",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "2023年~至今 华北理工大学",
+          "en": "2023年~至今 华北理工大学"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-055",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "赵瑞敏",
+        "en": "Ruimin Zhao"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "北京中冶设备研究设计总院有限公司",
+        "en": "北京中冶设备研究设计总院有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1350,
+      "teamEntry": "2019",
+      "teamExit": "2022",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "北京中冶设备研究设计总院有限公司",
+          "en": "北京中冶设备研究设计总院有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-056",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "周振华",
+        "en": "Zhenhua Zhou"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中冶南方工程技术有限公司",
+        "en": "中冶南方工程技术有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1360,
+      "teamEntry": "2007",
+      "teamExit": "2010",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "2010年至今，中冶南方工程技术有限公司",
+          "en": "2010年至今，中冶南方工程技术有限公司"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-058",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "李伟峰",
+        "en": "Weifeng Li"
+      },
+      "role": {
+        "zh": "博士",
+        "en": "Doctoral degree"
+      },
+      "photo": "assets/people/alumni-058.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中国重型机械研究院股份公司",
+        "en": "中国重型机械研究院股份公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1370,
+      "teamEntry": "2017",
+      "teamExit": "2021",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "唐山钢铁、中国重型院",
+          "en": "唐山钢铁、中国重型院"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-059",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "李晓强",
+        "en": "Xiaoqiang Li"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "assets/people/alumni-059.webp",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "FMG公司",
+        "en": "FMG公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1380,
+      "teamEntry": "2001",
+      "teamExit": "2005",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "宝钢股份，宝武集团，Mckinsey，FMG",
+          "en": "宝钢股份，宝武集团，Mckinsey，FMG"
+        }
+      ],
+      "websites": []
+    },
+    {
+      "id": "alumni-060",
+      "demo": false,
+      "group": "毕业生",
+      "name": {
+        "zh": "刘艳敏",
+        "en": "Yanmin Liu"
+      },
+      "role": {
+        "zh": "硕士",
+        "en": "Master's degree"
+      },
+      "photo": "",
+      "intro": {
+        "zh": "",
+        "en": ""
+      },
+      "affiliation": {
+        "zh": "中国恩菲工程技术有限公司",
+        "en": "中国恩菲工程技术有限公司"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 1390,
+      "teamEntry": "2000",
+      "teamExit": "2003",
+      "advisor": {
+        "zh": "",
+        "en": ""
+      },
+      "coAdvisor": {
+        "zh": "",
+        "en": ""
+      },
+      "education": [],
+      "workExperience": [
+        {
+          "zh": "中国恩菲工程技术有限公司",
+          "en": "中国恩菲工程技术有限公司"
+        },
+        {
+          "zh": "《中国有色冶金》编辑部",
+          "en": "《中国有色冶金》编辑部"
+        }
+      ],
       "websites": []
     }
   ],
