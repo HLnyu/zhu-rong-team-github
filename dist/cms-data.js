@@ -1,4 +1,4 @@
-// Generated from content/网站内容管理.xlsx. Edit the workbook, not this file.
+// Generated from the website workbooks and verified publications.
 window.SITE_CMS = {
   "faculty": [
     {
@@ -4608,7 +4608,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2014,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -4665,7 +4665,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2009,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -4722,7 +4722,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2011,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -4774,7 +4774,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 1999,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -4831,7 +4831,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2021,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -4883,7 +4883,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2013,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -4944,7 +4944,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2015,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5001,7 +5001,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2001,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5058,7 +5058,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2018,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5115,7 +5115,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2015,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5172,7 +5172,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2019,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5229,7 +5229,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2017,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5286,7 +5286,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2025,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5343,7 +5343,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2006,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5400,7 +5400,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2008,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5457,7 +5457,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2010,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5514,7 +5514,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2014,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5571,7 +5571,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2020,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5628,7 +5628,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2015,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5685,7 +5685,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2012,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5742,7 +5742,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2015,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5799,7 +5799,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2007,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5860,7 +5860,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2017,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5917,7 +5917,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2013,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -5974,7 +5974,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2002,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6031,7 +6031,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2020,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6084,7 +6084,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2006,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6141,7 +6141,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2008,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6198,7 +6198,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2014,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6255,7 +6255,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2020,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6312,7 +6312,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2017,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6369,7 +6369,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2006,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6426,7 +6426,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2012,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6483,7 +6483,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2019,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6540,7 +6540,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2008,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6593,7 +6593,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2022,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6645,7 +6645,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2019,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6702,7 +6702,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2021,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6759,7 +6759,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2017,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6830,7 +6830,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2000,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6887,7 +6887,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2009,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -6953,7 +6953,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2016,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7010,7 +7010,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2008,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7075,7 +7075,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2014,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7132,7 +7132,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2018,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7189,7 +7189,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2020,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7246,7 +7246,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2008,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7312,7 +7312,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2012,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7369,7 +7369,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2011,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7426,7 +7426,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2011,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7483,7 +7483,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2017,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7540,7 +7540,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2019,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7597,7 +7597,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2007,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7654,7 +7654,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2017,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7711,7 +7711,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2005,
       "graduationYear": "",
       "papers": [],
       "patents": [],
@@ -7768,7 +7768,7 @@ window.SITE_CMS = {
         "zh": "",
         "en": ""
       },
-      "entryYear": "",
+      "entryYear": 2000,
       "graduationYear": "",
       "papers": [],
       "patents": [],

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人主页草稿 · 朱荣院士团队</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="people-editor.css">
+  <script src="cms-data.js" defer></script>
+  <script src="people-editor.js" defer></script>
+</head>
+<body class="profile-designer">
+  <header class="designer-header"><a href="people.html">朱荣院士团队</a><a id="designer-back" href="people.html">返回人员名录</a></header>
+  <main class="designer-main">
+    <h1>设计个人主页</h1>
+    <p class="designer-instructions">修改简介、选择版式和栏目顺序。下载草稿后发给网站管理员导入。</p>
+    <div class="designer-workspace">
+      <form id="profile-designer-form" class="designer-panel">
+        <label for="designer-person">成员</label>
+        <select id="designer-person" required></select>
+        <label for="designer-layout">版式</label>
+        <select id="designer-layout">
+          <option value="sidebar">侧栏资料</option>
+          <option value="stacked">顶部资料</option>
+        </select>
+        <fieldset>
+          <legend>栏目顺序</legend>
+          <ol id="designer-order" class="designer-order"></ol>
+        </fieldset>
+        <label for="designer-bio-zh">个人简介（中文）</label>
+        <textarea id="designer-bio-zh" maxlength="1500" rows="5"></textarea>
+        <label for="designer-bio-en">个人简介（英文）</label>
+        <textarea id="designer-bio-en" maxlength="1500" rows="5"></textarea>
+        <button class="designer-submit" type="submit">下载主页草稿</button>
+        <p id="designer-status" aria-live="polite"></p>
+      </form>
+      <section class="designer-panel" aria-labelledby="designer-preview-title">
+        <div class="designer-preview-toolbar"><h2 id="designer-preview-title">主页预览</h2><button id="designer-language" type="button">English</button></div>
+        <div id="designer-preview"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

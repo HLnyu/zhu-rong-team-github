@@ -30,13 +30,16 @@ html[lang=en] .page-heading h1{font-size:43px}html[lang=en] .article-header h1{f
 .alumni-toolbar label,.alumni-count{color:#456777;font-size:.84rem}
 .alumni-toolbar input{width:min(100%,255px);border:1px solid #b2cbd3;background:#fff;color:#103b4c;padding:10px 12px;border-radius:4px;font:inherit}
 .alumni-count{margin:16px 0 20px}
-.alumni-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
-.alumni-card{min-width:0;padding:19px;background:#fff;border:1px solid #d5e4e8;border-top:3px solid #248197;scroll-margin-top:88px;overflow-wrap:anywhere}
+.alumni-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 28px;align-items:start}
+.alumni-card{min-width:0;padding-bottom:18px;border-bottom:1px solid #d5e4e8;scroll-margin-top:88px;overflow-wrap:anywhere}
 .alumni-card:target{outline:2px solid #248197;outline-offset:3px}
-.alumni-card-top{display:flex;gap:16px;align-items:flex-start}
+.alumni-card-top{text-align:center}
 .alumni-card-top>div{min-width:0}
-.alumni-portrait{width:clamp(60px,8vw,96px);height:auto;aspect-ratio:4/5;object-fit:cover;background:#e6eef0}
-.alumni-card h3{margin:0 0 7px;color:#123b4d;font-size:1.32rem;font-weight:500}
+.alumni-portrait-link{max-width:220px;aspect-ratio:4/5;outline-offset:4px}
+.alumni-portrait-link .member-photo{aspect-ratio:4/5}
+.alumni-initial{display:grid;place-items:center;height:100%;background:#edf4f5;color:#4e6975;font-size:clamp(2.5rem,6vw,4rem);font-weight:400}
+.alumni-portrait-link:hover img,.alumni-portrait-link:focus-visible img{transform:scale(1.06)}
+.alumni-card h3{margin:14px 0 7px;color:#123b4d;font-size:1.32rem;font-weight:500}
 .alumni-degree,.alumni-employer{margin:3px 0;color:#3c6171;font-size:.9rem;line-height:1.55}
 .alumni-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:15px 0 0;padding-top:12px;border-top:1px solid #dce9ec}
 .alumni-facts dt{font-size:.74rem;color:#4d6c79}
@@ -49,5 +52,7 @@ html[lang=en] .page-heading h1{font-size:43px}html[lang=en] .article-header h1{f
 .alumni-details ul{margin:0;padding-left:1rem;line-height:1.65}
 .alumni-links{display:flex;flex-wrap:wrap;gap:10px}
 .alumni-toolbar input:focus-visible,.alumni-details summary:focus-visible{outline:2px solid #0c758b;outline-offset:3px}
-@media(max-width:950px){.alumni-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.alumni-grid{grid-template-columns:1fr}.alumni-toolbar label{flex-basis:100%}.alumni-toolbar input{width:100%}.alumni-card{padding:16px}}
+@media(max-width:1050px){.alumni-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.alumni-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:520px){.alumni-toolbar label{flex-basis:100%}.alumni-toolbar input{width:100%}.alumni-facts{grid-template-columns:1fr;gap:7px}}
+@media(max-width:335px){.alumni-grid{grid-template-columns:1fr}}

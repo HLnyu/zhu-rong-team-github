@@ -1,7 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {readXlsx}=require('./read-xlsx.cjs');
 const ROOT=path.resolve(__dirname,'..'),DEFAULT_FILE=path.join(ROOT,'content','网站内容管理.xlsx');
-const alumniColumns=['进入团队时间','离开团队时间','导师姓名中文','导师姓名英文','副导师姓名中文','副导师姓名英文','教育经历中文','教育经历英文','工作经历中文','工作经历英文'];
+const DEFAULT_PEOPLE_FILE=path.join(ROOT,'content','people','人员管理.xlsx');
+const peopleColumns=['进入团队时间','离开团队时间','导师姓名中文','导师姓名英文','副导师姓名中文','副导师姓名英文','教育经历中文','教育经历英文','工作经历中文','工作经历英文','主页布局','主页栏目顺序'];
 const schemas={
  论文分区:['编号','状态','名称中文','名称英文','排序'],
  论文库:['编号','状态','年份','标题中文','标题英文','作者','期刊或出版社','完整引文','分区编号','关联人员编号','精选','封面图片','DOI或链接','摘要中文','摘要英文','排序'],
@@ -14,8 +15,16 @@ const schemas={
  团队概况:['编号','状态','正文中文','正文英文','排序']
 };
 function importWorkbook(file=DEFAULT_FILE,out=path.join(ROOT,'dist')){
- if(!fs.existsSync(file))throw Error('找不到内容管理表：'+file);const sheets=readXlsx(file);const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(ROOT,'dist/content.js'),'utf8')+'\n'+fs.readFileSync(path.join(ROOT,'dist/updates.js'),'utf8')+'\nglobalThis.base={profiles};',context);const base=new Map(context.base.profiles.map(p=>[p.id,JSON.parse(JSON.stringify(p))]));
- const rows={};for(const [name,columns] of Object.entries(schemas)){const sheet=sheets.get(name);if(!sheet)throw Error('缺少工作表：'+name);const header=sheet[2]||[];const fields=name==='人员'?[...columns,...alumniColumns.filter(h=>header.includes(h,columns.length))]:columns;columns.forEach((h,i)=>{if(header[i]!==h)throw Error(`${name} 第3行表头第${i+1}列应为“${h}”，请保留表头。`);});rows[name]=sheet.slice(3).map((cells,index)=>{const row={_row:index+4,_sheet:name};for(const field of fields){const v=cells?.[header.indexOf(field)]??'';if(v&&typeof v==='object'&&v.formula)throw Error(`${name} 第${index+4}行请填写文字或数值，不使用公式。`);row[field]=typeof v==='string'?v.trim():v;}return row;}).filter(r=>fields.some(h=>r[h]!==''));}
+ if(!fs.existsSync(file))throw Error('找不到内容管理表：'+file);const sheets=readXlsx(file);
+ const peopleFile=process.env.SITE_PEOPLE_WORKBOOK || (path.resolve(file)===DEFAULT_FILE || !sheets.has('人员') ? DEFAULT_PEOPLE_FILE : '');
+ if(peopleFile){
+  if(!fs.existsSync(peopleFile))throw Error('找不到人员管理表：'+peopleFile);
+  const peopleSheet=readXlsx(peopleFile).get('人员');
+  if(!peopleSheet)throw Error('人员管理表缺少「人员」工作表。');
+  sheets.set('人员',peopleSheet);
+ }
+ const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(ROOT,'dist/content.js'),'utf8')+'\n'+fs.readFileSync(path.join(ROOT,'dist/updates.js'),'utf8')+'\nglobalThis.base={profiles};',context);const base=new Map(context.base.profiles.map(p=>[p.id,JSON.parse(JSON.stringify(p))]));
+ const rows={};for(const [name,columns] of Object.entries(schemas)){const sheet=sheets.get(name);if(!sheet)throw Error('缺少工作表：'+name);const header=sheet[2]||[];const fields=name==='人员'?[...columns,...peopleColumns.filter(h=>header.includes(h,columns.length))]:columns;columns.forEach((h,i)=>{if(header[i]!==h)throw Error(`${name} 第3行表头第${i+1}列应为“${h}”，请保留表头。`);});rows[name]=sheet.slice(3).map((cells,index)=>{const row={_row:index+4,_sheet:name};for(const field of fields){const v=cells?.[header.indexOf(field)]??'';if(v&&typeof v==='object'&&v.formula)throw Error(`${name} 第${index+4}行请填写文字或数值，不使用公式。`);row[field]=typeof v==='string'?v.trim():v;}return row;}).filter(r=>fields.some(h=>r[h]!==''));}
  const fail=(r,msg)=>{throw Error(`${r._sheet} 第${r._row}行：${msg}`);};
  const text=(r,k,required=false)=>{const v=String(r[k]??'').trim();if(required&&!v)fail(r,`请填写“${k}”。`);return v;};
  const id=(r,k='编号')=>{const v=text(r,k,true);if(!/^[a-z][a-z0-9-]{0,63}$/.test(v))fail(r,`${k}请用小写英文字母开头，仅含字母、数字和短横线，最多64位。`);return v;};
@@ -37,6 +46,16 @@ function importWorkbook(file=DEFAULT_FILE,out=path.join(ROOT,'dist')){
   p.advisor=pair(r,'导师姓名中文','导师姓名英文');p.coAdvisor=pair(r,'副导师姓名中文','副导师姓名英文');
   if(p.coAdvisor.zh==='无')p.coAdvisor={zh:'',en:''};
   p.education=lines(r,'教育经历中文','教育经历英文');p.workExperience=lines(r,'工作经历中文','工作经历英文');
+ }
+ const layout=text(r,'主页布局'), sectionOrder=text(r,'主页栏目顺序');
+ if(layout){
+  if(!['sidebar','stacked'].includes(layout))fail(r,'主页布局请填写 sidebar 或 stacked。');
+  p.profileLayout=layout;
+ }
+ if(sectionOrder){
+  const sections=sectionOrder.split(/[;；,，\s]+/).filter(Boolean);
+  if(sections.length!==3 || new Set(sections).size!==3 || sections.some(s=>!['bio','experience','records'].includes(s)))fail(r,'主页栏目顺序须包含 bio、experience、records，各一次。');
+  p.profileSections=sections;
  }
  return p;}));
  for(const person of people){const r=rows['人员'].find(r=>text(r,'编号')===person.id),urls=text(r,'个人主页链接').split(/\r?\n/).map(s=>s.trim()).filter(Boolean),labels=lines(r,'主页名称中文','主页名称英文');if(labels.length&&labels.length!==urls.length)fail(r,'主页名称与个人主页链接应一行对应一行。');person.websites=urls.map((url,i)=>{try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error();}catch{fail(r,'个人主页链接请填写完整的 http 或 https 地址。');}return {url,label:labels[i]||(person.group==='毕业生'?{zh:'访问个人主页',en:'Visit personal website'}:{zh:'个人主页',en:'Faculty website'})};});person.source=person.websites[0]?.url||person.source;if(person.group==='毕业生')continue;person.phone=text(r,'联系电话');if(person.phone&&!/^[+\d()（）\s-]+$/.test(person.phone))fail(r,'联系电话请填写号码，可含加号、空格、括号或短横线。');person.email=text(r,'电子邮箱');if(person.email&&!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(person.email))fail(r,'电子邮箱格式无效。');}
@@ -74,7 +93,7 @@ function importWorkbook(file=DEFAULT_FILE,out=path.join(ROOT,'dist')){
  // One publication source feeds both the explorer and each faculty CV.
  for(const person of people)person.papers=publications.filter(p=>p.personIds.includes(person.id)).map(p=>({zh:p.citation,en:p.citation,url:p.url||p.scholarUrl}));
  const payload={faculty:people.filter(p=>p.group==='导师'),students:people.filter(p=>p.group==='学生'),staff:people.filter(p=>p.group==='实验室工作人员'),alumni:people.filter(p=>p.group==='毕业生'),news,results,metrics,awards,overview,publicationCategories,publications};
- fs.mkdirSync(out,{recursive:true});const serialized=JSON.stringify(payload,null,2).replace(/</g,'\\u003c');fs.writeFileSync(path.join(out,'cms-data.json'),serialized+'\n');fs.writeFileSync(path.join(out,'cms-data.js'),'// Generated from content/网站内容管理.xlsx. Edit the workbook, not this file.\nwindow.SITE_CMS = '+serialized+';\n');console.log(JSON.stringify({contentWorkbook:path.basename(file),news:news.length,people:people.length,results:results.length}));return payload;
+ fs.mkdirSync(out,{recursive:true});const serialized=JSON.stringify(payload,null,2).replace(/</g,'\\u003c');fs.writeFileSync(path.join(out,'cms-data.json'),serialized+'\n');fs.writeFileSync(path.join(out,'cms-data.js'),'// Generated from the website workbooks and verified publications.\nwindow.SITE_CMS = '+serialized+';\n');console.log(JSON.stringify({contentWorkbook:path.basename(file),peopleWorkbook:path.basename(peopleFile||file),news:news.length,people:people.length,results:results.length}));return payload;
 }
 if(require.main===module){try{const args=process.argv.slice(2);importWorkbook(args[0]?path.resolve(args[0]):undefined,args[1]?path.resolve(args[1]):undefined);}catch(error){console.error('内容管理表校验失败：'+error.message);process.exitCode=1;}}
 module.exports={importWorkbook,schemas};

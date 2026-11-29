@@ -16,11 +16,14 @@ function hash(file) {
 const oldManifestPath = path.join(destination, 'sync-manifest.json');
 if (!sameDirectory && fs.existsSync(oldManifestPath)) {
   const previous = JSON.parse(fs.readFileSync(oldManifestPath, 'utf8'));
-  const workbook = 'content/网站内容管理.xlsx';
-  const recorded = previous.files[workbook];
-  if (recorded && fs.existsSync(path.join(destination, workbook)) && fs.existsSync(path.join(source, workbook)) && hash(path.join(destination, workbook)) !== recorded && hash(path.join(source, workbook)) === recorded) {
-    fs.copyFileSync(path.join(destination, workbook), path.join(source, workbook));
-    console.log('Merged the edited content workbook from the GitHub delivery folder.');
+  for (const workbook of ['content/网站内容管理.xlsx', 'content/people/人员管理.xlsx']) {
+    const recorded = previous.files[workbook];
+    const from = path.join(destination, workbook);
+    const to = path.join(source, workbook);
+    if (recorded && fs.existsSync(from) && fs.existsSync(to) && hash(from) !== recorded && hash(to) === recorded) {
+      fs.copyFileSync(from, to);
+      console.log('Merged the edited workbook from the GitHub delivery folder: ' + workbook);
+    }
   }
   const conflicts = Object.entries(previous.files).filter(([relative, recorded]) => {
     const exported = path.join(destination, relative);
@@ -40,6 +43,7 @@ function collect(relative) {
   if (stat.isDirectory()) {
     for (const name of fs.readdirSync(from)) {
       if (relative === 'dist' && ignoredLegacy.has(name)) continue;
+      if (relative === 'content/people' && !['人员管理.xlsx','维护说明.md','导入个人主页.cmd'].includes(name)) continue;
       if (name.startsWith('~$') || name === '__pycache__' || (relative === 'content' && name === 'local')) continue;
       collect(path.posix.join(relative, name));
     }

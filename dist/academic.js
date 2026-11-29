@@ -138,16 +138,34 @@ function archiveProfileRecords(person) {
   </section>`;
 }
 
+function profileEditorHref(person) {
+  return `people-editor.html?id=${encodeURIComponent(person.id)}`;
+}
+
+function profileLayoutClass(person) {
+  return person.profileLayout==='stacked' ? ' profile-layout-stacked' : '';
+}
+
+function orderedProfileSections(person, defaults, sections) {
+  return (person.profileSections || defaults).map(key=>sections[key]).join('');
+}
+
 function renderAcademicMember() {
   const person = academicPerson(itemId || academicQuery.get('id'));
   if (!person) return titleBlock('ACADEMIC PROFILE','未找到成员','Member not found') + peopleNav() + `<section class="section page-body"><a href="people.html">${t('浏览人员队伍','Browse team members')}</a></section>`;
-  const milestones = [[person.entryYear || person.teamEntry,t('加入团队 / 入学','Joined / enrolled')],[person.graduationYear,t('毕业','Graduated')],[person.teamExit,t('离开团队','Left the team')]].filter(([year]) => year);
-  const sections = [[t('教育经历','Education'),person.education],[t('工作经历','Work experience'),person.workExperience],[t('研究兴趣','Research interests'),person.fields],[t('教育与工作经历','Education & appointments'),person.experience]];
-  return titleBlock('ACADEMIC PROFILE',person.name.zh,person.name.en||person.name.zh,copy(person.role))+peopleNav()+`<section class="section page-body academic-member-layout">
-    <aside>${person.photo ? `<img class="profile-large-photo" src="${escapeHtml(person.photo)}" alt="${copy(person.name)}">` : ''}<p>${copy(person.affiliation)}</p>${facultyWebLinks(person)}<p><a href="${academicGroup(person)}.html">${t('返回人员名录','Back to directory')}</a></p></aside>
-    <article>${person.intro?.zh ? `<p>${copy(person.intro)}</p>` : ''}${milestones.length ? `<h2>${t('团队经历','Team history')}</h2><ol class="academic-mini-timeline">${milestones.map(([year,label]) => `<li><time>${escapeHtml(year)}</time> ${label}</li>`).join('')}</ol>` : ''}
-    ${sections.filter(([,items]) => items?.length).map(([label,items]) => `<section><h3>${label}</h3>${list(items,false)}</section>`).join('')}
-    ${archiveProfileRecords(person)}</article></section>`;
+  const milestones = [[person.entryYear,t('入学','Enrolled')],[person.teamEntry,t('加入团队','Joined the team')],[person.graduationYear,t('毕业','Graduated')],[person.teamExit,t('离开团队','Left the team')]].filter(([year]) => year);
+  const supervision = [[t('导师','Supervisor'),person.advisor],[t('副导师','Co-supervisor'),person.coAdvisor]].filter(([,value])=>value?.zh);
+  const experience = [[t('教育经历','Education'),person.education],[t('工作经历','Work experience'),person.workExperience],[t('研究兴趣','Research interests'),person.fields],[t('教育与工作经历','Education & appointments'),person.experience]];
+  const sections = {
+    bio: person.intro?.zh ? `<section class="member-biography"><h2>${t('个人简介','Biography')}</h2><p>${copy(person.intro)}</p></section>` : '',
+    experience: `${milestones.length ? `<h2>${t('团队经历','Team history')}</h2><ol class="academic-mini-timeline">${milestones.map(([year,label]) => `<li><time>${escapeHtml(year)}</time> ${label}</li>`).join('')}</ol>` : ''}
+      ${supervision.length ? `<dl class="alumni-facts">${supervision.map(([label,value])=>`<div><dt>${label}</dt><dd>${copy(value)}</dd></div>`).join('')}</dl>` : ''}
+      ${experience.filter(([,items]) => items?.length).map(([label,items]) => `<section><h3>${label}</h3>${list(items,false)}</section>`).join('')}`,
+    records: archiveProfileRecords(person)
+  };
+  return titleBlock('ACADEMIC PROFILE',person.name.zh,person.name.en||person.name.zh,copy(person.role))+peopleNav()+`<section class="section page-body academic-member-layout${profileLayoutClass(person)}">
+    <aside>${person.photo ? `<img class="profile-large-photo" src="${escapeHtml(person.photo)}" alt="${copy(person.name)}">` : ''}${person.affiliation?.zh ? `<p>${copy(person.affiliation)}</p>` : ''}${facultyWebLinks(person)}<p><a href="${academicGroup(person)}.html">${t('返回人员名录','Back to directory')}</a></p><p><a class="text-link" href="${profileEditorHref(person)}">${t('设计主页草稿','Design a profile draft')}</a></p></aside>
+    <article>${orderedProfileSections(person,['bio','experience','records'],sections)}</article></section>`;
 }
 
 function renderResearchTimeline(group) {

@@ -20,7 +20,7 @@ function studentGroups(members){const groups=[['博士研究生','Doctoral stude
 function alumniCard(person, papers) {
  const bilingualField=(zh,en,value)=>value?.zh?[t(zh,en),copy(value)]:null;
  const dateField=(zh,en,date)=>date?[t(zh,en),`<time datetime="${date}">${date}</time>`]:null;
- const fields=[dateField('进入团队','Joined the team',person.teamEntry),dateField('离开团队','Left the team',person.teamExit),
+ const fields=[dateField('入学年份','Enrollment year',person.entryYear),dateField('进入团队','Joined the team',person.teamEntry),dateField('离开团队','Left the team',person.teamExit),
   bilingualField('导师','Supervisor',person.advisor),bilingualField('副导师','Co-supervisor',person.coAdvisor)].filter(Boolean);
  const textSection=(zh,en,value)=>value?.zh?`<section><h4>${t(zh,en)}</h4><p>${copy(value)}</p></section>`:'';
  const listSection=(zh,en,items)=>items?.length?`<section><h4>${t(zh,en)}</h4>${list(items,false)}</section>`:'';
@@ -29,8 +29,9 @@ function alumniCard(person, papers) {
   textSection('个人简介','Biography',person.intro)+(links?`<section><h4>${t('个人主页','Personal website')}</h4><div class="alumni-links">${links}</div></section>`:'')+
   (papers.length?`<section><h4>${t('代表论文','Selected publications')}</h4><ul>${papers.slice(0,3).map(p=>`<li><a href="${escapeHtml(paperTarget(p))}" target="_blank" rel="noopener">${copy(p.title)}</a></li>`).join('')}</ul><a class="text-link" href="${memberPaperLink(person.id)}">${t('查看相关论文','View related publications')}</a></section>`:'');
  return `<article class="alumni-card" id="${person.id}" data-alumni="${person.id}">
-  <div class="alumni-card-top">${person.photo?`<img class="alumni-portrait" src="${escapeHtml(person.photo)}" alt="${copy(person.name)}" width="96" height="120" loading="lazy">`:''}
-  <div><h3>${academicPersonLink(person)}</h3><a class="academic-card-link" href="${academicHref(person)}">${t('个人学术主页','Academic profile')}</a>${person.role?.zh?`<p class="alumni-degree">${copy(person.role)}</p>`:''}${person.affiliation?.zh?`<p class="alumni-employer">${copy(person.affiliation)}</p>`:''}</div></div>
+  <div class="alumni-card-top"><a class="faculty-portrait-link alumni-portrait-link" href="${academicHref(person)}" aria-label="${copy(person.name)} · ${t('个人学术主页','Academic profile')}">
+   ${person.photo?`<div class="member-photo"><img class="alumni-portrait" src="${escapeHtml(person.photo)}" alt="" width="240" height="300" loading="lazy"></div>`:`<span class="alumni-initial" aria-hidden="true">${escapeHtml(Array.from(person.name.zh)[0])}</span>`}</a>
+  <div><h3>${academicPersonLink(person)}</h3>${person.role?.zh?`<p class="alumni-degree">${copy(person.role)}</p>`:''}${person.affiliation?.zh?`<p class="alumni-employer">${copy(person.affiliation)}</p>`:''}</div></div>
   ${fields.length?`<dl class="alumni-facts">${fields.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`:''}
   ${details?`<details class="alumni-details"><summary>${t('详细资料','Profile details')}</summary>${details}</details>`:''}
  </article>`;
@@ -40,8 +41,20 @@ function alumniSearchText(person) {
  return [person.name,person.role,person.affiliation,person.advisor,person.coAdvisor]
   .flatMap(field=>[field?.zh,field?.en]).filter(Boolean).join(' ').normalize('NFKC').toLowerCase();
 }
+const alumniNames=new Intl.Collator('zh-CN-u-co-pinyin');
+function alumniDegreeRank(person) {
+ const degree=person.role?.zh||'';
+ if(degree.includes('博士'))return 3;
+ if(degree.includes('硕士'))return 2;
+ if(/学士|本科/.test(degree))return 1;
+ return 0;
+}
+function compareAlumni(a,b) {
+ return (Number(b.entryYear)||0)-(Number(a.entryYear)||0) ||
+  alumniDegreeRank(b)-alumniDegreeRank(a) || alumniNames.compare(a.name.zh,b.name.zh) || a.id.localeCompare(b.id);
+}
 function renderAlumniDirectory(members, label) {
- const people=members.filter(person=>!person.demo).sort((a,b)=>(b.teamExit||'').localeCompare(a.teamExit||''));
+ const people=members.filter(person=>!person.demo).sort(compareAlumni);
  if(!people.length)return '';
  const papers=allPublications();
  return `<div class="alumni-toolbar"><h2>${t(...label)}</h2><label for="alumni-search">${t('搜索毕业生','Search alumni')}</label><input type="search" id="alumni-search" value="${escapeHtml(alumniQuery)}" placeholder="${t('姓名、单位或导师','Name, employer or supervisor')}"></div>

@@ -54,3 +54,7 @@
   .academic-tree li { padding-left: .85rem; }
   .academic-tree li::before { width: .55rem; }
 }
+
+.profile-layout-stacked{grid-template-columns:minmax(0,1fr)}
+.profile-layout-stacked>aside .profile-large-photo{max-width:220px}
+.member-biography p,.profile-introduction .cv-intro{white-space:pre-line}
