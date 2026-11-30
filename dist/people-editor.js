@@ -31,7 +31,7 @@ function renderOrder(focus) {
     for (const [step,label] of [[-1,'上移'],[1,'下移']]) {
       const button = element('button',label);
       button.type = 'button';
-      button.disabled = i+step<0 || i+step>=sections.length;
+      button.disabled = key==='records' || i+step<0 || i+step>=sections.length-1;
       button.setAttribute('aria-label',label+sectionsLabel[key][0]);
       button.addEventListener('click',()=>{
         [sections[i],sections[i+step]]=[sections[i+step],sections[i]];
@@ -93,7 +93,7 @@ function selectMember() {
   introEn.setCustomValidity('');
   member=byId.get(memberInput.value);
   layout.value=member.profileLayout||'sidebar';
-  sections=[...(member.profileSections||(member.group==='导师'?['records','bio','experience']:['bio','experience','records']))];
+  sections=[...(member.profileSections||['bio','experience','records']).filter(key=>key!=='records'),'records'];
   introZh.value=member.intro.zh;
   introEn.value=member.intro.en===member.intro.zh?'':member.intro.en;
   document.getElementById('designer-back').href=memberPath(member);

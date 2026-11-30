@@ -61,7 +61,7 @@ function archivePatents() {
 
 function archiveNav(active) {
   const items = [
-    ['archive','archive.html','档案总览','Archive'], ['publications','publications.html','论文与著作','Papers & books'],
+    ['publications','archive.html','论文时间线','Publication timeline'],
     ['patents','archive.html?view=patents','专利库','Patents'], ['network','archive.html?view=network','人物与合作','People & collaborations'],
     ['research','research.html','科研方向','Research areas']
   ];
@@ -129,13 +129,12 @@ function archiveNetwork(person) {
 function archiveProfileRecords(person) {
   const papers = allPublications().filter(paper => paper.personIds.includes(person.id)).sort((a,b) => (b.year || 0) - (a.year || 0));
   const patents = archivePatents().filter(patent => patent.personIds.includes(person.id));
-  const topics = [...new Set([...papers,...patents].flatMap(record => record.categories))];
-  return `<section class="academic-profile-records" id="academic-records"><h2>${t('学术档案','Academic record')}</h2>
-    <div class="academic-links"><a href="${memberPaperLink(person.id)}">${t('论文库筛选','Filter the paper library')} · ${papers.length}</a><a href="archive.html?view=patents&amp;person=${encodeURIComponent(person.id)}">${t('专利库筛选','Filter the patent library')} · ${patents.length}</a><a href="archive.html?view=network&amp;person=${encodeURIComponent(person.id)}">${t('查看合作树','Open collaboration tree')}</a></div>
-    ${topics.length ? `<h3>${t('成果关联方向','Research linked to this work')}</h3><div class="academic-links">${archiveTopicLinks(topics)}</div>` : ''}
-    <details open><summary>${t('已入库论文与著作','Catalogued papers & books')} · ${papers.length}</summary>${papers.length ? archiveRecordList(papers,archivePaperItem) : `<p>${t('成果待补录。','Records are pending.')}</p>`}</details>
-    <details open><summary>${t('已入库专利','Catalogued patents')} · ${patents.length}</summary>${patents.length ? archiveRecordList(patents,archivePatentLink) : `<p>${t('成果待补录。','Records are pending.')}</p>`}</details>
-  </section>`;
+  return `<section class="academic-profile-records author-academic-records" id="academic-records"><h2>${t('学术档案','Academic record')}</h2>
+    <nav class="author-section-links" aria-label="${t('作者学术记录','Author academic record')}"><a href="#author-papers">${t('论文','Publications')} · ${papers.length}</a><a href="#fingerprint">Fingerprint</a><a href="#network">Network</a></nav>
+    <details id="author-papers" open><summary>${t('论文','Publications')} · ${papers.length}</summary>${papers.length ? publicationYearGroups(papers) : `<p>${t('成果待补录。','Publication records are pending.')}</p>`}</details>
+    <details id="fingerprint" class="author-panel"><summary>Fingerprint <span>${t('研究主题','Research topics')}</span></summary>${authorFingerprint(person,papers)}</details>
+    <details id="network" class="author-panel"><summary>Network <span>${t('合作网络','Collaborations')}</span></summary>${authorNetwork(person,papers)}</details>
+    ${patents.length ? `<details class="author-panel"><summary>${t('专利','Patents')} · ${patents.length}</summary>${archiveRecordList(patents,archivePatentLink)}</details>` : ''}</section>`;
 }
 
 function profileEditorHref(person) {
@@ -147,24 +146,27 @@ function profileLayoutClass(person) {
 }
 
 function orderedProfileSections(person, defaults, sections) {
-  return (person.profileSections || defaults).map(key=>sections[key]).join('');
+  return [...(person.profileSections || defaults).filter(key=>key!=='records'),'records'].map(key=>sections[key]).join('');
 }
 
 function renderAcademicMember() {
   const person = academicPerson(itemId || academicQuery.get('id'));
   if (!person) return titleBlock('ACADEMIC PROFILE','未找到成员','Member not found') + peopleNav() + `<section class="section page-body"><a href="people.html">${t('浏览人员队伍','Browse team members')}</a></section>`;
-  const milestones = [[person.entryYear,t('入学','Enrolled')],[person.teamEntry,t('加入团队','Joined the team')],[person.graduationYear,t('毕业','Graduated')],[person.teamExit,t('离开团队','Left the team')]].filter(([year]) => year);
+  const startYear=String(person.entryYear||person.teamEntry||'').slice(0,4);
+  const endYear=String(person.teamExit||person.graduationYear||'').slice(0,4);
+  const teamPeriod=[startYear,endYear].filter(Boolean).join('–');
+  const teamHistory=[copy(person.role),teamPeriod].filter(Boolean).join(' · ');
   const supervision = [[t('导师','Supervisor'),person.advisor],[t('副导师','Co-supervisor'),person.coAdvisor]].filter(([,value])=>value?.zh);
   const experience = [[t('教育经历','Education'),person.education],[t('工作经历','Work experience'),person.workExperience],[t('研究兴趣','Research interests'),person.fields],[t('教育与工作经历','Education & appointments'),person.experience]];
   const sections = {
-    bio: person.intro?.zh ? `<section class="member-biography"><h2>${t('个人简介','Biography')}</h2><p>${copy(person.intro)}</p></section>` : '',
-    experience: `${milestones.length ? `<h2>${t('团队经历','Team history')}</h2><ol class="academic-mini-timeline">${milestones.map(([year,label]) => `<li><time>${escapeHtml(year)}</time> ${label}</li>`).join('')}</ol>` : ''}
+    bio: `<section class="member-biography" data-profile-field="intro" ${person.intro?.zh?'':'hidden'}><h2>${t('个人简述','Biography')}</h2><p>${copy(person.intro)}</p></section>`,
+    experience: `${teamHistory?`<section class="member-team-history"><h2>${t('团队经历','Team history')}</h2><p>${teamHistory}</p></section>`:''}
       ${supervision.length ? `<dl class="alumni-facts">${supervision.map(([label,value])=>`<div><dt>${label}</dt><dd>${copy(value)}</dd></div>`).join('')}</dl>` : ''}
-      ${experience.filter(([,items]) => items?.length).map(([label,items]) => `<section><h3>${label}</h3>${list(items,false)}</section>`).join('')}`,
+      ${experience.map(([label,items],index) => `<section ${index<2?`data-profile-field="${index===0?'education':'workExperience'}"`:''} ${items?.length?'':'hidden'}><h3>${label}</h3>${items?.length?list(items,false):''}</section>`).join('')}`,
     records: archiveProfileRecords(person)
   };
   return titleBlock('ACADEMIC PROFILE',person.name.zh,person.name.en||person.name.zh,copy(person.role))+peopleNav()+`<section class="section page-body academic-member-layout${profileLayoutClass(person)}">
-    <aside>${person.photo ? `<img class="profile-large-photo" src="${escapeHtml(person.photo)}" alt="${copy(person.name)}">` : ''}${person.affiliation?.zh ? `<p>${copy(person.affiliation)}</p>` : ''}${facultyWebLinks(person)}<p><a href="${academicGroup(person)}.html">${t('返回人员名录','Back to directory')}</a></p><p><a class="text-link" href="${profileEditorHref(person)}">${t('设计主页草稿','Design a profile draft')}</a></p></aside>
+    <aside>${person.photo ? `<img class="profile-large-photo" src="${escapeHtml(person.photo)}" alt="${copy(person.name)}">` : ''}${person.affiliation?.zh ? `<p>${copy(person.affiliation)}</p>` : ''}${facultyWebLinks(person)}<p><a href="${academicGroup(person)}.html">${t('返回人员名录','Back to directory')}</a></p></aside>
     <article>${orderedProfileSections(person,['bio','experience','records'],sections)}</article></section>`;
 }
 
@@ -195,6 +197,7 @@ function renderResearchTimeline(group) {
 }
 
 function renderArchive() {
+  if (publicationTimelineActive()) return renderPublicationExplorer();
   const view = academicQuery.get('view');
   const person = academicPerson(academicQuery.get('person'));
   const paper = allPublications().find(record => record.id === academicQuery.get('paper'));
@@ -220,12 +223,21 @@ function renderArchive() {
       <div class="academic-split"><section><h2>${t('科研方向与发展轨迹','Research areas & timelines')}</h2><div class="academic-tree"><strong>${t('科研方向','Research areas')}</strong><ul>${researchGroups.map(group => {
         const records = allPublications().filter(paper => paper.categories.includes(group.id));
         return `<li><a href="research-${group.id}.html#development">${copy(group.title)}</a><small>${records.length} ${t('项已入库论文与著作','catalogued papers & books')}</small></li>`;
-      }).join('')}</ul></div></section><section><h2>${t('从人物出发','Explore by person')}</h2>${archiveTree()}</section></div>`;
+      }).join('')}</ul></div></section><section><h2>${t('团队成员','Team members')}</h2>${archiveTree()}</section></div>`;
   }
-  return titleBlock('ACADEMIC ARCHIVE','学术档案','Academic archive',t('沿着科研方向、团队成员和共同成果查看团队的研究记录。','Follow the team’s research through topics, people and shared work.')) + archiveNav(view || 'archive') + `<section class="section page-body academic-workspace">${body}</section>`;
+  return titleBlock('ACADEMIC ARCHIVE','学术档案','Academic archive') + archiveNav(view || 'archive') + `<section class="section page-body academic-workspace">${body}</section>`;
 }
 
 function bindArchive() {
+  const openPanel = () => {
+    const id = (location.hash || '').slice(1);
+    if (['fingerprint','network','author-papers'].includes(id)) {
+      const panel = document.getElementById(id);
+      if (panel) { panel.open = true; panel.scrollIntoView({block:'start'}); }
+    }
+  };
+  window.onhashchange = openPanel;
+  openPanel();
   const search = page === 'archive' && academicQuery.get('view') === 'patents'
     ? document.getElementById('archive-patent-search') : null;
   if (search) {
