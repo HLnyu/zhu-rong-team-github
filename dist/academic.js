@@ -35,37 +35,16 @@ const researchMilestones = {
 };
 
 function archivePatents() {
-  const records = new Map();
-  for (const person of academicPeople()) {
-    for (const entry of person.patents || []) {
-      const source = entry.zh || '';
-      const number = source.match(/ZL\d{12}\.[\dX]|US\d+B\d/i)?.[0] || source.match(/特許第(\d+)/)?.[1]?.replace(/^/, 'JP');
-      if (!number) continue;
-      const date = source.match(/\b20\d\d-\d\d-\d\d\b/)?.[0] || '';
-      const byline = source.match(/^(.+?等)[。：]/)?.[1] || (source.startsWith('赵飞，朱荣：') ? '赵飞，朱荣' : '');
-      const names = byline.split('，');
-      const namedPeople = academicPeople().filter(candidate => names.includes(candidate.name.zh)
-        && academicPeople().filter(other => other.name.zh === candidate.name.zh).length === 1);
-      const title = source.slice(byline ? byline.length + 1 : 0).split(/。国家发明专利|[:：，]\s*(?=(?:ZL|US)\d|特許第)/)[0].replace(/^日本专利：/, '');
-      const existing = records.get(number);
-      const inventorIds = [...new Set([...(existing?.inventorIds || []), ...namedPeople.map(candidate => candidate.id)])];
-      records.set(number, {
-        number, date: existing?.date || date, title: existing?.title || title, entry: existing?.entry || entry,
-        categories: patentDirections[number] || [], inventorIds,
-        personIds: [...new Set([...(existing?.personIds || []), person.id, ...inventorIds])]
-      });
-    }
-  }
-  return [...records.values()].sort((a,b) => b.date.localeCompare(a.date) || a.number.localeCompare(b.number));
+  return [...(cms?.archivePatents || [])].sort((a,b) => b.date.localeCompare(a.date) || a.number.localeCompare(b.number));
 }
 
 function archiveNav(active) {
   const items = [
-    ['publications','archive.html','论文时间线','Publication timeline'],
-    ['patents','archive.html?view=patents','专利库','Patents'], ['network','archive.html?view=network','人物与合作','People & collaborations'],
+    ['publications','archive.html','论文','Publications'],
+    ['patents','archive.html?view=patents','专利库','Patents'], ['network','archive.html?view=network','Network','Network'],
     ['research','research.html','科研方向','Research areas']
   ];
-  return `<nav class="subnav academic-nav" aria-label="${t('学术档案栏目','Academic archive sections')}">${items.map(([id,href,zh,en]) => `<a href="${href}" ${active===id?'aria-current="page"':''}>${t(zh,en)}</a>`).join('')}</nav>`;
+  return `<nav class="subnav academic-nav" aria-label="${t('学术成果栏目','Publications sections')}">${items.map(([id,href,zh,en]) => `<a href="${href}" ${active===id?'aria-current="page"':''}>${t(zh,en)}</a>`).join('')}</nav>`;
 }
 
 function archivePatentLink(patent) {
@@ -129,7 +108,7 @@ function archiveNetwork(person) {
 function archiveProfileRecords(person) {
   const papers = allPublications().filter(paper => paper.personIds.includes(person.id)).sort((a,b) => (b.year || 0) - (a.year || 0));
   const patents = archivePatents().filter(patent => patent.personIds.includes(person.id));
-  return `<section class="academic-profile-records author-academic-records" id="academic-records"><h2>${t('学术档案','Academic record')}</h2>
+  return `<section class="academic-profile-records author-academic-records" id="academic-records"><h2>${t('学术成果','Research outputs')}</h2>
     <nav class="author-section-links" aria-label="${t('作者学术记录','Author academic record')}"><a href="#author-papers">${t('论文','Publications')} · ${papers.length}</a><a href="#fingerprint">Fingerprint</a><a href="#network">Network</a></nav>
     <details id="author-papers" open><summary>${t('论文','Publications')} · ${papers.length}</summary>${papers.length ? publicationYearGroups(papers) : `<p>${t('成果待补录。','Publication records are pending.')}</p>`}</details>
     <details id="fingerprint" class="author-panel"><summary>Fingerprint <span>${t('研究主题','Research topics')}</span></summary>${authorFingerprint(person,papers)}</details>
@@ -216,16 +195,15 @@ function renderArchive() {
       ${patents.map(patent => `<article class="academic-patent" id="${escapeHtml(patent.number)}" data-patent><p class="academic-range">${escapeHtml(patent.number)} · ${escapeHtml(patent.date || t('日期待核验','Date pending'))}</p><h3>${lang === 'zh' ? escapeHtml(patent.title) : copy(patent.entry)}</h3><p>${copy(patent.entry)}</p>
       <p>${t('资料关联成员','Members linked in the source')} · ${academicLinks(patent.personIds)}</p><div class="academic-links">${archiveTopicLinks(patent.categories)}</div></article>`).join('')}`;
   } else if (view === 'network') {
-    body = `<div class="academic-split"><section><h2>${t('团队人员树','Team directory tree')}</h2>${archiveTree()}</section>
-      <section><h2>${t('人物与合作','People & collaborations')}</h2><form action="archive.html" class="academic-choose"><input type="hidden" name="view" value="network"><label class="academic-control">${t('选择人物','Choose a person')}<select name="person">${academicPeople().map(member => `<option value="${escapeHtml(member.id)}" ${member.id === (person?.id || 'zhu') ? 'selected' : ''}>${copy(member.name)} · ${copy(member.role)}</option>`).join('')}</select></label><button>${t('查看','View')}</button></form>${archiveNetwork(person || academicPerson('zhu') || academicPeople()[0])}</section></div>`;
+    body = `<h2>Network</h2><p style="font-size:12px;color:#62747d"><a href="network-analysis.html" target="_blank" rel="noopener">全屏查看</a></p><iframe title="Network · 论文与专利合作网络" src="network-analysis.html" style="width:100%;height:1600px;border:0" loading="lazy"></iframe>`;
   } else {
-    body = `<div class="academic-entry"><a href="publications.html"><strong>${allPublications().length}</strong>${t('论文与著作','Papers & books')}</a><a href="archive.html?view=patents"><strong>${archivePatents().length}</strong>${t('专利库','Patents')}</a><a href="archive.html?view=network"><strong>${academicPeople().length}</strong>${t('人物与合作','People & collaborations')}</a></div>
+    body = `<div class="academic-entry"><a href="publications.html"><strong>${allPublications().length}</strong>${t('论文与著作','Papers & books')}</a><a href="archive.html?view=patents"><strong>${archivePatents().length}</strong>${t('专利库','Patents')}</a><a href="archive.html?view=network"><strong>${academicPeople().length}</strong>${t('Network','Network')}</a></div>
       <div class="academic-split"><section><h2>${t('科研方向与发展轨迹','Research areas & timelines')}</h2><div class="academic-tree"><strong>${t('科研方向','Research areas')}</strong><ul>${researchGroups.map(group => {
         const records = allPublications().filter(paper => paper.categories.includes(group.id));
         return `<li><a href="research-${group.id}.html#development">${copy(group.title)}</a><small>${records.length} ${t('项已入库论文与著作','catalogued papers & books')}</small></li>`;
       }).join('')}</ul></div></section><section><h2>${t('团队成员','Team members')}</h2>${archiveTree()}</section></div>`;
   }
-  return titleBlock('ACADEMIC ARCHIVE','学术档案','Academic archive') + archiveNav(view || 'archive') + `<section class="section page-body academic-workspace">${body}</section>`;
+  return titleBlock('ACADEMIC ARCHIVE','学术成果','Publications') + archiveNav(view || 'archive') + `<section class="section page-body academic-workspace">${body}</section>`;
 }
 
 function bindArchive() {

@@ -241,19 +241,33 @@ def publication_rows(workbook, baseline):
     existing = {record['id']:record for record in baseline['publications']}
     ids, dois, titles, results = set(), set(), set(), []
     for index, row in rows(workbook['论文库'], FIELDS):
-        if row['状态'] not in ('','待核验','通过','排除'):
+        if row['状态'] not in ('','待核验','通过','用户确认','排除'):
             raise ValueError(f'论文库第 {index} 行状态无效')
-        if row['状态'] != '通过':
+        if row['状态'] not in ('通过','用户确认'):
             continue
+        user_confirmed = row['状态'] == '用户确认'
         members = list(dict.fromkeys(split(row['核验成员ID'])))
-        named = {key(name) for name in split(row['作者'])}
-        matches = {member for member, person in people.items() if named & {
-            key(alias) for alias in [*person['name'].values(), *split(faculty.get(member,{}).get('英文署名与变体',''))] if alias}}
+        named = {key(re.sub(r'\s*\([^)]*\)\s*$', '', name)) for name in split(row['作者'])}
+        matched_names = {}
+        for member, person in people.items():
+            if person.get('demo'):
+                continue
+            aliases = [*person['name'].values(), *split(faculty.get(member,{}).get('英文署名与变体',''))]
+            for alias in {key(alias) for alias in aliases if alias} & named:
+                matched_names.setdefault(alias, []).append(member)
+        matches = {member for group in matched_names.values() for member in group}
         units = (part.partition('=') for part in re.split(r'[;；\n]+',row['署名单位证据']))
         verified_units = {member.strip() for member, _, affiliation in units if has_ustb(affiliation)}
+        url = row['核验链接']
         valid = (row['题名'] and row['作者'] and row['期刊或会议'] and re.fullmatch(r'(?:18|19|20)\d\d',row['年份'])
                  and members and set(members) <= verified_units and set(members) <= matches and set(members) & faculty.keys()
                  and row['冶金主题证据'] and http_url(row['核验链接']))
+        if user_confirmed:
+            valid = (row['题名'] and row['作者'] and row['期刊或会议']
+                     and re.fullmatch(r'(?:18|19|20)\d\d', row['年份'])
+                     and (not url or http_url(url)) and set(members) <= people.keys())
+            if not members:
+                members = list(dict.fromkeys(group[0] for group in matched_names.values() if len(group) == 1))
         if not valid:
             raise ValueError(f'论文库第 {index} 行缺少核验条件。请核对题名、年份、作者、期刊、核验链接、成员ID、逐人单位和冶金主题。')
         identifier = doi(row['DOI'])
@@ -270,11 +284,16 @@ def publication_rows(workbook, baseline):
         if identifier:
             dois.add(identifier)
         previous = existing.get(paper_id,{})
+        if not url and identifier:
+            url = 'https://doi.org/' + quote(identifier, safe='/;():-._')
         year = int(row['年份'])
         results.append(dict(id=paper_id, year=year, title={'zh':row['题名'],'en':row['英文题名'] or row['题名']},
             authors=row['作者'], journal=row['期刊或会议'], doi=identifier, categories=list(dict.fromkeys(topics)), personIds=members,
             citation=f"{row['作者']}. {row['题名']}. {row['期刊或会议']}, {year}." + (f' DOI: {identifier}' if identifier else ''),
-            featured=previous.get('featured',False), cover=previous.get('cover',''), url=row['核验链接'], abstract={'zh':'','en':''}, _order=index))
+            featured=previous.get('featured',False), cover=previous.get('cover',''), url=url,
+            abstract={'zh':'','en':''}, _order=index))
+        if user_confirmed:
+            results[-1]['userConfirmed'] = True
     return results
 
 
@@ -283,18 +302,35 @@ def build(args):
     workbook = load_workbook(args.excel,read_only=True)
     try:
         publications = publication_rows(workbook,baseline)
+        patents = []
+        patent_fields = ['状态','专利号','题名','日期','年份','原始著录','成员ID','发明人ID','主题代码','来源']
+        for index, row in rows(workbook['专利库'], patent_fields):
+            if row['状态'] not in ('','待核验','排除','已收录'):
+                raise ValueError(f'专利库第 {index} 行状态无效')
+            if row['状态'] != '已收录':
+                continue
+            number, title = row['专利号'], row['题名']
+            if not re.fullmatch(r'[a-zA-Z0-9.-]+', number) or not title or any(p['number'] == number for p in patents):
+                raise ValueError(f'专利库第 {index} 行专利号或题名无效，或专利号重复')
+            entry = row['原始著录'] or title
+            patents.append(dict(number=number, title=title, date=row['日期'], year=row['年份'], entry={'zh':entry,'en':entry},
+                                personIds=split(row['成员ID']), inventorIds=split(row['发明人ID']), categories=split(row['主题代码'])))
     finally:
         workbook.close()
     if not publications and not args.allow_empty:
         raise ValueError('没有通过核验的论文，官网数据未写入。')
     target = args.catalog
     temp = target.with_name(f'.{target.name}.{os.getpid()}.tmp')
+    patent_target = target.with_name('archived-patents.json')
+    patent_temp = patent_target.with_name(f'.{patent_target.name}.{os.getpid()}.tmp')
     try:
         temp.write_text(json.dumps(publications,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        patent_temp.write_text(json.dumps(patents,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         if target.resolve() == CATALOG.resolve():
-            env = {**os.environ, 'SITE_PUBLICATIONS_FILE': str(temp.resolve())}
+            env = {**os.environ, 'SITE_PUBLICATIONS_FILE': str(temp.resolve()), 'SITE_PATENTS_FILE': str(patent_temp.resolve())}
             subprocess.run(['node', 'build-pages.cjs'], cwd=ROOT, env=env, check=True)
         temp.replace(target)
+        patent_temp.replace(patent_target)
         if target.resolve() == CATALOG.resolve():
             LIBRARY.mkdir(exist_ok=True)
             snapshot = LIBRARY / '已发布论文.json'
@@ -305,7 +341,8 @@ def build(args):
                 subprocess.run(['node', 'export-github.cjs'], cwd=ROOT, check=True)
     finally:
         temp.unlink(missing_ok=True)
-    print(f'官网数据已生成，共 {len(publications)} 篇通过核验的论文。')
+        patent_temp.unlink(missing_ok=True)
+    print(f'官网数据已生成，共 {len(publications)} 篇收录论文。')
 
 
 def refresh(args):

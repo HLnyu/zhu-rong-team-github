@@ -239,3 +239,19 @@ node collection/local.mjs
 保留的前版工业示意照片来源为SMS group，当前首页已改用朱荣院士肖像。GitHub交付目录不含原Sites托管配置、Git历史、登录凭据、原始PDF或其他工作区文件。
 
 学生与毕业生共同成果检索已覆盖69位学生和56位毕业生的名录，入口为 scripts/paper-workflow/收集学生与毕业生候选.cmd。该程序按个人检索并反查八位导师，候选、原始检索缓存和逐人进度留在本地团队论文库目录，核验通过后统一生成官网。
+
+## 首页影像科研与实验视频展播
+
+在 `content/home-videos.json` 中添加条目。数组为空时，首页隐藏栏目。有视频时，栏目位于科研方向与团队介绍之间。
+
+```json
+[
+  {
+    "title": {"zh": "实验标题", "en": "Experiment title"},
+    "url": "https://media.example.org/experiments/demo.mp4",
+    "poster": "assets/experiment-cover.jpg"
+  }
+]
+```
+
+示例地址请替换成校内服务器可直接访问的 HTTPS MP4 地址。英文标题和封面可省略。使用封面时，先把图片放入 `dist/assets/`。面向公众的视频应在校外网络也能直接访问，服务器应返回 `Content-Type: video/mp4` 并支持 Range 请求以便拖动进度。更新后运行 `node export-github.cjs`，按现有流程提交和推送。

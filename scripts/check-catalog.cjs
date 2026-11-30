@@ -25,7 +25,7 @@ for(const language of ['zh','en'])for(const page of ['home','about','research','
 assert(render('archive').main.includes('compact-publications'));
 assert(render('member','zh','?id=student-001').main.includes('academic-records'));
 assert(render('research-detail').main.includes('id="development"'));
-assert(p.every(paper=>paper.url&&paper.personIds.length));
+assert(p.every(paper=>(paper.url&&paper.personIds.length)||(paper.userConfirmed&&paper.scholarUrl)));
 const r=render('publications','en','?theme=carbon&person=zhu&year=2014');assert(r.nodes.get('paper-list').innerHTML.includes('paper-001'));assert(!r.nodes.get('paper-list').innerHTML.includes('paper-014'));assert(r.nodes.get('paper-count').textContent.includes('Found '+catalog.filter(p,{theme:'carbon',person:'zhu',year:2014}).length));
 r.nodes.get('paper-search').oninput({target:{value:'nonexistent'}});assert(r.nodes.get('paper-list').innerHTML.includes('No matching papers'));
 r.nodes.get('paper-reset').onclick();assert(r.nodes.get('paper-count').textContent.includes('Found '+p.length));

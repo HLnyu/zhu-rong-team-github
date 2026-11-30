@@ -77,22 +77,43 @@ function importWorkbook(file=DEFAULT_FILE,out=path.join(ROOT,'dist')){
   if(!paper||typeof paper.id!=='string'||!/^[a-zA-Z0-9_-]+$/.test(paper.id)||paperIds.has(paper.id)||
     !Number.isInteger(paper.year)||!paper.title?.zh||!paper.title?.en||!paper.authors||!paper.journal||!paper.citation||
     !Array.isArray(paper.categories)||paper.categories.some(id=>!categoryIds.has(id))||
-    !Array.isArray(paper.personIds)||!paper.personIds.length||paper.personIds.some(id=>!allPeopleIds.has(id)))invalid();
+    !Array.isArray(paper.personIds)||(!paper.personIds.length&&paper.userConfirmed!==true)||paper.personIds.some(id=>!allPeopleIds.has(id)))invalid();
   if(paper.doi&&(!/^10\.\d{4,9}\/\S+$/i.test(paper.doi)||dois.has(paper.doi.toLowerCase())))invalid();
-  try{const url=new URL(paper.url);if(!['http:','https:'].includes(url.protocol)||url.username||url.password)invalid();}catch{invalid();}
+  if(paper.url||paper.userConfirmed!==true){
+   try{const url=new URL(paper.url);if(!['http:','https:'].includes(url.protocol)||url.username||url.password)invalid();}catch{invalid();}
+  }
   const cover=paper.cover||'';
   if(cover&&(!/^assets\/[a-z0-9/_-]+\.(png|jpe?g|webp|gif|svg)$/i.test(cover)||!fs.existsSync(path.join(out,cover))))invalid();
   paperIds.add(paper.id);
   if(paper.doi)dois.add(paper.doi.toLowerCase());
   return {id:paper.id,year:paper.year,title:{zh:paper.title.zh,en:paper.title.en},authors:paper.authors,journal:paper.journal,
    doi:paper.doi||'',citation:paper.citation,personIds:paper.personIds.filter(id=>lookup.has(id)),categories:paper.categories,
-   featured:paper.featured===true,cover,url:paper.url,abstract:{zh:paper.abstract?.zh||'',en:paper.abstract?.en||''},_order:index+1};
- }).filter(paper=>paper.personIds.length);
+   featured:paper.featured===true,cover,url:paper.url||'',userConfirmed:paper.userConfirmed===true,abstract:{zh:paper.abstract?.zh||'',en:paper.abstract?.en||''},_order:index+1};
+ }).filter(paper=>paper.personIds.length||paper.userConfirmed);
  for(const paper of publications)paper.scholarUrl='https://scholar.google.com/scholar?q='+encodeURIComponent('"'+paper.title.en+'"');
  for(const paper of publications)paper.peopleNames=paper.personIds.flatMap(id=>{const p=lookup.get(id);return [p.name.zh,p.name.en];});
  // One publication source feeds both the explorer and each faculty CV.
  for(const person of people)person.papers=publications.filter(p=>p.personIds.includes(person.id)).map(p=>({zh:p.citation,en:p.citation,url:p.url||p.scholarUrl}));
- const payload={faculty:people.filter(p=>p.group==='导师'),students:people.filter(p=>p.group==='学生'),staff:people.filter(p=>p.group==='实验室工作人员'),alumni:people.filter(p=>p.group==='毕业生'),news,results,metrics,awards,overview,publicationCategories,publications};
+ const videoConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'home-videos.json'), 'utf8'));
+ if (!Array.isArray(videoConfig)) throw new Error('home-videos.json 必须为数组。');
+ const homeVideos = videoConfig.map((video, index) => {
+  let url;
+  try { url = new URL(video?.url); } catch {}
+  if (!url || url.protocol !== 'https:' || url.username || url.password || !/\.mp4$/i.test(url.pathname)
+    || typeof video.title?.zh !== 'string' || !video.title.zh.trim()
+    || (video.title.en !== undefined && typeof video.title.en !== 'string')) {
+   throw new Error('home-videos.json 第 ' + (index + 1) + ' 条须有中文标题及 HTTPS MP4 直链。');
+  }
+  const poster = video.poster ?? '';
+  if (poster && (typeof poster !== 'string' || !/^assets\/[a-z0-9/_-]+\.(png|jpe?g|webp)$/i.test(poster) || !fs.existsSync(path.join(out, poster)))) {
+   throw new Error('home-videos.json 第 ' + (index + 1) + ' 条封面须为已存在的 assets 图片。');
+  }
+  return {title: {zh: video.title.zh.trim(), en: video.title.en?.trim() || video.title.zh.trim()}, url: url.href, poster};
+ });
+ const patentFile=process.env.SITE_PATENTS_FILE || path.join(ROOT,'content','archived-patents.json');
+ const archivePatents=JSON.parse(fs.readFileSync(patentFile,'utf8')).map(patent=>({...patent,
+  personIds:patent.personIds.filter(id=>lookup.has(id)),inventorIds:patent.inventorIds.filter(id=>lookup.has(id))}));
+ const payload={homeVideos,archivePatents,faculty:people.filter(p=>p.group==='导师'),students:people.filter(p=>p.group==='学生'),staff:people.filter(p=>p.group==='实验室工作人员'),alumni:people.filter(p=>p.group==='毕业生'),news,results,metrics,awards,overview,publicationCategories,publications};
  fs.mkdirSync(out,{recursive:true});const serialized=JSON.stringify(payload,null,2).replace(/</g,'\\u003c');fs.writeFileSync(path.join(out,'cms-data.json'),serialized+'\n');fs.writeFileSync(path.join(out,'cms-data.js'),'// Generated from the website workbooks and verified publications.\nwindow.SITE_CMS = '+serialized+';\n');console.log(JSON.stringify({contentWorkbook:path.basename(file),peopleWorkbook:path.basename(peopleFile||file),news:news.length,people:people.length,results:results.length}));return payload;
 }
 if(require.main===module){try{const args=process.argv.slice(2);importWorkbook(args[0]?path.resolve(args[0]):undefined,args[1]?path.resolve(args[1]):undefined);}catch(error){console.error('内容管理表校验失败：'+error.message);process.exitCode=1;}}

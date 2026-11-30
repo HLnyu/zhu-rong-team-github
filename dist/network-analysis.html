@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>朱荣院士课题组 · 论文与专利资料库 ECharts 可视化分析插件</title>
+<style>
+.kpi-grid,.footer-note{display:none!important} .topbar{position:relative} body{background:#fff} .card{box-shadow:none!important}
+
+  :root {
+    --navy: #1B365D;
+    --navy-light: #2C4F7C;
+    --accent: #2B6CB0;
+    --gold: #D69E2E;
+    --bg: #F3F6FA;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #1A202C;
+    --muted: #64748B;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(27, 54, 93, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, #13294B 0%, #1B365D 60%, #2C5282 100%);
+    color: #fff;
+    padding: 16px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(19, 41, 75, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand h1 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(214, 158, 46, 0.22);
+    border: 1px solid rgba(214, 158, 46, 0.6);
+    color: #FBD38D;
+    padding: 2px 9px;
+    border-radius: 99px;
+  }
+  .brand p {
+    font-size: 12px;
+    color: #CBD5E1;
+    margin-top: 3px;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+  }
+  .btn-primary {
+    background: #D69E2E;
+    color: #1A202C;
+  }
+  .btn-primary:hover { background: #ECC94B; transform: translateY(-1px); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  .btn-outline {
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: #F8FAFC; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+  /* Drag Overlay */
+  .drop-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(19, 41, 75, 0.82);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .drop-overlay.active { display: flex; }
+  .drop-box {
+    border: 3px dashed #FBD38D;
+    border-radius: 20px;
+    padding: 52px 72px;
+    text-align: center;
+    color: #fff;
+    background: rgba(255,255,255,0.06);
+  }
+  .drop-box h2 { font-size: 24px; margin-bottom: 10px; }
+  .drop-box p { font-size: 14px; color: #E2E8F0; }
+
+  /* Container */
+  .container {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 18px 24px 40px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #1B365D;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    border-left: 4px solid #D69E2E;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+    z-index: 1000;
+    max-width: 440px;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Filter Bar */
+  .filter-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    box-shadow: var(--shadow);
+  }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .filter-group select, .filter-group input {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    color: var(--text);
+    background: #F8FAFC;
+    outline: none;
+  }
+  .filter-group select:focus, .filter-group input:focus {
+    border-color: var(--accent);
+    background: #fff;
+  }
+  .drop-hint-pill {
+    margin-left: auto;
+    font-size: 12px;
+    color: #2B6CB0;
+    background: #EBF8FF;
+    border: 1px dashed #90CDF4;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .drop-hint-pill:hover { background: #DBEAFE; }
+
+  /* KPI Row */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 1200px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--navy);
+    position: relative;
+  }
+  .kpi-card.accent-blue { border-top-color: #2B6CB0; }
+  .kpi-card.accent-gold { border-top-color: #D69E2E; }
+  .kpi-card.accent-teal { border-top-color: #0D9488; }
+  .kpi-card.accent-purple { border-top-color: #6B46C1; }
+  .kpi-card.accent-rose { border-top-color: #C53030; }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; line-height: 1.2; }
+  .kpi-sub { font-size: 11.5px; color: #64748B; }
+
+  /* Cards & Layout */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .card-header {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #FAFBFD;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* Segmented Tabs */
+  .seg-tabs {
+    display: inline-flex;
+    background: #E2E8F0;
+    padding: 3px;
+    border-radius: 9px;
+    gap: 2px;
+  }
+  .seg-tab {
+    border: none;
+    background: transparent;
+    padding: 6px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg-tab.active {
+    background: #fff;
+    color: var(--navy);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+
+  /* Graph Workspace */
+  .graph-controls {
+    padding: 10px 18px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    font-size: 12.5px;
+    color: #475569;
+  }
+  .graph-controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .graph-body {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    min-height: 600px;
+  }
+  @media (max-width: 1080px) {
+    .graph-body { grid-template-columns: 1fr; }
+    .inspector { border-left: none !important; border-top: 1px solid var(--border); }
+  }
+  #networkChart {
+    width: 100%;
+    height: 620px;
+  }
+  .inspector {
+    border-left: 1px solid var(--border);
+    padding: 16px;
+    background: #FAFBFD;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 620px;
+    overflow-y: auto;
+  }
+  .inspector-empty {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 40px;
+    padding: 16px;
+  }
+  .node-card-head {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .node-name { font-size: 18px; font-weight: 800; color: var(--navy); }
+  .role-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    color: #fff;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .node-org { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .mini-stat {
+    background: #F1F5F9;
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+  }
+  .mini-stat b { display: block; font-size: 16px; color: var(--navy); }
+  .mini-stat span { font-size: 11px; color: var(--muted); }
+  .coauthor-list {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .coauthor-list h4 { font-size: 12.5px; color: var(--navy); margin-bottom: 8px; }
+  .coauthor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    padding: 4px 0;
+    border-bottom: 1px dashed #EDF2F7;
+  }
+  .coauthor-row:last-child { border-bottom: none; }
+  .co-cnt {
+    font-weight: 700;
+    color: var(--accent);
+    background: #EBF8FF;
+    padding: 1px 8px;
+    border-radius: 99px;
+    font-size: 11.5px;
+  }
+
+  /* Analytics 2x2 Grid */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 980px) { .charts-grid { grid-template-columns: 1fr; } }
+  .chart-box {
+    width: 100%;
+    height: 350px;
+    padding: 8px 10px;
+  }
+
+  /* Table */
+  .table-toolbar {
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input {
+    width: 320px;
+    max-width: 100%;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .table-wrap {
+    overflow-x: auto;
+    max-height: 520px;
+    overflow-y: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #1B365D;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 10px;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #EDF2F7;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #F8FAFC; }
+  tbody tr:hover { background: #EBF8FF; }
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tag-paper { background: #DBEAFE; color: #1E40AF; }
+  .tag-patent { background: #FEF3C7; color: #92400E; }
+  .tag-en { background: #E0E7FF; color: #3730A3; }
+  .tag-cn { background: #DCFCE7; color: #166534; }
+  .tag-coop-in { background: #F1F5F9; color: #475569; }
+  .tag-coop-campus { background: #F3E8FF; color: #6B21A8; }
+  .tag-coop-uni { background: #FEE2E2; color: #991B1B; }
+  .tag-coop-ent { background: #FFEDD5; color: #9A3412; }
+
+  .loading-banner {
+    display: none;
+    background: #FEF3C7;
+    color: #92400E;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 13px;
+    border-bottom: 1px solid #FDE68A;
+  }
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div id="loadingBanner" class="loading-banner">正在加载 ECharts 与 Excel 解析引擎，请稍候（首次打开需联网加载 CDN 脚本）...</div>
+
+<!-- Drag & Drop Overlay -->
+<div id="dropOverlay" class="drop-overlay">
+  <div class="drop-box">
+    <h2>松开鼠标，立即导入课题组 Excel 资料库</h2>
+    <p>自动读取《论文资料库》《专利资料库》《人员角色字典》，秒级刷新全部 ECharts 图谱与统计看板</p>
+  </div>
+</div>
+
+<!-- Top Navigation -->
+<header class="topbar">
+  <div class="brand">
+    <h1>
+      朱荣院士课题组 · 学术成果与合作网络分析插件
+      <span id="dataSourceBadge" class="brand-badge">学术成果库</span>
+    </h1>
+    <p>绿色低碳炼钢团队 · 支持无限追加 Excel 拖入秒级渲染 · 集成 ECharts 力导向图 (graph) 与 环形布局图 (graph-circular-layout)</p>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-ghost" onclick="exportGraphPNG()">🖼️ 导出高清图谱 PNG</button>
+    <button class="btn btn-ghost" onclick="exportFilteredCSV()">⬇️ 导出当前明细 CSV</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <span>成果类型</span>
+      <select id="fType" onchange="applyFilters()">
+        <option value="ALL">全部 (论文+专利)</option>
+        <option value="论文">仅论文</option>
+        <option value="专利">仅专利</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <span>语种</span>
+      <select id="fLang" onchange="applyFilters()">
+        <option value="ALL">全部中英文</option>
+        <option value="英文">英文 SCI/EI</option>
+        <option value="中文">中文核心/EI</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <span>合作属性</span>
+      <select id="fCoop" onchange="applyFilters()">
+        <option value="ALL">全部属性</option>
+        <option value="组内独立">组内独立</option>
+        <option value="校内跨组合作">校内跨组合作</option>
+        <option value="校外高校/科研院所">校外高校/科研院所</option>
+        <option value="校外企业合作">校外企业合作</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <span>导师合作</span>
+      <select id="fAdvMode" onchange="applyFilters()">
+        <option value="ALL">全部导师模式</option>
+        <option value="仅内部导师">仅内部导师</option>
+        <option value="内部导师+外部/跨组导师">内部+外部/跨组导师</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <span>聚焦核心成员</span>
+      <select id="fPerson" onchange="applyFilters()">
+        <option value="ALL">全部成员</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <span>年份</span>
+      <input type="number" id="fYearMin" value="1999" style="width:72px" onchange="applyFilters()" />
+      <span>~</span>
+      <input type="number" id="fYearMax" style="width:72px" onchange="applyFilters()" />
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="clearFilters()">清除筛选</button>
+    
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">筛选范围内论文总数</div>
+      <div class="kpi-value" id="kpiPapers">-</div>
+      <div class="kpi-sub" id="kpiLangSplit">-</div>
+    </div>
+    <div class="kpi-card accent-gold">
+      <div class="kpi-label">发明专利总数</div>
+      <div class="kpi-value" id="kpiPatents">-</div>
+      <div class="kpi-sub" id="kpiMonographs">另收录学术专著 2 部</div>
+    </div>
+    <div class="kpi-card accent-blue">
+      <div class="kpi-label">覆盖学术期刊数</div>
+      <div class="kpi-value" id="kpiJournals">-</div>
+      <div class="kpi-sub" id="kpiTopTier">-</div>
+    </div>
+    <div class="kpi-card accent-teal">
+      <div class="kpi-label">论文总被引次数</div>
+      <div class="kpi-value" id="kpiCitations">-</div>
+      <div class="kpi-sub" id="kpiCitNote">Excel填被引后自动刷新</div>
+    </div>
+    <div class="kpi-card accent-purple">
+      <div class="kpi-label">跨组及外部合作占比</div>
+      <div class="kpi-value" id="kpiExtRate">-</div>
+      <div class="kpi-sub" id="kpiExtDetail">-</div>
+    </div>
+    <div class="kpi-card accent-rose">
+      <div class="kpi-label">内外导师联合成果</div>
+      <div class="kpi-value" id="kpiAdvJoint">-</div>
+      <div class="kpi-sub" id="kpiAdvNodes">-</div>
+    </div>
+  </div>
+
+  <!-- Hero Section: ECharts Graph / Graph-Circular-Layout -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">
+          学术合作关系网络图谱
+          <span class="card-subtitle">悬停展开一阶合作圈，点击查看成果，滚轮缩放</span>
+        </div>
+      </div>
+      <div class="seg-tabs">
+        <button class="seg-tab active" data-mode="force" onclick="switchGraphMode('force', this)">🕸️ 师徒与导师力导向图 (graph)</button>
+        <button class="seg-tab" data-mode="circular" onclick="switchGraphMode('circular', this)">⭕ 环形内外部合作图 (graph-circular-layout)</button>
+        <button class="seg-tab" data-mode="org" onclick="switchGraphMode('org', this)">🏛️ 导师-合作单位机构图谱</button>
+      </div>
+    </div>
+    <div class="graph-controls">
+      <label>
+        最小合作次数：
+        <input type="range" id="minEdgeWeight" min="1" max="5" value="1" oninput="document.getElementById('minEdgeVal').innerText=this.value; renderNetwork()" />
+        <b id="minEdgeVal">1</b> 次
+      </label>
+      <label>
+        <input type="checkbox" id="chkShowStudents" checked onchange="renderNetwork()" />
+        显示学生与合作者节点（取消勾选仅看院士与内外部导师网络）
+      </label>
+      <label>
+        节点大小依据：
+        <select id="nodeSizeBy" onchange="renderNetwork()">
+          <option value="count">合作成果总数</option>
+          <option value="citations">论文总被引（无被引时回退成果数）</option>
+        </select>
+      </label>
+      <label id="circularCurvenessWrap" style="display:none">
+        连线弧度：
+        <input type="range" id="edgeCurve" min="0" max="5" value="3" oninput="renderNetwork()" />
+      </label>
+    </div>
+    <div class="graph-body">
+      <div id="networkChart"></div>
+      <div class="inspector" id="nodeInspector">
+        <div class="inspector-empty">
+          <div style="font-size:32px;margin-bottom:8px;">🔍</div>
+          <b>节点详情探针</b>
+          <p style="margin-top:8px;">点击左侧图谱中的任意<b>导师、学生、毕业博士或合作单位</b>节点，此处将立刻展示其论文/专利明细统计与最紧密合作对象排行。</p>
+          <p style="margin-top:10px;font-size:12px;color:#94A3B8;">提示：也可点击图谱顶部图例单独隐藏或显示某一类角色（如只看内部导师 vs 外部合作导师）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2x2 Analytics Dashboard -->
+  <div class="charts-grid">
+    <div class="card" style="margin-bottom:0">
+      <div class="card-header">
+        <div class="card-title">年度产出趋势（英文论文 / 中文论文 / 专利）</div>
+      </div>
+      <div id="yearChart" class="chart-box"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:0">
+      <div class="card-header">
+        <div class="card-title">各期刊录用篇数 Top 15 <span class="card-subtitle">点击柱条可筛选下方明细</span></div>
+      </div>
+      <div id="journalChart" class="chart-box"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:0">
+      <div class="card-header">
+        <div class="card-title">人员成果统计排行（区分组内独立 vs 跨组/外部合作）</div>
+        <div class="seg-tabs">
+          <button class="seg-tab active" onclick="switchRankMode('advisor', this)">内外部导师</button>
+          <button class="seg-tab" onclick="switchRankMode('student', this)">学生/毕业骨干一作</button>
+        </div>
+      </div>
+      <div id="peopleChart" class="chart-box"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:0">
+      <div class="card-header">
+        <div class="card-title">内外部合作属性 & 导师合作层级分布</div>
+      </div>
+      <div id="coopChart" class="chart-box"></div>
+    </div>
+  </div>
+
+  <!-- Searchable Detail Table -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        成果明细资料库
+        <span class="card-subtitle" id="tableCountHint">共 0 条记录</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" id="tableSearch" class="search-input" placeholder="搜索题目、作者、期刊、合作单位、研究方向或专利号..." oninput="renderTable()" />
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('tableSearch').value=''; renderTable()">清空搜索</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70px">类型</th>
+            <th style="width:58px">年份</th>
+            <th style="min-width:260px">题目 / 专利名称</th>
+            <th style="min-width:155px">期刊 / 专利状态</th>
+            <th style="min-width:170px">全部作者/发明人</th>
+            <th style="min-width:130px">内部/外部导师</th>
+            <th style="min-width:135px">合作属性与单位</th>
+            <th style="width:65px">被引</th>
+            <th style="min-width:140px">卷期 / DOI / 专利号</th>
+          </tr>
+        </thead>
+        <tbody id="detailTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    朱荣院士课题组论文与专利分析插件 · 纯本地浏览器运行（数据绝不上传至任何外部服务器） · 适配《朱荣院士课题组_论文与专利资料库_v2完整真实版.xlsx》
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="cms-data.js"></script>
+<script src="network-data.js"></script>
+<script>
+// ============================================================================
+// 1. EMBEDDED DEFAULT REAL DATASET (89 Papers + 8 Patents + 2 Monographs)
+// ============================================================================
+const DEFAULT_DATA = networkData(window.SITE_CMS);
+
+let APP_DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let FILTERED_ITEMS = [];
+let CURRENT_GRAPH_MODE = "force"; // 'force' | 'circular' | 'org'
+let CURRENT_RANK_MODE = "advisor"; // 'advisor' | 'student'
+
+// Role Categories & Executive Palette
+const ROLE_ORDER = [
+  "院士核心",
+  "内部导师",
+  "全重协同导师",
+  "优秀毕业博士",
+  "内部学生/成员",
+  "校内跨组导师",
+  "外部合作导师",
+  "外部合作者"
+];
+const ROLE_COLORS = {
+  "院士核心": "#1B365D",
+  "内部导师": "#2B6CB0",
+  "全重协同导师": "#0D9488",
+  "优秀毕业博士": "#D69E2E",
+  "内部学生/成员": "#4299E1",
+  "校内跨组导师": "#7C3AED",
+  "外部合作导师": "#DC2626",
+  "外部合作者": "#64748B"
+};
+
+const ORG_CAT_ORDER = ["组内核心导师", "校内跨组合作", "校外高校/科研院所", "校外企业合作"];
+const ORG_CAT_COLORS = {
+  "组内核心导师": "#1B365D",
+  "校内跨组合作": "#7C3AED",
+  "校外高校/科研院所": "#DC2626",
+  "校外企业合作": "#D97706"
+};
+
+// Chart instances
+let networkChart, yearChart, journalChart, peopleChart, coopChart;
+
+// ============================================================================
+// 2. RESILIENT MULTI-CDN LOADER (ECharts + SheetJS)
+// ============================================================================
+function loadScriptWithFallback(urls) {
+  return new Promise((resolve, reject) => {
+    let idx = 0;
+    function tryNext() {
+      if (idx >= urls.length) return reject(new Error("All CDNs failed"));
+      const s = document.createElement("script");
+      s.src = urls[idx++];
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => { s.remove(); tryNext(); };
+      document.head.appendChild(s);
+    }
+    tryNext();
+  });
+}
+
+async function bootstrap() {
+  const banner = document.getElementById("loadingBanner");
+  banner.style.display = "block";
+  try {
+    await Promise.all([
+      loadScriptWithFallback([
+        "vendor/echarts.min.js",
+        "https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js",
+        "https://unpkg.com/echarts@5.5.0/dist/echarts.min.js",
+        "https://cdn.staticfile.net/echarts/5.5.0/echarts.min.js"
+      ])
+    ]);
+    banner.style.display = "none";
+    initApp();
+  } catch (err) {
+    banner.innerHTML = "图谱组件加载失败，请刷新页面。";
+  }
+}
+
+// ============================================================================
+// 3. INITIALIZATION & UTILITY HELPERS
+// ============================================================================
+function initApp() {
+  networkChart = echarts.init(document.getElementById("networkChart"));
+  yearChart = echarts.init(document.getElementById("yearChart"));
+  journalChart = echarts.init(document.getElementById("journalChart"));
+  peopleChart = echarts.init(document.getElementById("peopleChart"));
+  coopChart = echarts.init(document.getElementById("coopChart"));
+
+  window.addEventListener("resize", () => {
+    networkChart && networkChart.resize();
+    yearChart && yearChart.resize();
+    journalChart && journalChart.resize();
+    peopleChart && peopleChart.resize();
+    coopChart && coopChart.resize();
+  });
+
+  let hoverTimer;
+  networkChart.on('mouseover', params => {
+    if(params.dataType !== 'node') return;
+    clearTimeout(hoverTimer);
+    hoverTimer=setTimeout(()=>{
+      const option=networkChart.getOption();
+      const series=networkChart.__fullNetwork || option.series[0]; networkChart.__fullNetwork=series;
+      const connected=new Set([params.data.id]);
+      series.links.forEach(link=>{if(link.source===params.data.id)connected.add(link.target);if(link.target===params.data.id)connected.add(link.source);});
+      const nodes=series.data.filter(node=>connected.has(node.id));
+      const links=series.links.filter(link=>connected.has(link.source)&&connected.has(link.target));
+      nodes.forEach((node,index)=>{node.fixed=node.id===params.data.id;if(node.fixed){node.x=networkChart.getWidth()/2;node.y=networkChart.getHeight()/2;}else{node.x=networkChart.getWidth()/2+180*Math.cos(index*6.28/nodes.length);node.y=networkChart.getHeight()/2+180*Math.sin(index*6.28/nodes.length);}});
+      networkChart.setOption({series:[{data:nodes,links,lineStyle:{curveness:.18},animationDurationUpdate:900}]});
+      inspectNode(params.data);
+    },650);
+  });
+  networkChart.on('mouseout',()=>clearTimeout(hoverTimer));
+  // Click event on network graph -> open Inspector
+  networkChart.on("click", (params) => {
+    if (params.dataType === "node") {
+      inspectNode(params.data);
+    }
+  });
+
+  // Click event on journal bar -> filter detail table
+  journalChart.on("click", (params) => {
+    if (params.name) {
+      document.getElementById("tableSearch").value = params.name;
+      renderTable();
+      showToast(`已在下方明细表中筛选期刊：「${params.name}」`);
+    }
+  });
+
+  populatePersonDropdown();
+  applyFilters();
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3600);
+}
+
+function splitNames(str) {
+  if (!str) return [];
+  return String(str)
+    .split(/[;；,，、\n]+/)
+    .map(s => s.trim())
+    .filter(s => s && s !== "等" && s !== "et al." && s !== "et al");
+}
+
+function buildRoleMap() {
+  const map = {};
+  (APP_DATA.people || []).forEach(p => {
+    if (p.name) map[p.name.trim()] = p;
+  });
+  return map;
+}
+
+function getPersonInfo(name, roleMap) {
+  if (roleMap[name]) return roleMap[name];
+  // Infer role from advisor fields if newly added to Excel without updating dictionary
+  let isIntAdv = false, isExtAdv = false;
+  [...APP_DATA.papers, ...APP_DATA.patents].forEach(it => {
+    if (splitNames(it.internalAdvisors).includes(name)) isIntAdv = true;
+    if (splitNames(it.externalAdvisors).includes(name)) isExtAdv = true;
+  });
+  if (isIntAdv) return { name, role: "内部导师", org: "本课题组", bio: "自动识别为内部导师" };
+  if (isExtAdv) return { name, role: "外部合作导师", org: "合作单位", bio: "自动识别为外部/跨组导师" };
+  return { name, role: "内部学生/成员", org: "课题组/合作成员", bio: "可在Excel《人员角色字典》完善角色" };
+}
+
+function populatePersonDropdown() {
+  const sel = document.getElementById("fPerson");
+  const curVal = sel.value;
+  const roleMap = buildRoleMap();
+  const priorityRoles = ["院士核心", "内部导师", "全重协同导师", "优秀毕业博士", "校内跨组导师", "外部合作导师"];
+  const namesSet = new Set();
+  (APP_DATA.people || []).forEach(p => {
+    if (priorityRoles.includes(p.role)) namesSet.add(p.name);
+  });
+  [...APP_DATA.papers, ...APP_DATA.patents].forEach(it => {
+    splitNames(it.internalAdvisors).forEach(n => namesSet.add(n));
+    splitNames(it.externalAdvisors).forEach(n => namesSet.add(n));
+  });
+  const sorted = Array.from(namesSet).sort((a, b) => {
+    const ra = ROLE_ORDER.indexOf(getPersonInfo(a, roleMap).role);
+    const rb = ROLE_ORDER.indexOf(getPersonInfo(b, roleMap).role);
+    return (ra === -1 ? 99 : ra) - (rb === -1 ? 99 : rb);
+  });
+  sel.innerHTML = `<option value="ALL">全部成员</option>` + sorted.map(n => {
+    const r = getPersonInfo(n, roleMap).role;
+    return `<option value="${n}">${n} (${r})</option>`;
+  }).join("");
+  if (sorted.includes(curVal)) sel.value = curVal;
+}
+
+// ============================================================================
+// 4. FILTERING & KPI COMPUTATION
+// ============================================================================
+function clearFilters() {
+  document.getElementById("fType").value = "ALL";
+  document.getElementById("fLang").value = "ALL";
+  document.getElementById("fCoop").value = "ALL";
+  document.getElementById("fAdvMode").value = "ALL";
+  document.getElementById("fPerson").value = "ALL";
+  document.getElementById("fYearMin").value = "1999";
+  document.getElementById("fYearMax").value = "";
+  document.getElementById("tableSearch").value = "";
+  applyFilters();
+}
+
+function applyFilters() {
+  const fType = document.getElementById("fType").value;
+  const fLang = document.getElementById("fLang").value;
+  const fCoop = document.getElementById("fCoop").value;
+  const fAdvMode = document.getElementById("fAdvMode").value;
+  const fPerson = document.getElementById("fPerson").value;
+  const yMin = parseInt(document.getElementById("fYearMin").value, 10) || 1900;
+  const yMax = parseInt(document.getElementById("fYearMax").value, 10) || 2100;
+
+  const allItems = [...APP_DATA.papers, ...APP_DATA.patents];
+  FILTERED_ITEMS = allItems.filter(it => {
+    if (fType !== "ALL" && it.itemType !== fType) return false;
+    if (fLang !== "ALL" && it.lang !== fLang) return false;
+    if (fCoop !== "ALL" && it.coopAttr !== fCoop) return false;
+    if (fAdvMode !== "ALL" && it.advisorMode !== fAdvMode) return false;
+    const yr = parseInt(it.year, 10);
+    if (!isNaN(yr) && (yr < yMin || yr > yMax)) return false;
+    if (fPerson !== "ALL") {
+      const members = new Set([
+        ...splitNames(it.allAuthors),
+        ...splitNames(it.internalAdvisors),
+        ...splitNames(it.externalAdvisors),
+        it.firstAuthor || "",
+        it.corrAuthor || ""
+      ]);
+      if (!members.has(fPerson)) return false;
+    }
+    return true;
+  });
+
+  renderKPIs();
+  renderNetwork();
+  renderYearChart();
+  renderJournalChart();
+  renderPeopleChart();
+  renderCoopChart();
+  renderTable();
+}
+
+function renderKPIs() {
+  const papers = FILTERED_ITEMS.filter(x => x.itemType === "论文");
+  const patents = FILTERED_ITEMS.filter(x => x.itemType === "专利");
+  const cnCnt = papers.filter(x => x.lang === "中文").length;
+  const enCnt = papers.filter(x => x.lang === "英文").length;
+  const journals = new Set(papers.map(x => x.journal).filter(Boolean));
+  const topSci = papers.filter(x => String(x.tier || "").includes("一区")).length;
+  const totalCit = papers.reduce((s, x) => s + (Number(x.citations) || 0), 0);
+  const extItems = FILTERED_ITEMS.filter(x => x.coopAttr && x.coopAttr !== "组内独立");
+  const extRate = FILTERED_ITEMS.length ? ((extItems.length / FILTERED_ITEMS.length) * 100).toFixed(1) : "0.0";
+  const advJoint = FILTERED_ITEMS.filter(x => x.advisorMode === "内部导师+外部/跨组导师").length;
+
+  const extAdvs = new Set();
+  FILTERED_ITEMS.forEach(x => splitNames(x.externalAdvisors).forEach(n => extAdvs.add(n)));
+
+  document.getElementById("kpiPapers").textContent = papers.length;
+  document.getElementById("kpiLangSplit").textContent = `英文 ${enCnt} 篇 / 中文 ${cnCnt} 篇`;
+  document.getElementById("kpiPatents").textContent = patents.length;
+  document.getElementById("kpiMonographs").textContent = `另收录学术专著 ${(APP_DATA.monographs || []).length} 部`;
+  document.getElementById("kpiJournals").textContent = journals.size;
+  document.getElementById("kpiTopTier").textContent = `其中 SCI 一区(Top) ${topSci} 篇`;
+  document.getElementById("kpiCitations").textContent = totalCit.toLocaleString();
+  document.getElementById("kpiCitNote").textContent = totalCit > 0
+    ? `篇均引用 ${(papers.length ? (totalCit / papers.length).toFixed(1) : "0.0")} 次`
+    : "待在Excel P列补录被引后自动更新";
+  document.getElementById("kpiExtRate").textContent = `${extRate}%`;
+  document.getElementById("kpiExtDetail").textContent = `跨组/校外合作共 ${extItems.length} 项`;
+  document.getElementById("kpiAdvJoint").textContent = advJoint;
+  document.getElementById("kpiAdvNodes").textContent = `涉及外部/跨组导师 ${extAdvs.size} 位`;
+}
+
+// ============================================================================
+// 5. HERO ECHARTS GRAPH (Force / Circular / Org-Advisor)
+// ============================================================================
+function switchGraphMode(mode, btn) {
+  CURRENT_GRAPH_MODE = mode;
+  btn.parentElement.querySelectorAll(".seg-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("circularCurvenessWrap").style.display = (mode === "circular" || mode === "org") ? "inline-flex" : "none";
+  renderNetwork();
+}
+
+function renderNetwork() { if(networkChart) networkChart.__fullNetwork=null;
+  if (CURRENT_GRAPH_MODE === "org") {
+    renderOrgAdvisorGraph();
+    return;
+  }
+
+  const roleMap = buildRoleMap();
+  const minWeight = parseInt(document.getElementById("minEdgeWeight").value, 10) || 1;
+  const showStudents = document.getElementById("chkShowStudents").checked;
+  const sizeBy = document.getElementById("nodeSizeBy").value;
+  const curveness = (parseInt(document.getElementById("edgeCurve").value, 10) || 3) * 0.1;
+
+  const advisorOnlyRoles = new Set(["院士核心", "内部导师", "全重协同导师", "优秀毕业博士", "校内跨组导师", "外部合作导师"]);
+
+  const nodeStats = {}; // name -> { count, papers, patents, citations, role, org }
+  const edgeMap = {};   // "A||B" -> weight
+
+  FILTERED_ITEMS.forEach(item => {
+    let people = splitNames(item.allAuthors);
+    if (people.length === 0) {
+      people = [...splitNames(item.internalAdvisors), ...splitNames(item.externalAdvisors)];
+    }
+    people = Array.from(new Set(people));
+
+    // Filter out non-advisor nodes if toggle off
+    if (!showStudents) {
+      people = people.filter(n => advisorOnlyRoles.has(getPersonInfo(n, roleMap).role));
+    }
+
+    people.forEach(n => {
+      if (!nodeStats[n]) {
+        const info = getPersonInfo(n, roleMap);
+        nodeStats[n] = {
+          name: n, role: info.role, org: info.org, bio: info.bio || "",
+          count: 0, papers: 0, patents: 0, citations: 0
+        };
+      }
+      nodeStats[n].count += 1;
+      if (item.itemType === "论文") {
+        nodeStats[n].papers += 1;
+        nodeStats[n].citations += Number(item.citations) || 0;
+      } else {
+        nodeStats[n].patents += 1;
+      }
+    });
+
+    for (let i = 0; i < people.length; i++) {
+      for (let j = i + 1; j < people.length; j++) {
+        const pair = [people[i], people[j]].sort().join("||");
+        edgeMap[pair] = (edgeMap[pair] || 0) + 1;
+      }
+    }
+  });
+
+  // Build links passing threshold
+  const links = [];
+  const connectedNodes = new Set();
+  Object.entries(edgeMap).forEach(([key, w]) => {
+    if (w >= minWeight) {
+      const [s, t] = key.split("||");
+      connectedNodes.add(s);
+      connectedNodes.add(t);
+      links.push({
+        source: s,
+        target: t,
+        value: w,
+        lineStyle: {
+          width: Math.min(1 + Math.log2(w + 1) * 1.6, 7),
+          opacity: CURRENT_GRAPH_MODE === "circular" ? 0.55 : 0.45,
+          curveness: CURRENT_GRAPH_MODE === "circular" ? curveness : 0.14
+        }
+      });
+    }
+  });
+
+  // Always keep core advisors even if isolated under strict filter
+  let nodesRaw = Object.values(nodeStats).filter(n =>
+    minWeight === 1 || connectedNodes.has(n.name) || n.role === "院士核心" || n.role === "内部导师"
+  );
+
+  // Sort nodes by Role Order then count desc (makes Circular Layout look super structured!)
+  nodesRaw.sort((a, b) => {
+    const ra = ROLE_ORDER.indexOf(a.role);
+    const rb = ROLE_ORDER.indexOf(b.role);
+    if (ra !== rb) return (ra === -1 ? 99 : ra) - (rb === -1 ? 99 : rb);
+    return b.count - a.count;
+  });
+
+  const hasCit = nodesRaw.some(n => n.citations > 0);
+  const useCit = sizeBy === "citations" && hasCit;
+  const maxMetric = Math.max(1, ...nodesRaw.map(n => useCit ? n.citations : n.count));
+
+  const categories = ROLE_ORDER.map(r => ({
+    name: r,
+    itemStyle: { color: ROLE_COLORS[r] }
+  }));
+
+  const nodes = nodesRaw.map(n => {
+    const metric = useCit ? n.citations : n.count;
+    const symSize = CURRENT_GRAPH_MODE === "circular"
+      ? 12 + Math.sqrt(metric / maxMetric) * 34
+      : 14 + Math.sqrt(metric / maxMetric) * 42;
+    const catIdx = Math.max(0, ROLE_ORDER.indexOf(n.role));
+    return {
+      id: n.name,
+      name: n.name,
+      value: n.count,
+      symbolSize: symSize,
+      category: catIdx,
+      nodeType: "person",
+      meta: n,
+      label: {
+        show: CURRENT_GRAPH_MODE === "circular" ? true : (n.count >= 2 || advisorOnlyRoles.has(n.role)),
+        fontSize: n.role === "院士核心" ? 14 : (advisorOnlyRoles.has(n.role) ? 12 : 10.5),
+        fontWeight: (n.role === "院士核心" || n.role === "内部导师") ? "bold" : "normal"
+      }
+    };
+  });
+
+  const option = {
+    tooltip: {
+      trigger: "item",
+      backgroundColor: "rgba(255,255,255,0.96)",
+      borderColor: "#CBD5E1",
+      textStyle: { color: "#1A202C", fontSize: 12.5 },
+      formatter: (p) => {
+        if (p.dataType === "edge") {
+          return `<b>${p.data.source} ↔ ${p.data.target}</b><br/>共同合作成果：<b>${p.data.value}</b> 项`;
+        }
+        const m = p.data.meta;
+        return `<div style="min-width:170px">
+          <b style="font-size:14px;color:#1B365D">${m.name}</b>
+          <span style="margin-left:6px;padding:1px 6px;border-radius:4px;background:${ROLE_COLORS[m.role]||'#64748B'};color:#fff;font-size:11px">${m.role}</span><br/>
+          <span style="color:#64748B;font-size:11.5px">${m.org}</span><br/>
+          <hr style="margin:5px 0;border:none;border-top:1px solid #E2E8F0"/>
+          参与成果：<b>${m.count}</b> 项（论文 ${m.papers} / 专利 ${m.patents}）<br/>
+          关联被引：<b>${m.citations}</b> 次<br/>
+          <span style="color:#2B6CB0;font-size:11px">点击节点查看详细合作对象 →</span>
+        </div>`;
+      }
+    },
+    legend: [{
+      top: 8,
+      left: "center",
+      data: ROLE_ORDER,
+      textStyle: { fontSize: 11.5, color: "#334155" },
+      itemWidth: 12,
+      itemHeight: 12
+    }],
+    animationDurationUpdate: 800,
+    animationEasingUpdate: "quinticInOut",
+    series: [{
+      name: "朱荣院士课题组合作网络",
+      type: "graph",
+      layout: CURRENT_GRAPH_MODE === "circular" ? "circular" : "force",
+      circular: CURRENT_GRAPH_MODE === "circular" ? { rotateLabel: true } : undefined,
+      force: CURRENT_GRAPH_MODE === "force" ? {
+        repulsion: showStudents ? 380 : 620,
+        gravity: 0.12,
+        edgeLength: [55, 165],
+        layoutAnimation: true
+      } : undefined,
+      roam: true,
+      draggable: true,
+      top: CURRENT_GRAPH_MODE === "circular" ? "16%" : "10%",
+      bottom: CURRENT_GRAPH_MODE === "circular" ? "14%" : "6%",
+      left: "8%",
+      right: "8%",
+      data: nodes,
+      links: links,
+      categories: categories,
+      label: {
+        position: CURRENT_GRAPH_MODE === "circular" ? "right" : "right",
+        formatter: "{b}"
+      },
+      labelLayout: CURRENT_GRAPH_MODE === "force" ? { hideOverlap: true } : undefined,
+      scaleLimit: { min: 0.35, max: 3.5 },
+      lineStyle: {
+        color: "source",
+        curveness: CURRENT_GRAPH_MODE === "circular" ? curveness : 0.15
+      },
+      emphasis: {
+        focus: "adjacency",
+        lineStyle: { width: 5, opacity: 0.95 }
+      }
+    }]
+  };
+
+  networkChart.clear();
+  networkChart.setOption(option);
+}
+
+// Mode 3: Internal Advisor <-> Cooperating Organizations Network
+function renderOrgAdvisorGraph() {
+  const curveness = (parseInt(document.getElementById("edgeCurve").value, 10) || 3) * 0.1;
+  const nodeMap = {};
+  const edgeMap = {};
+
+  FILTERED_ITEMS.forEach(item => {
+    const org = item.org || "本课题组独立";
+    const coop = item.coopAttr || "组内独立";
+    if (org === "本课题组独立") return; // Focus on actual internal-external institutional links
+    const advs = splitNames(item.internalAdvisors);
+    if (!advs.length) return;
+
+    if (!nodeMap[org]) {
+      nodeMap[org] = { name: org, cat: coop, count: 0, papers: 0, patents: 0, citations: 0, nodeType: "org" };
+    }
+    nodeMap[org].count += 1;
+    if (item.itemType === "论文") { nodeMap[org].papers++; nodeMap[org].citations += Number(item.citations) || 0; }
+    else { nodeMap[org].patents++; }
+
+    advs.forEach(a => {
+      if (!nodeMap[a]) {
+        nodeMap[a] = { name: a, cat: "组内核心导师", count: 0, papers: 0, patents: 0, citations: 0, nodeType: "person" };
+      }
+      nodeMap[a].count += 1;
+      if (item.itemType === "论文") nodeMap[a].papers++; else nodeMap[a].patents++;
+
+      const key = `${a}||${org}`;
+      edgeMap[key] = (edgeMap[key] || 0) + 1;
+    });
+  });
+
+  const nodesArr = Object.values(nodeMap).sort((a, b) => {
+    const ca = ORG_CAT_ORDER.indexOf(a.cat);
+    const cb = ORG_CAT_ORDER.indexOf(b.cat);
+    if (ca !== cb) return ca - cb;
+    return b.count - a.count;
+  });
+
+  const maxC = Math.max(1, ...nodesArr.map(n => n.count));
+  const nodes = nodesArr.map(n => ({
+    id: n.name,
+    name: n.name,
+    value: n.count,
+    category: Math.max(0, ORG_CAT_ORDER.indexOf(n.cat)),
+    symbolSize: 16 + Math.sqrt(n.count / maxC) * 36,
+    symbol: n.nodeType === "org" ? "roundRect" : "circle",
+    nodeType: n.nodeType,
+    meta: { name: n.name, role: n.cat, org: n.nodeType === "org" ? "合作机构" : "朱荣院士组", count: n.count, papers: n.papers, patents: n.patents, citations: n.citations },
+    label: { show: true, fontSize: 12, fontWeight: n.nodeType === "person" ? "bold" : "normal" }
+  }));
+
+  const links = Object.entries(edgeMap).map(([k, w]) => {
+    const [s, t] = k.split("||");
+    return {
+      source: s,
+      target: t,
+      value: w,
+      lineStyle: { width: Math.min(1.5 + w * 0.9, 7), opacity: 0.6, curveness }
+    };
+  });
+
+  networkChart.clear();
+  networkChart.setOption({
+    tooltip: {
+      trigger: "item",
+      formatter: (p) => {
+        if (p.dataType === "edge") return `<b>${p.data.source} ↔ ${p.data.target}</b><br/>跨机构合作：<b>${p.data.value}</b> 项`;
+        const m = p.data.meta;
+        return `<b>${m.name}</b> (${m.role})<br/>跨组/外部合作成果：<b>${m.count}</b> 项（论文 ${m.papers} / 专利 ${m.patents}）`;
+      }
+    },
+    legend: [{
+      top: 8, left: "center",
+      data: ORG_CAT_ORDER,
+      textStyle: { fontSize: 12 }
+    }],
+    series: [{
+      type: "graph",
+      layout: "circular",
+      circular: { rotateLabel: true },
+      roam: true,
+      top: "18%",
+      bottom: "16%",
+      left: "12%",
+      right: "12%",
+      data: nodes,
+      links: links,
+      categories: ORG_CAT_ORDER.map(c => ({ name: c, itemStyle: { color: ORG_CAT_COLORS[c] } })),
+      label: { position: "right", formatter: "{b}" },
+      lineStyle: { color: "target", curveness },
+      emphasis: { focus: "adjacency", lineStyle: { width: 5, opacity: 0.95 } }
+    }]
+  });
+}
+
+// Node Inspector Sidebar
+function inspectNode(nodeData) {
+  const m = nodeData.meta;
+  const isOrg = nodeData.nodeType === "org";
+  const related = FILTERED_ITEMS.filter(it => {
+    if (isOrg) return it.org === m.name;
+    const people = new Set([
+      ...splitNames(it.allAuthors),
+      ...splitNames(it.internalAdvisors),
+      ...splitNames(it.externalAdvisors)
+    ]);
+    return people.has(m.name);
+  });
+
+  const coCounts = {};
+  related.forEach(it => {
+    const targets = isOrg ? splitNames(it.internalAdvisors) : splitNames(it.allAuthors);
+    targets.forEach(t => {
+      if (t !== m.name) coCounts[t] = (coCounts[t] || 0) + 1;
+    });
+  });
+  const topCos = Object.entries(coCounts).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const pillColor = ROLE_COLORS[m.role] || ORG_CAT_COLORS[m.role] || "#2B6CB0";
+
+  const recentTitles = related.slice().sort((a, b) => (b.year || 0) - (a.year || 0)).slice(0, 5);
+
+  document.getElementById("nodeInspector").innerHTML = `
+    <div class="node-card-head">
+      <div>
+        <span class="node-name">${m.name}</span>
+        <span class="role-pill" style="background:${pillColor}">${m.role}</span>
+      </div>
+      <div class="node-org">${m.org || ""}${m.bio ? " · " + m.bio : ""}</div>
+      <div class="mini-stats">
+        <div class="mini-stat"><b>${related.filter(x=>x.itemType==="论文").length}</b><span>参与论文</span></div>
+        <div class="mini-stat"><b>${related.filter(x=>x.itemType==="专利").length}</b><span>参与专利</span></div>
+        <div class="mini-stat"><b>${related.reduce((s,x)=>s+(Number(x.citations)||0),0)}</b><span>关联被引</span></div>
+      </div>
+      <button class="btn btn-outline btn-sm" style="width:100%;margin-top:10px;justify-content:center" onclick="filterTableByKeyword('${m.name.replace(/'/g,"\\'")}')">
+        📋 在下方明细表查看全部 ${related.length} 项成果
+      </button>
+    </div>
+
+    <div class="coauthor-list">
+      <h4>${isOrg ? "本组主要对接导师" : "最紧密合作对象 Top 10"}</h4>
+      ${topCos.length ? topCos.map(([nm, cnt]) => `
+        <div class="coauthor-row">
+          <span>${nm}</span>
+          <span class="co-cnt">${cnt} 次</span>
+        </div>
+      `).join("") : '<div style="font-size:12px;color:#94A3B8">暂无合著记录</div>'}
+    </div>
+
+    <div class="coauthor-list">
+      <h4>近期代表作预览</h4>
+      ${recentTitles.map(r => `
+        <div style="font-size:12px;padding:5px 0;border-bottom:1px dashed #EDF2F7">
+          <span class="tag ${r.itemType==='论文'?'tag-paper':'tag-patent'}">${r.year}</span>
+          <span style="color:#1E293B">${r.title.length > 52 ? r.title.slice(0,52) + "…" : r.title}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function filterTableByKeyword(kw) {
+  document.getElementById("tableSearch").value = kw;
+  renderTable();
+  document.getElementById("tableSearch").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// ============================================================================
+// 6. FOUR DASHBOARD ANALYTICS CHARTS
+// ============================================================================
+function renderYearChart() {
+  const yearMap = {};
+  FILTERED_ITEMS.forEach(it => {
+    const y = parseInt(it.year, 10);
+    if (isNaN(y)) return;
+    if (!yearMap[y]) yearMap[y] = { en: 0, cn: 0, pat: 0 };
+    if (it.itemType === "专利") yearMap[y].pat++;
+    else if (it.lang === "英文") yearMap[y].en++;
+    else yearMap[y].cn++;
+  });
+  const years = Object.keys(yearMap).map(Number).sort((a, b) => a - b);
+  let cum = 0;
+  const cumArr = years.map(y => (cum += yearMap[y].en + yearMap[y].cn + yearMap[y].pat));
+
+  yearChart.setOption({
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+    legend: { top: 4, textStyle: { fontSize: 11.5 } },
+    grid: { left: 42, right: 44, top: 42, bottom: 32 },
+    xAxis: { type: "category", data: years.map(String) },
+    yAxis: [
+      { type: "value", name: "年度项数", minInterval: 1 },
+      { type: "value", name: "累计", splitLine: { show: false } }
+    ],
+    series: [
+      { name: "英文论文", type: "bar", stack: "s", itemStyle: { color: "#1B365D" }, data: years.map(y => yearMap[y].en) },
+      { name: "中文论文", type: "bar", stack: "s", itemStyle: { color: "#4299E1" }, data: years.map(y => yearMap[y].cn) },
+      { name: "发明专利", type: "bar", stack: "s", itemStyle: { color: "#D69E2E" }, data: years.map(y => yearMap[y].pat) },
+      { name: "累计成果", type: "line", yAxisIndex: 1, smooth: true, itemStyle: { color: "#0D9488" }, lineStyle: { width: 2.5 }, data: cumArr }
+    ]
+  }, true);
+}
+
+function renderJournalChart() {
+  const jMap = {};
+  FILTERED_ITEMS.filter(x => x.itemType === "论文").forEach(p => {
+    const j = p.journal || "未填期刊";
+    if (!jMap[j]) jMap[j] = { cnt: 0, lang: p.lang };
+    jMap[j].cnt++;
+  });
+  const top15 = Object.entries(jMap).sort((a, b) => b[1].cnt - a[1].cnt).slice(0, 15).reverse();
+
+  journalChart.setOption({
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+    grid: { left: 190, right: 28, top: 18, bottom: 26 },
+    xAxis: { type: "value", minInterval: 1 },
+    yAxis: {
+      type: "category",
+      data: top15.map(x => x[0]),
+      axisLabel: {
+        fontSize: 11,
+        formatter: v => v.length > 26 ? v.slice(0, 26) + "…" : v
+      }
+    },
+    series: [{
+      name: "录用篇数",
+      type: "bar",
+      barMaxWidth: 16,
+      label: { show: true, position: "right", fontSize: 11, fontWeight: "bold" },
+      data: top15.map(([name, info]) => ({
+        value: info.cnt,
+        itemStyle: { color: info.lang === "中文" ? "#2B6CB0" : "#1B365D", borderRadius: [0, 4, 4, 0] }
+      }))
+    }]
+  }, true);
+}
+
+function switchRankMode(mode, btn) {
+  CURRENT_RANK_MODE = mode;
+  btn.parentElement.querySelectorAll(".seg-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderPeopleChart();
+}
+
+function renderPeopleChart() {
+  const roleMap = buildRoleMap();
+  const stats = {}; // name -> { inGroup, extCoop }
+  const advisorRoles = new Set(["院士核心", "内部导师", "全重协同导师", "校内跨组导师", "外部合作导师"]);
+
+  FILTERED_ITEMS.forEach(it => {
+    const isExt = it.coopAttr && it.coopAttr !== "组内独立";
+    if (CURRENT_RANK_MODE === "advisor") {
+      const advs = Array.from(new Set([...splitNames(it.internalAdvisors), ...splitNames(it.externalAdvisors)]));
+      advs.forEach(a => {
+        if (!advisorRoles.has(getPersonInfo(a, roleMap).role)) return;
+        if (!stats[a]) stats[a] = { inGroup: 0, extCoop: 0 };
+        if (isExt) stats[a].extCoop++; else stats[a].inGroup++;
+      });
+    } else {
+      const fa = it.firstAuthor;
+      if (!fa) return;
+      const r = getPersonInfo(fa, roleMap).role;
+      if (r === "院士核心" || r === "内部导师" || r === "校内跨组导师") return;
+      if (!stats[fa]) stats[fa] = { inGroup: 0, extCoop: 0 };
+      if (isExt) stats[fa].extCoop++; else stats[fa].inGroup++;
+    }
+  });
+
+  const ranked = Object.entries(stats)
+    .map(([name, v]) => ({ name, ...v, total: v.inGroup + v.extCoop }))
+    .sort((a, b) => b.total - a.total)
+    .slice(0, 14)
+    .reverse();
+
+  peopleChart.setOption({
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+    legend: { top: 4, textStyle: { fontSize: 11.5 } },
+    grid: { left: 90, right: 30, top: 36, bottom: 24 },
+    xAxis: { type: "value", minInterval: 1 },
+    yAxis: { type: "category", data: ranked.map(x => x.name), axisLabel: { fontSize: 11.5 } },
+    series: [
+      { name: "组内独立", type: "bar", stack: "p", barMaxWidth: 16, itemStyle: { color: "#2B6CB0" }, data: ranked.map(x => x.inGroup) },
+      { name: "跨组/外部合作", type: "bar", stack: "p", barMaxWidth: 16, itemStyle: { color: "#D69E2E" }, data: ranked.map(x => x.extCoop) }
+    ]
+  }, true);
+}
+
+function renderCoopChart() {
+  const coopCounts = { "组内独立": 0, "校内跨组合作": 0, "校外高校/科研院所": 0, "校外企业合作": 0 };
+  const advCounts = { "仅内部导师": 0, "内部导师+外部/跨组导师": 0 };
+
+  FILTERED_ITEMS.forEach(it => {
+    if (coopCounts[it.coopAttr] !== undefined) coopCounts[it.coopAttr]++;
+    if (advCounts[it.advisorMode] !== undefined) advCounts[it.advisorMode]++;
+  });
+
+  coopChart.setOption({
+    tooltip: { trigger: "item", formatter: "{a}<br/><b>{b}</b>: {c} 项 ({d}%)" },
+    legend: { bottom: 4, textStyle: { fontSize: 11 } },
+    series: [
+      {
+        name: "导师合作层级",
+        type: "pie",
+        selectedMode: "single",
+        radius: [0, "38%"],
+        center: ["50%", "45%"],
+        label: { position: "inner", fontSize: 11, color: "#fff", formatter: "{b}\n{d}%" },
+        data: [
+          { value: advCounts["仅内部导师"], name: "仅内部导师", itemStyle: { color: "#1B365D" } },
+          { value: advCounts["内部导师+外部/跨组导师"], name: "内外导师联合", itemStyle: { color: "#DC2626" } }
+        ]
+      },
+      {
+        name: "内外部合作属性",
+        type: "pie",
+        radius: ["50%", "72%"],
+        center: ["50%", "45%"],
+        label: { fontSize: 11.5, formatter: "{b}: {c} ({d}%)" },
+        data: [
+          { value: coopCounts["组内独立"], name: "组内独立", itemStyle: { color: "#3182CE" } },
+          { value: coopCounts["校内跨组合作"], name: "校内跨组合作", itemStyle: { color: "#7C3AED" } },
+          { value: coopCounts["校外高校/科研院所"], name: "校外高校/科研院所", itemStyle: { color: "#E53E3E" } },
+          { value: coopCounts["校外企业合作"], name: "校外企业合作", itemStyle: { color: "#D69E2E" } }
+        ]
+      }
+    ]
+  }, true);
+}
+
+// ============================================================================
+// 7. SEARCHABLE DETAIL TABLE
+// ============================================================================
+function coopTagClass(attr) {
+  if (attr === "校内跨组合作") return "tag-coop-campus";
+  if (attr === "校外高校/科研院所") return "tag-coop-uni";
+  if (attr === "校外企业合作") return "tag-coop-ent";
+  return "tag-coop-in";
+}
+
+function renderTable() {
+  const kw = (document.getElementById("tableSearch").value || "").trim().toLowerCase();
+  const rows = FILTERED_ITEMS.filter(it => {
+    if (!kw) return true;
+    const hay = [
+      it.id, it.year, it.title, it.journal, it.allAuthors,
+      it.internalAdvisors, it.externalAdvisors, it.org, it.coopAttr,
+      it.area, it.doi, it.note
+    ].join(" ").toLowerCase();
+    return hay.includes(kw);
+  }).sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
+
+  document.getElementById("tableCountHint").textContent = `当前显示 ${rows.length} 条记录`;
+  const tbody = document.getElementById("detailTableBody");
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:28px;color:#94A3B8">没有匹配当前筛选条件的记录</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td>
+        <span class="tag ${r.itemType==='论文'?'tag-paper':'tag-patent'}">${r.itemType}</span>
+        ${r.itemType==='论文' ? `<div style="margin-top:3px"><span class="tag ${r.lang==='英文'?'tag-en':'tag-cn'}">${r.lang}</span></div>` : ""}
+      </td>
+      <td><b>${r.year || "-"}</b></td>
+      <td>
+        <div style="font-weight:600;color:#0F172A">${r.title}</div>
+        ${r.area ? `<div style="font-size:11px;color:#64748B;margin-top:2px">方向：${r.area}</div>` : ""}
+      </td>
+      <td>
+        <div>${r.journal || "-"}</div>
+        ${r.tier ? `<div style="font-size:11px;color:#2B6CB0;margin-top:2px">${r.tier}</div>` : ""}
+      </td>
+      <td>${r.allAuthors || "-"}</td>
+      <td>
+        <div><b>内：</b>${r.internalAdvisors || "-"}</div>
+        ${r.externalAdvisors ? `<div style="color:#DC2626"><b>外/跨：</b>${r.externalAdvisors}</div>` : ""}
+      </td>
+      <td>
+        <span class="tag ${coopTagClass(r.coopAttr)}">${r.coopAttr || "组内独立"}</span>
+        <div style="font-size:11.5px;color:#475569;margin-top:3px">${r.org || "-"}</div>
+      </td>
+      <td style="text-align:right;font-weight:700">${r.itemType==='论文' ? (r.citations || 0) : "-"}</td>
+      <td style="font-size:11.5px;color:#475569">
+        <div>${r.doi || "-"}</div>
+        ${r.note ? `<div style="color:#94A3B8;margin-top:2px">${r.note}</div>` : ""}
+      </td>
+    </tr>
+  `).join("");
+}
+
+// ============================================================================
+// 8. EXCEL DRAG & DROP + SHEETJS PARSER (Supports Infinite User Additions!)
+// ============================================================================
+function exportGraphPNG() {
+  if (!networkChart) return;
+  const url = networkChart.getDataURL({
+    type: "png",
+    pixelRatio: 2,
+    backgroundColor: "#FFFFFF"
+  });
+  const a = document.createElement("a");
+  const modeNames = { force: "力导向合作网络图", circular: "环形合作关系图", org: "导师合作单位图谱" };
+  a.href = url;
+  a.download = `朱荣院士课题组_${modeNames[CURRENT_GRAPH_MODE] || "图谱"}.png`;
+  a.click();
+  showToast("已导出 2 倍高清 PNG 图谱，可直接插入 PPT 或申报材料！");
+}
+
+function exportFilteredCSV() {
+  const headers = ["类型","编号","年份","题目","语种","期刊/专利状态","第一作者/发明人","全部作者","涉及内部导师","涉及外部导师","导师合作模式","内外部合作属性","合作单位","被引次数","卷期/DOI/专利号"];
+  const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [headers.map(esc).join(",")];
+  FILTERED_ITEMS.forEach(r => {
+    lines.push([
+      r.itemType, r.id, r.year, r.title, r.lang, r.journal, r.firstAuthor,
+      r.allAuthors, r.internalAdvisors, r.externalAdvisors, r.advisorMode,
+      r.coopAttr, r.org, r.citations, r.doi
+    ].map(esc).join(","));
+  });
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "朱荣院士课题组_筛选明细导出.csv";
+  a.click();
+  showToast(`已导出当前筛选结果（共 ${FILTERED_ITEMS.length} 条记录）`);
+}
+
+// Start
+bootstrap();
+</script>
+</body>
+</html>
