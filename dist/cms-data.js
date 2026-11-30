@@ -227,6 +227,21 @@ window.SITE_CMS = {
           "zh": "Fuhai Liu; Run Mou; Rong Zhu; Chen Sun; Kai Dong; Guangsheng Wei; Xing Du; Yu Chen. Effect of Furnace Lining Structure on the Flow Field in the 35t Top-blowing Converter Steelmaking Process. ISIJ International, 2024. DOI: 10.2355/isijinternational.isijint-2023-468",
           "en": "Fuhai Liu; Run Mou; Rong Zhu; Chen Sun; Kai Dong; Guangsheng Wei; Xing Du; Yu Chen. Effect of Furnace Lining Structure on the Flow Field in the 35t Top-blowing Converter Steelmaking Process. ISIJ International, 2024. DOI: 10.2355/isijinternational.isijint-2023-468",
           "url": "https://www.jstage.jst.go.jp/article/isijinternational/64/9/64_ISIJINT-2023-468/_article"
+        },
+        {
+          "zh": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "en": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "url": "https://link.springer.com/article/10.1007/s42243-026-01919-9"
+        },
+        {
+          "zh": "Yun Zhou; Rong Zhu; Kai Dong. Experimental Study on Decarburization and Chromium Retention in Stainless Steel Smelting with CO2 as Alternative to N2. steel research international, 2022. DOI: 10.1002/srin.202200200",
+          "en": "Yun Zhou; Rong Zhu; Kai Dong. Experimental Study on Decarburization and Chromium Retention in Stainless Steel Smelting with CO2 as Alternative to N2. steel research international, 2022. DOI: 10.1002/srin.202200200",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/srin.202200200"
+        },
+        {
+          "zh": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong. Study on the melting characteristics of steel scrap in molten steel. Ironmaking & Steelmaking, 2019. DOI: 10.1080/03019233.2019.1609738",
+          "en": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong. Study on the melting characteristics of steel scrap in molten steel. Ironmaking & Steelmaking, 2019. DOI: 10.1080/03019233.2019.1609738",
+          "url": "https://journals.sagepub.com/doi/10.1080/03019233.2019.1609738"
         }
       ],
       "projects": [
@@ -456,6 +471,16 @@ window.SITE_CMS = {
           "zh": "Fuhai Liu; Run Mou; Rong Zhu; Chen Sun; Kai Dong; Guangsheng Wei; Xing Du; Yu Chen. Effect of Furnace Lining Structure on the Flow Field in the 35t Top-blowing Converter Steelmaking Process. ISIJ International, 2024. DOI: 10.2355/isijinternational.isijint-2023-468",
           "en": "Fuhai Liu; Run Mou; Rong Zhu; Chen Sun; Kai Dong; Guangsheng Wei; Xing Du; Yu Chen. Effect of Furnace Lining Structure on the Flow Field in the 35t Top-blowing Converter Steelmaking Process. ISIJ International, 2024. DOI: 10.2355/isijinternational.isijint-2023-468",
           "url": "https://www.jstage.jst.go.jp/article/isijinternational/64/9/64_ISIJINT-2023-468/_article"
+        },
+        {
+          "zh": "Yun Zhou; Rong Zhu; Kai Dong. Experimental Study on Decarburization and Chromium Retention in Stainless Steel Smelting with CO2 as Alternative to N2. steel research international, 2022. DOI: 10.1002/srin.202200200",
+          "en": "Yun Zhou; Rong Zhu; Kai Dong. Experimental Study on Decarburization and Chromium Retention in Stainless Steel Smelting with CO2 as Alternative to N2. steel research international, 2022. DOI: 10.1002/srin.202200200",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/srin.202200200"
+        },
+        {
+          "zh": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong. Study on the melting characteristics of steel scrap in molten steel. Ironmaking & Steelmaking, 2019. DOI: 10.1080/03019233.2019.1609738",
+          "en": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong. Study on the melting characteristics of steel scrap in molten steel. Ironmaking & Steelmaking, 2019. DOI: 10.1080/03019233.2019.1609738",
+          "url": "https://journals.sagepub.com/doi/10.1080/03019233.2019.1609738"
         }
       ],
       "projects": [
@@ -690,6 +715,16 @@ window.SITE_CMS = {
           "zh": "Fuhai Liu; Run Mou; Rong Zhu; Chen Sun; Kai Dong; Guangsheng Wei; Xing Du; Yu Chen. Effect of Furnace Lining Structure on the Flow Field in the 35t Top-blowing Converter Steelmaking Process. ISIJ International, 2024. DOI: 10.2355/isijinternational.isijint-2023-468",
           "en": "Fuhai Liu; Run Mou; Rong Zhu; Chen Sun; Kai Dong; Guangsheng Wei; Xing Du; Yu Chen. Effect of Furnace Lining Structure on the Flow Field in the 35t Top-blowing Converter Steelmaking Process. ISIJ International, 2024. DOI: 10.2355/isijinternational.isijint-2023-468",
           "url": "https://www.jstage.jst.go.jp/article/isijinternational/64/9/64_ISIJINT-2023-468/_article"
+        },
+        {
+          "zh": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "en": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "url": "https://link.springer.com/article/10.1007/s42243-026-01919-9"
+        },
+        {
+          "zh": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong. Study on the melting characteristics of steel scrap in molten steel. Ironmaking & Steelmaking, 2019. DOI: 10.1080/03019233.2019.1609738",
+          "en": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong. Study on the melting characteristics of steel scrap in molten steel. Ironmaking & Steelmaking, 2019. DOI: 10.1080/03019233.2019.1609738",
+          "url": "https://journals.sagepub.com/doi/10.1080/03019233.2019.1609738"
         }
       ],
       "patents": [
@@ -882,6 +917,11 @@ window.SITE_CMS = {
           "zh": "Chao Feng; Fuhai Liu; Rong Zhu; Kai Dong; Guangsheng Wei; Xia Tao. Computational Investigation of Coherent Jet Behavior Generated by H₂ Shrouding Flow. Metallurgical and Materials Transactions B, 2024. DOI: 10.1007/s11663-023-02980-5",
           "en": "Chao Feng; Fuhai Liu; Rong Zhu; Kai Dong; Guangsheng Wei; Xia Tao. Computational Investigation of Coherent Jet Behavior Generated by H₂ Shrouding Flow. Metallurgical and Materials Transactions B, 2024. DOI: 10.1007/s11663-023-02980-5",
           "url": "https://link.springer.com/article/10.1007/s11663-023-02980-5"
+        },
+        {
+          "zh": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "en": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "url": "https://link.springer.com/article/10.1007/s42243-026-01919-9"
         }
       ],
       "patents": [
@@ -1628,6 +1668,11 @@ window.SITE_CMS = {
           "zh": "Ceng Li; Guangsheng Wei; Rong Zhu; Fuhai Liu; Chengjin Han; Linghui Meng. Characterization of Supersonic Gas-solid Blowing Jets from a Cluster Oxygen Lance at Different Powder Flow Rates and Ambient Temperatures. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-158",
           "en": "Ceng Li; Guangsheng Wei; Rong Zhu; Fuhai Liu; Chengjin Han; Linghui Meng. Characterization of Supersonic Gas-solid Blowing Jets from a Cluster Oxygen Lance at Different Powder Flow Rates and Ambient Temperatures. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-158",
           "url": "https://www.jstage.jst.go.jp/article/isijinternational/66/1/66_ISIJINT-2025-158/_pdf/-char/en"
+        },
+        {
+          "zh": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "en": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "url": "https://link.springer.com/article/10.1007/s42243-026-01919-9"
         }
       ],
       "patents": [],
@@ -2079,7 +2124,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2024,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Fuhai Liu; Yayu Wu; Sibao Zeng; Rong Zhu; Kai Dong; Guangsheng Wei; Yitong Pan. Simulation and Application of Top-blowing Lance with Various Inclination Angles in Decarburization Ladle Furnace. ISIJ International, 2025. DOI: 10.2355/isijinternational.isijint-2024-311",
+          "en": "Fuhai Liu; Yayu Wu; Sibao Zeng; Rong Zhu; Kai Dong; Guangsheng Wei; Yitong Pan. Simulation and Application of Top-blowing Lance with Various Inclination Angles in Decarburization Ladle Furnace. ISIJ International, 2025. DOI: 10.2355/isijinternational.isijint-2024-311",
+          "url": "https://www.jstage.jst.go.jp/article/isijinternational/65/3/65_ISIJINT-2024-311/_article"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -2277,7 +2328,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2024,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Fuhai Liu; Yayu Wu; Sibao Zeng; Rong Zhu; Kai Dong; Guangsheng Wei; Yitong Pan. Simulation and Application of Top-blowing Lance with Various Inclination Angles in Decarburization Ladle Furnace. ISIJ International, 2025. DOI: 10.2355/isijinternational.isijint-2024-311",
+          "en": "Fuhai Liu; Yayu Wu; Sibao Zeng; Rong Zhu; Kai Dong; Guangsheng Wei; Yitong Pan. Simulation and Application of Top-blowing Lance with Various Inclination Angles in Decarburization Ladle Furnace. ISIJ International, 2025. DOI: 10.2355/isijinternational.isijint-2024-311",
+          "url": "https://www.jstage.jst.go.jp/article/isijinternational/65/3/65_ISIJINT-2024-311/_article"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -2319,7 +2376,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2023,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Ceng Li; Guangsheng Wei; Rong Zhu; Fuhai Liu; Chengjin Han; Linghui Meng. Characterization of Supersonic Gas-solid Blowing Jets from a Cluster Oxygen Lance at Different Powder Flow Rates and Ambient Temperatures. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-158",
+          "en": "Ceng Li; Guangsheng Wei; Rong Zhu; Fuhai Liu; Chengjin Han; Linghui Meng. Characterization of Supersonic Gas-solid Blowing Jets from a Cluster Oxygen Lance at Different Powder Flow Rates and Ambient Temperatures. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-158",
+          "url": "https://www.jstage.jst.go.jp/article/isijinternational/66/1/66_ISIJINT-2025-158/_pdf/-char/en"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -2361,7 +2424,18 @@ window.SITE_CMS = {
       },
       "entryYear": 2023,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Linghui Meng; Fuhai Liu; Rong Zhu; Kai Dong; Guangsheng Wei; Chao Feng. Effect of Oxygen Lance Structure on the Flow Field in the 100 t K-OBM Converter. ISIJ International, 2025. DOI: 10.2355/isijinternational.isijint-2025-093",
+          "en": "Linghui Meng; Fuhai Liu; Rong Zhu; Kai Dong; Guangsheng Wei; Chao Feng. Effect of Oxygen Lance Structure on the Flow Field in the 100 t K-OBM Converter. ISIJ International, 2025. DOI: 10.2355/isijinternational.isijint-2025-093",
+          "url": "https://www.jstage.jst.go.jp/article/isijinternational/65/8/65_ISIJINT-2025-093/_article"
+        },
+        {
+          "zh": "Ceng Li; Guangsheng Wei; Rong Zhu; Fuhai Liu; Chengjin Han; Linghui Meng. Characterization of Supersonic Gas-solid Blowing Jets from a Cluster Oxygen Lance at Different Powder Flow Rates and Ambient Temperatures. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-158",
+          "en": "Ceng Li; Guangsheng Wei; Rong Zhu; Fuhai Liu; Chengjin Han; Linghui Meng. Characterization of Supersonic Gas-solid Blowing Jets from a Cluster Oxygen Lance at Different Powder Flow Rates and Ambient Temperatures. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-158",
+          "url": "https://www.jstage.jst.go.jp/article/isijinternational/66/1/66_ISIJINT-2025-158/_pdf/-char/en"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -2487,7 +2561,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2023,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Huapeng Yang; Chao Feng; Yubin Li; Feihong Guo; Rong Zhu; Minke Zhang; Xing Wang; Xin Du; Liyun Huo; Fuxin Wen; Tao Ren; Guangsheng Wei; Fuhai Liu. Typical Case of Converter Smelting with High Cooling Ratio in Chinese Iron and Steel Enterprises: CO₂ Emission Analysis. Materials, 2025. DOI: 10.3390/ma18010065",
+          "en": "Huapeng Yang; Chao Feng; Yubin Li; Feihong Guo; Rong Zhu; Minke Zhang; Xing Wang; Xin Du; Liyun Huo; Fuxin Wen; Tao Ren; Guangsheng Wei; Fuhai Liu. Typical Case of Converter Smelting with High Cooling Ratio in Chinese Iron and Steel Enterprises: CO₂ Emission Analysis. Materials, 2025. DOI: 10.3390/ma18010065",
+          "url": "https://www.mdpi.com/1996-1944/18/1/65/pdf?version=1735291116"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -2529,7 +2609,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2026,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Hongjin Zhang; Guangsheng Wei; Fuhai Liu; Shenghai Han; Xiaodan Zhong; Jianzhong Wang; Xiaoyun Luo. Analysis of EAF Energy Efficiency Characteristics Based on Industrial Data and Energy Balance. Metals, 2026. DOI: 10.3390/met16060594",
+          "en": "Hongjin Zhang; Guangsheng Wei; Fuhai Liu; Shenghai Han; Xiaodan Zhong; Jianzhong Wang; Xiaoyun Luo. Analysis of EAF Energy Efficiency Characteristics Based on Industrial Data and Energy Balance. Metals, 2026. DOI: 10.3390/met16060594",
+          "url": "https://www.mdpi.com/2075-4701/16/6/594"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -2613,7 +2699,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2022,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "en": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+          "url": "https://link.springer.com/article/10.1007/s42243-026-01919-9"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -2655,7 +2747,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2021,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Hongjin Zhang; Guangsheng Wei; Fuhai Liu; Shenghai Han; Xiaodan Zhong; Jianzhong Wang; Xiaoyun Luo. Analysis of EAF Energy Efficiency Characteristics Based on Industrial Data and Energy Balance. Metals, 2026. DOI: 10.3390/met16060594",
+          "en": "Hongjin Zhang; Guangsheng Wei; Fuhai Liu; Shenghai Han; Xiaodan Zhong; Jianzhong Wang; Xiaoyun Luo. Analysis of EAF Energy Efficiency Characteristics Based on Industrial Data and Energy Balance. Metals, 2026. DOI: 10.3390/met16060594",
+          "url": "https://www.mdpi.com/2075-4701/16/6/594"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -2777,7 +2875,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2025,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Fuhai Liu; Jialin Guo; Bin Tong; Rong Zhu; Guangsheng Wei; Kai Dong. Computational Fluid Dynamics of Multiphase Behavior by Centre CaO–O₂ Mixed Injection Method in 100 t Converter. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-263",
+          "en": "Fuhai Liu; Jialin Guo; Bin Tong; Rong Zhu; Guangsheng Wei; Kai Dong. Computational Fluid Dynamics of Multiphase Behavior by Centre CaO–O₂ Mixed Injection Method in 100 t Converter. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-263",
+          "url": "https://www.jstage.jst.go.jp/article/isijinternational/66/1/66_ISIJINT-2025-263/_pdf"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -3235,7 +3339,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2025,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Fuhai Liu; Jialin Guo; Bin Tong; Rong Zhu; Guangsheng Wei; Kai Dong. Computational Fluid Dynamics of Multiphase Behavior by Centre CaO–O₂ Mixed Injection Method in 100 t Converter. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-263",
+          "en": "Fuhai Liu; Jialin Guo; Bin Tong; Rong Zhu; Guangsheng Wei; Kai Dong. Computational Fluid Dynamics of Multiphase Behavior by Centre CaO–O₂ Mixed Injection Method in 100 t Converter. ISIJ International, 2026. DOI: 10.2355/isijinternational.isijint-2025-263",
+          "url": "https://www.jstage.jst.go.jp/article/isijinternational/66/1/66_ISIJINT-2025-263/_pdf"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -4667,7 +4777,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2009,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Ming Lv; Rong Zhu; Xinyan Wei; Hui Wang; Xiurong Bi. Research on Top and Bottom Mixed Blowing CO₂ in Converter Steelmaking Process. Steel Research International, 2012. DOI: 10.1002/srin.201100166",
+          "en": "Ming Lv; Rong Zhu; Xinyan Wei; Hui Wang; Xiurong Bi. Research on Top and Bottom Mixed Blowing CO₂ in Converter Steelmaking Process. Steel Research International, 2012. DOI: 10.1002/srin.201100166",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/srin.201100166"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -4776,7 +4892,13 @@ window.SITE_CMS = {
       },
       "entryYear": 1999,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "张海宁; 朱荣; 逯志方; 李桂海; 马国宏. 炼钢过程中煤气预测及优化系统. 北京科技大学学报, 2011. DOI: 10.13374/j.issn1001-053x.2011.s1.009",
+          "en": "张海宁; 朱荣; 逯志方; 李桂海; 马国宏. 炼钢过程中煤气预测及优化系统. 北京科技大学学报, 2011. DOI: 10.13374/j.issn1001-053x.2011.s1.009",
+          "url": "https://cje.ustb.edu.cn/cn/article/pdf/preview/10.13374/j.issn1001-053x.2011.s1.009.pdf"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -4885,7 +5007,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2013,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Guangsheng Wei; Rong Zhu; Yun Wang; Kai Dong; Xuetao Wu; Runzao Liu; Fengwu Chen. Simulation and application of pulsating bottom-blowing in EAF steelmaking. Ironmaking & Steelmaking, 2018. DOI: 10.1080/03019233.2018.1498759",
+          "en": "Guangsheng Wei; Rong Zhu; Yun Wang; Kai Dong; Xuetao Wu; Runzao Liu; Fengwu Chen. Simulation and application of pulsating bottom-blowing in EAF steelmaking. Ironmaking & Steelmaking, 2018. DOI: 10.1080/03019233.2018.1498759",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03019233.2018.1498759"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -4946,7 +5074,23 @@ window.SITE_CMS = {
       },
       "entryYear": 2015,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Guangsheng Wei; Rong Zhu; Yun Wang; Kai Dong; Xuetao Wu; Runzao Liu; Fengwu Chen. Simulation and application of pulsating bottom-blowing in EAF steelmaking. Ironmaking & Steelmaking, 2018. DOI: 10.1080/03019233.2018.1498759",
+          "en": "Guangsheng Wei; Rong Zhu; Yun Wang; Kai Dong; Xuetao Wu; Runzao Liu; Fengwu Chen. Simulation and application of pulsating bottom-blowing in EAF steelmaking. Ironmaking & Steelmaking, 2018. DOI: 10.1080/03019233.2018.1498759",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03019233.2018.1498759"
+        },
+        {
+          "zh": "Guangsheng Wei; Rong Zhu; Baochen Han; Shufeng Yang; Kai Dong; Xuetao Wu. Simulation and Application of Submerged CO₂-O₂ Injection in Electric Arc Furnace Steelmaking: Modeling and Arrangement of Submerged nozzles. Metallurgical and Materials Transactions B, 2020. DOI: 10.1007/s11663-020-01816-w",
+          "en": "Guangsheng Wei; Rong Zhu; Baochen Han; Shufeng Yang; Kai Dong; Xuetao Wu. Simulation and Application of Submerged CO₂-O₂ Injection in Electric Arc Furnace Steelmaking: Modeling and Arrangement of Submerged nozzles. Metallurgical and Materials Transactions B, 2020. DOI: 10.1007/s11663-020-01816-w",
+          "url": "https://link.springer.com/article/10.1007/s11663-020-01816-w"
+        },
+        {
+          "zh": "Guangsheng Wei; Rong Zhu; Shufeng Yang; Xuetao Wu; Kai Dong. Simulation and application of submerged CO₂–O₂ injection in EAF steelmaking: combined blowing equipment arrangement and industrial application. Ironmaking & Steelmaking, 2021. DOI: 10.1080/03019233.2021.1896068",
+          "en": "Guangsheng Wei; Rong Zhu; Shufeng Yang; Xuetao Wu; Kai Dong. Simulation and application of submerged CO₂–O₂ injection in EAF steelmaking: combined blowing equipment arrangement and industrial application. Ironmaking & Steelmaking, 2021. DOI: 10.1080/03019233.2021.1896068",
+          "url": "https://journals.sagepub.com/doi/10.1080/03019233.2021.1896068"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -5459,7 +5603,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2010,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "张海宁; 朱荣; 逯志方; 李桂海; 马国宏. 炼钢过程中煤气预测及优化系统. 北京科技大学学报, 2011. DOI: 10.13374/j.issn1001-053x.2011.s1.009",
+          "en": "张海宁; 朱荣; 逯志方; 李桂海; 马国宏. 炼钢过程中煤气预测及优化系统. 北京科技大学学报, 2011. DOI: 10.13374/j.issn1001-053x.2011.s1.009",
+          "url": "https://cje.ustb.edu.cn/cn/article/pdf/preview/10.13374/j.issn1001-053x.2011.s1.009.pdf"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -5744,7 +5894,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2015,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Fu-hai Liu; Liu-jie Yao; Hao-ran Ma. Effect of shrouding nozzle arrangement on the flow field characteristics of coherent jet. Chinese Journal of Engineering, 2018. DOI: 10.13374/j.issn2095-9389.2018.s1.017",
+          "en": "Fu-hai Liu; Liu-jie Yao; Hao-ran Ma. Effect of shrouding nozzle arrangement on the flow field characteristics of coherent jet. Chinese Journal of Engineering, 2018. DOI: 10.13374/j.issn2095-9389.2018.s1.017",
+          "url": "https://cje.ustb.edu.cn/en/article/doi/10.13374/j.issn2095-9389.2018.s1.017"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -5862,7 +6018,18 @@ window.SITE_CMS = {
       },
       "entryYear": 2017,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Guangsheng Wei; Rong Zhu; Baochen Han; Shufeng Yang; Kai Dong; Xuetao Wu. Simulation and Application of Submerged CO₂-O₂ Injection in Electric Arc Furnace Steelmaking: Modeling and Arrangement of Submerged nozzles. Metallurgical and Materials Transactions B, 2020. DOI: 10.1007/s11663-020-01816-w",
+          "en": "Guangsheng Wei; Rong Zhu; Baochen Han; Shufeng Yang; Kai Dong; Xuetao Wu. Simulation and Application of Submerged CO₂-O₂ Injection in Electric Arc Furnace Steelmaking: Modeling and Arrangement of Submerged nozzles. Metallurgical and Materials Transactions B, 2020. DOI: 10.1007/s11663-020-01816-w",
+          "url": "https://link.springer.com/article/10.1007/s11663-020-01816-w"
+        },
+        {
+          "zh": "魏光升; 韩宝臣; 朱荣. CO₂作为RH提升气的冶金反应行为研究. 工程科学学报, 2020. DOI: 10.13374/j.issn2095-9389.2019.06.30.001",
+          "en": "魏光升; 韩宝臣; 朱荣. CO₂作为RH提升气的冶金反应行为研究. 工程科学学报, 2020. DOI: 10.13374/j.issn2095-9389.2019.06.30.001",
+          "url": "https://cje.ustb.edu.cn/article/doi/10.13374/j.issn2095-9389.2019.06.30.001"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -6704,7 +6871,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2021,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Fuhai Liu; Guangsheng Wei; Rong Zhu; Kai Dong; Chao Feng; Yu Cheng. Flow Field Characteristic of Postcombustion Oxygen Lance Formed by Various Secondary Nozzle Arrangements. Metallurgical and Materials Transactions B, 2024. DOI: 10.1007/s11663-024-03006-4",
+          "en": "Fuhai Liu; Guangsheng Wei; Rong Zhu; Kai Dong; Chao Feng; Yu Cheng. Flow Field Characteristic of Postcombustion Oxygen Lance Formed by Various Secondary Nozzle Arrangements. Metallurgical and Materials Transactions B, 2024. DOI: 10.1007/s11663-024-03006-4",
+          "url": "https://link.springer.com/article/10.1007/s11663-024-03006-4"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -6761,7 +6934,13 @@ window.SITE_CMS = {
       },
       "entryYear": 2017,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "Yun Zhou; Rong Zhu; Kai Dong. Experimental Study on Decarburization and Chromium Retention in Stainless Steel Smelting with CO2 as Alternative to N2. steel research international, 2022. DOI: 10.1002/srin.202200200",
+          "en": "Yun Zhou; Rong Zhu; Kai Dong. Experimental Study on Decarburization and Chromium Retention in Stainless Steel Smelting with CO2 as Alternative to N2. steel research international, 2022. DOI: 10.1002/srin.202200200",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/srin.202200200"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -6955,7 +7134,18 @@ window.SITE_CMS = {
       },
       "entryYear": 2016,
       "graduationYear": "",
-      "papers": [],
+      "papers": [
+        {
+          "zh": "刘福海; 魏光升; 朱荣; 唐天平; 常军; 苏荣芳; 刘润藻. 电弧炉炼钢集束氧枪射流冲击深度特征规律研究. 工程科学学报, 2018. DOI: 10.13374/j.issn2095-9389.2018.s1.019",
+          "en": "刘福海; 魏光升; 朱荣; 唐天平; 常军; 苏荣芳; 刘润藻. 电弧炉炼钢集束氧枪射流冲击深度特征规律研究. 工程科学学报, 2018. DOI: 10.13374/j.issn2095-9389.2018.s1.019",
+          "url": "https://cje.ustb.edu.cn/cn/article/doi/10.13374/j.issn2095-9389.2018.s1.019"
+        },
+        {
+          "zh": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong. Study on the melting characteristics of steel scrap in molten steel. Ironmaking & Steelmaking, 2019. DOI: 10.1080/03019233.2019.1609738",
+          "en": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong. Study on the melting characteristics of steel scrap in molten steel. Ironmaking & Steelmaking, 2019. DOI: 10.1080/03019233.2019.1609738",
+          "url": "https://journals.sagepub.com/doi/10.1080/03019233.2019.1609738"
+        }
+      ],
       "patents": [],
       "projects": [],
       "awards": [],
@@ -8148,7 +8338,8 @@ window.SITE_CMS = {
       "doi": "10.1002/srin.201100166",
       "citation": "Ming Lv; Rong Zhu; Xinyan Wei; Hui Wang; Xiurong Bi. Research on Top and Bottom Mixed Blowing CO₂ in Converter Steelmaking Process. Steel Research International, 2012. DOI: 10.1002/srin.201100166",
       "personIds": [
-        "zhu"
+        "zhu",
+        "alumni-003"
       ],
       "categories": [
         "converter",
@@ -8166,7 +8357,9 @@ window.SITE_CMS = {
       "scholarUrl": "https://scholar.google.com/scholar?q=%22Research%20on%20Top%20and%20Bottom%20Mixed%20Blowing%20CO%E2%82%82%20in%20Converter%20Steelmaking%20Process%22",
       "peopleNames": [
         "朱荣",
-        "Rong Zhu"
+        "Rong Zhu",
+        "魏鑫燕",
+        "Xinyan Wei"
       ]
     },
     {
@@ -8185,7 +8378,8 @@ window.SITE_CMS = {
         "zhu",
         "dong",
         "wei",
-        "feng"
+        "feng",
+        "student-019"
       ],
       "categories": [
         "converter",
@@ -8210,7 +8404,9 @@ window.SITE_CMS = {
         "魏光升",
         "Guangsheng Wei",
         "冯超",
-        "Chao Feng"
+        "Chao Feng",
+        "孟令辉",
+        "Linghui Meng"
       ]
     },
     {
@@ -8228,7 +8424,9 @@ window.SITE_CMS = {
         "liu-fuhai",
         "zhu",
         "wei",
-        "dong"
+        "dong",
+        "student-029",
+        "student-040"
       ],
       "categories": [
         "converter",
@@ -8251,7 +8449,11 @@ window.SITE_CMS = {
         "魏光升",
         "Guangsheng Wei",
         "董凯",
-        "Kai Dong"
+        "Kai Dong",
+        "童斌",
+        "Bin Tong",
+        "郭佳林",
+        "Jialin Guo"
       ]
     },
     {
@@ -8376,7 +8578,9 @@ window.SITE_CMS = {
         "wei",
         "zhu",
         "dong",
-        "liu-runzao"
+        "liu-runzao",
+        "alumni-007",
+        "alumni-008"
       ],
       "categories": [
         "eaf",
@@ -8399,7 +8603,11 @@ window.SITE_CMS = {
         "董凯",
         "Kai Dong",
         "刘润藻",
-        "Runzao Liu"
+        "Runzao Liu",
+        "王云",
+        "Yun Wang",
+        "吴学涛",
+        "Xuetao Wu"
       ]
     },
     {
@@ -8485,7 +8693,9 @@ window.SITE_CMS = {
       "citation": "Hongjin Zhang; Guangsheng Wei; Fuhai Liu; Shenghai Han; Xiaodan Zhong; Jianzhong Wang; Xiaoyun Luo. Analysis of EAF Energy Efficiency Characteristics Based on Industrial Data and Energy Balance. Metals, 2026. DOI: 10.3390/met16060594",
       "personIds": [
         "wei",
-        "liu-fuhai"
+        "liu-fuhai",
+        "student-023",
+        "student-026"
       ],
       "categories": [
         "eaf",
@@ -8504,7 +8714,11 @@ window.SITE_CMS = {
         "魏光升",
         "Guangsheng Wei",
         "刘福海",
-        "Fuhai Liu"
+        "Fuhai Liu",
+        "韩生海",
+        "Shenghai Han",
+        "张洪金",
+        "Hongjin Zhang"
       ]
     },
     {
@@ -8563,7 +8777,8 @@ window.SITE_CMS = {
         "feng",
         "zhu",
         "wei",
-        "liu-fuhai"
+        "liu-fuhai",
+        "student-022"
       ],
       "categories": [
         "converter",
@@ -8586,7 +8801,9 @@ window.SITE_CMS = {
         "魏光升",
         "Guangsheng Wei",
         "刘福海",
-        "Fuhai Liu"
+        "Fuhai Liu",
+        "杨华鹏",
+        "Huapeng Yang"
       ]
     },
     {
@@ -8635,7 +8852,9 @@ window.SITE_CMS = {
         "student-001",
         "wei",
         "zhu",
-        "liu-fuhai"
+        "liu-fuhai",
+        "student-018",
+        "student-019"
       ],
       "categories": [
         "jets"
@@ -8657,7 +8876,11 @@ window.SITE_CMS = {
         "朱荣",
         "Rong Zhu",
         "刘福海",
-        "Fuhai Liu"
+        "Fuhai Liu",
+        "韩成金",
+        "Chengjin Han",
+        "孟令辉",
+        "Linghui Meng"
       ]
     },
     {
@@ -8780,7 +9003,9 @@ window.SITE_CMS = {
       "doi": "10.13374/j.issn1001-053x.2011.s1.009",
       "citation": "张海宁; 朱荣; 逯志方; 李桂海; 马国宏. 炼钢过程中煤气预测及优化系统. 北京科技大学学报, 2011. DOI: 10.13374/j.issn1001-053x.2011.s1.009",
       "personIds": [
-        "zhu"
+        "zhu",
+        "alumni-005",
+        "alumni-017"
       ],
       "categories": [
         "process"
@@ -8796,7 +9021,11 @@ window.SITE_CMS = {
       "scholarUrl": "https://scholar.google.com/scholar?q=%22Gas%20prediction%20and%20optimization%20system%20in%20steelmaking%22",
       "peopleNames": [
         "朱荣",
-        "Rong Zhu"
+        "Rong Zhu",
+        "李桂海",
+        "Guihai Li",
+        "逯志方",
+        "Zhifang Lu"
       ]
     },
     {
@@ -8851,7 +9080,9 @@ window.SITE_CMS = {
       "personIds": [
         "wei",
         "zhu",
-        "dong"
+        "dong",
+        "alumni-008",
+        "alumni-024"
       ],
       "categories": [
         "eaf",
@@ -8873,7 +9104,11 @@ window.SITE_CMS = {
         "朱荣",
         "Rong Zhu",
         "董凯",
-        "Kai Dong"
+        "Kai Dong",
+        "吴学涛",
+        "Xuetao Wu",
+        "韩宝臣",
+        "Baochen Han"
       ]
     },
     {
@@ -8963,7 +9198,8 @@ window.SITE_CMS = {
         "liu-fuhai",
         "wei",
         "zhu",
-        "liu-runzao"
+        "liu-runzao",
+        "alumni-044"
       ],
       "categories": [
         "eaf",
@@ -8986,7 +9222,9 @@ window.SITE_CMS = {
         "朱荣",
         "Rong Zhu",
         "刘润藻",
-        "Runzao Liu"
+        "Runzao Liu",
+        "唐天平",
+        "Tianping Tang"
       ]
     },
     {
@@ -9037,7 +9275,8 @@ window.SITE_CMS = {
       "citation": "魏光升; 韩宝臣; 朱荣. CO₂作为RH提升气的冶金反应行为研究. 工程科学学报, 2020. DOI: 10.13374/j.issn2095-9389.2019.06.30.001",
       "personIds": [
         "wei",
-        "zhu"
+        "zhu",
+        "alumni-024"
       ],
       "categories": [
         "carbon",
@@ -9056,7 +9295,9 @@ window.SITE_CMS = {
         "魏光升",
         "Guangsheng Wei",
         "朱荣",
-        "Rong Zhu"
+        "Rong Zhu",
+        "韩宝臣",
+        "Baochen Han"
       ]
     },
     {
@@ -9105,7 +9346,8 @@ window.SITE_CMS = {
       "doi": "10.13374/j.issn2095-9389.2018.s1.017",
       "citation": "Fu-hai Liu; Liu-jie Yao; Hao-ran Ma. Effect of shrouding nozzle arrangement on the flow field characteristics of coherent jet. Chinese Journal of Engineering, 2018. DOI: 10.13374/j.issn2095-9389.2018.s1.017",
       "personIds": [
-        "liu-fuhai"
+        "liu-fuhai",
+        "alumni-022"
       ],
       "categories": [
         "eaf",
@@ -9122,7 +9364,9 @@ window.SITE_CMS = {
       "scholarUrl": "https://scholar.google.com/scholar?q=%22Effect%20of%20shrouding%20nozzle%20arrangement%20on%20the%20flow%20field%20characteristics%20of%20coherent%20jet%22",
       "peopleNames": [
         "刘福海",
-        "Fuhai Liu"
+        "Fuhai Liu",
+        "姚柳洁",
+        "Liujie Yao"
       ]
     },
     {
@@ -9241,7 +9485,8 @@ window.SITE_CMS = {
       "personIds": [
         "wei",
         "zhu",
-        "dong"
+        "dong",
+        "alumni-008"
       ],
       "categories": [
         "eaf",
@@ -9263,7 +9508,9 @@ window.SITE_CMS = {
         "朱荣",
         "Rong Zhu",
         "董凯",
-        "Kai Dong"
+        "Kai Dong",
+        "吴学涛",
+        "Xuetao Wu"
       ]
     },
     {
@@ -9400,7 +9647,8 @@ window.SITE_CMS = {
         "wei",
         "zhu",
         "dong",
-        "feng"
+        "feng",
+        "alumni-039"
       ],
       "categories": [
         "jets"
@@ -9424,7 +9672,9 @@ window.SITE_CMS = {
         "董凯",
         "Kai Dong",
         "冯超",
-        "Chao Feng"
+        "Chao Feng",
+        "程钰",
+        "Yu Cheng"
       ]
     },
     {
@@ -9590,7 +9840,9 @@ window.SITE_CMS = {
         "liu-fuhai",
         "zhu",
         "dong",
-        "wei"
+        "wei",
+        "student-012",
+        "student-017"
       ],
       "categories": [
         "jets"
@@ -9612,7 +9864,11 @@ window.SITE_CMS = {
         "董凯",
         "Kai Dong",
         "魏光升",
-        "Guangsheng Wei"
+        "Guangsheng Wei",
+        "潘艺彤",
+        "Yitong Pan",
+        "吴亚宇",
+        "Yayu Wu"
       ]
     },
     {
@@ -9654,6 +9910,128 @@ window.SITE_CMS = {
         "Kai Dong",
         "魏光升",
         "Guangsheng Wei"
+      ]
+    },
+    {
+      "id": "paper-xlsx-ef98293e5778b0a4",
+      "year": 2026,
+      "title": {
+        "zh": "Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking",
+        "en": "Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking"
+      },
+      "authors": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang",
+      "journal": "Journal of Iron and Steel Research International",
+      "doi": "10.1007/s42243-026-01919-9",
+      "citation": "Ceng Li; Guang-Sheng Wei; Rong Zhu; Chao Feng; Bo-Tao Xue; Hong-Bin Wang; Ya-Bin Zhang. Influence of nozzle profile design on characteristics of supersonic gas–solid jet for EAF steelmaking. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01919-9",
+      "personIds": [
+        "student-001",
+        "student-025",
+        "wei",
+        "zhu",
+        "feng"
+      ],
+      "categories": [
+        "eaf",
+        "jets"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://link.springer.com/article/10.1007/s42243-026-01919-9",
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 43,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22Influence%20of%20nozzle%20profile%20design%20on%20characteristics%20of%20supersonic%20gas%E2%80%93solid%20jet%20for%20EAF%20steelmaking%22",
+      "peopleNames": [
+        "李层",
+        "Ceng Li",
+        "薛波涛",
+        "Botao Xue",
+        "魏光升",
+        "Guangsheng Wei",
+        "朱荣",
+        "Rong Zhu",
+        "冯超",
+        "Chao Feng"
+      ]
+    },
+    {
+      "id": "paper-xlsx-aa9204d4e9c806b2",
+      "year": 2022,
+      "title": {
+        "zh": "Experimental Study on Decarburization and Chromium Retention in Stainless Steel Smelting with CO2 as Alternative to N2",
+        "en": "Experimental Study on Decarburization and Chromium Retention in Stainless Steel Smelting with CO2 as Alternative to N2"
+      },
+      "authors": "Yun Zhou; Rong Zhu; Kai Dong",
+      "journal": "steel research international",
+      "doi": "10.1002/srin.202200200",
+      "citation": "Yun Zhou; Rong Zhu; Kai Dong. Experimental Study on Decarburization and Chromium Retention in Stainless Steel Smelting with CO2 as Alternative to N2. steel research international, 2022. DOI: 10.1002/srin.202200200",
+      "personIds": [
+        "alumni-040",
+        "zhu",
+        "dong"
+      ],
+      "categories": [
+        "carbon"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/srin.202200200",
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 44,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22Experimental%20Study%20on%20Decarburization%20and%20Chromium%20Retention%20in%20Stainless%20Steel%20Smelting%20with%20CO2%20as%20Alternative%20to%20N2%22",
+      "peopleNames": [
+        "周赟",
+        "Yun Zhou",
+        "朱荣",
+        "Rong Zhu",
+        "董凯",
+        "Kai Dong"
+      ]
+    },
+    {
+      "id": "paper-xlsx-137e404384e0dba6",
+      "year": 2019,
+      "title": {
+        "zh": "Study on the melting characteristics of steel scrap in molten steel",
+        "en": "Study on the melting characteristics of steel scrap in molten steel"
+      },
+      "authors": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong",
+      "journal": "Ironmaking & Steelmaking",
+      "doi": "10.1080/03019233.2019.1609738",
+      "citation": "Guangsheng Wei; Rong Zhu; Tianping Tang; Kai Dong. Study on the melting characteristics of steel scrap in molten steel. Ironmaking & Steelmaking, 2019. DOI: 10.1080/03019233.2019.1609738",
+      "personIds": [
+        "wei",
+        "zhu",
+        "dong",
+        "alumni-044"
+      ],
+      "categories": [
+        "eaf",
+        "jets"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://journals.sagepub.com/doi/10.1080/03019233.2019.1609738",
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 45,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22Study%20on%20the%20melting%20characteristics%20of%20steel%20scrap%20in%20molten%20steel%22",
+      "peopleNames": [
+        "魏光升",
+        "Guangsheng Wei",
+        "朱荣",
+        "Rong Zhu",
+        "董凯",
+        "Kai Dong",
+        "唐天平",
+        "Tianping Tang"
       ]
     }
   ]

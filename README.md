@@ -237,3 +237,5 @@ node collection/local.mjs
 - 格式参考 [Berkeley Lab](https://www.lbl.gov/)，未复用其标志。
 
 保留的前版工业示意照片来源为SMS group，当前首页已改用朱荣院士肖像。GitHub交付目录不含原Sites托管配置、Git历史、登录凭据、原始PDF或其他工作区文件。
+
+学生与毕业生共同成果检索已覆盖69位学生和56位毕业生的名录，入口为 scripts/paper-workflow/收集学生与毕业生候选.cmd。该程序按个人检索并反查八位导师，候选、原始检索缓存和逐人进度留在本地团队论文库目录，核验通过后统一生成官网。

@@ -1,6 +1,7 @@
 import argparse
 import csv
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
@@ -117,6 +118,14 @@ def update_workbook(book, incoming):
         existing = by_doi.get(identifier) or by_title.get(title_key)
         if existing:
             index,row = existing
+            if record['检索线索']:
+                clues = list(dict.fromkeys(part for text in (row['检索线索'], record['检索线索'])
+                                           for part in text.split(' | ') if part))
+                merged = ' | '.join(clues)
+                if merged != row['检索线索']:
+                    set_text(sheet,index,'检索线索',merged)
+                    row['检索线索'] = merged
+                    enriched += 1
             if row['状态'] in ('','待核验'):
                 for name in ('DOI','年份','作者','期刊或会议','检索线索'):
                     if not row[name] and record[name]:
@@ -178,7 +187,7 @@ def crossref(path, params):
 
 
 def crossref_candidate(item, faculty):
-    title = next(iter(item.get('title') or []),'')
+    title = html.unescape(re.sub(r'<[^>]+>', '', next(iter(item.get('title') or []),'')))
     author_rows = item.get('author') or []
     authors = [' '.join(filter(None,[a.get('given'),a.get('family')])) or a.get('name','') for a in author_rows]
     hints = []
