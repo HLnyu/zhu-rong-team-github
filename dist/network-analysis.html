@@ -500,17 +500,7 @@
 
 <!-- Top Navigation -->
 <header class="topbar">
-  <div class="brand">
-    <h1>
-      朱荣院士课题组 · 学术成果与合作网络分析插件
-      <span id="dataSourceBadge" class="brand-badge">学术成果库</span>
-    </h1>
-    <p>绿色低碳炼钢团队 · 支持无限追加 Excel 拖入秒级渲染 · 集成 ECharts 力导向图 (graph) 与 环形布局图 (graph-circular-layout)</p>
-  </div>
-  <div class="top-actions">
-    <button class="btn btn-ghost" onclick="exportGraphPNG()">🖼️ 导出高清图谱 PNG</button>
-    <button class="btn btn-ghost" onclick="exportFilteredCSV()">⬇️ 导出当前明细 CSV</button>
-  </div>
+  <div class="brand"><h1>Network</h1></div>
 </header>
 
 <div class="container">
@@ -536,8 +526,8 @@
       <span>合作属性</span>
       <select id="fCoop" onchange="applyFilters()">
         <option value="ALL">全部属性</option>
-        <option value="组内独立">组内独立</option>
-        <option value="校内跨组合作">校内跨组合作</option>
+        <option value="未记录合作单位">未记录合作单位</option>
+        <option value="校外高校及企业合作">校外高校及企业合作</option>
         <option value="校外高校/科研院所">校外高校/科研院所</option>
         <option value="校外企业合作">校外企业合作</option>
       </select>
@@ -546,8 +536,9 @@
       <span>导师合作</span>
       <select id="fAdvMode" onchange="applyFilters()">
         <option value="ALL">全部导师模式</option>
-        <option value="仅内部导师">仅内部导师</option>
-        <option value="内部导师+外部/跨组导师">内部+外部/跨组导师</option>
+        <option>本组导师署名</option>
+        <option>本组导师与校外单位</option>
+        <option>未关联本组导师</option>
       </select>
     </div>
     <div class="filter-group">
@@ -576,7 +567,7 @@
     <div class="kpi-card accent-gold">
       <div class="kpi-label">发明专利总数</div>
       <div class="kpi-value" id="kpiPatents">-</div>
-      <div class="kpi-sub" id="kpiMonographs">另收录学术专著 2 部</div>
+      <div class="kpi-sub" id="kpiMonographs"></div>
     </div>
     <div class="kpi-card accent-blue">
       <div class="kpi-label">覆盖学术期刊数</div>
@@ -586,15 +577,15 @@
     <div class="kpi-card accent-teal">
       <div class="kpi-label">论文总被引次数</div>
       <div class="kpi-value" id="kpiCitations">-</div>
-      <div class="kpi-sub" id="kpiCitNote">Excel填被引后自动刷新</div>
+      <div class="kpi-sub" id="kpiCitNote"></div>
     </div>
     <div class="kpi-card accent-purple">
-      <div class="kpi-label">跨组及外部合作占比</div>
+      <div class="kpi-label">已记录校外合作占比</div>
       <div class="kpi-value" id="kpiExtRate">-</div>
       <div class="kpi-sub" id="kpiExtDetail">-</div>
     </div>
     <div class="kpi-card accent-rose">
-      <div class="kpi-label">内外导师联合成果</div>
+      <div class="kpi-label">本组导师与校外单位共同成果</div>
       <div class="kpi-value" id="kpiAdvJoint">-</div>
       <div class="kpi-sub" id="kpiAdvNodes">-</div>
     </div>
@@ -610,9 +601,9 @@
         </div>
       </div>
       <div class="seg-tabs">
-        <button class="seg-tab active" data-mode="force" onclick="switchGraphMode('force', this)">🕸️ 师徒与导师力导向图 (graph)</button>
-        <button class="seg-tab" data-mode="circular" onclick="switchGraphMode('circular', this)">⭕ 环形内外部合作图 (graph-circular-layout)</button>
-        <button class="seg-tab" data-mode="org" onclick="switchGraphMode('org', this)">🏛️ 导师-合作单位机构图谱</button>
+        <button class="seg-tab active" data-mode="force" onclick="switchGraphMode('force', this)">师徒与导师力导向图</button>
+        <button class="seg-tab" data-mode="circular" onclick="switchGraphMode('circular', this)">环形内外部合作图</button>
+        <button class="seg-tab" data-mode="org" onclick="switchGraphMode('org', this)">导师与合作单位</button>
       </div>
     </div>
     <div class="graph-controls">
@@ -644,7 +635,7 @@
           <div style="font-size:32px;margin-bottom:8px;">🔍</div>
           <b>节点详情探针</b>
           <p style="margin-top:8px;">点击左侧图谱中的任意<b>导师、学生、毕业博士或合作单位</b>节点，此处将立刻展示其论文/专利明细统计与最紧密合作对象排行。</p>
-          <p style="margin-top:10px;font-size:12px;color:#94A3B8;">提示：也可点击图谱顶部图例单独隐藏或显示某一类角色（如只看内部导师 vs 外部合作导师）。</p>
+          <p style="margin-top:10px;font-size:12px;color:#94A3B8;">提示：也可点击图谱顶部图例单独隐藏或显示某一类角色（如只看导师 vs 外部合作导师）。</p>
         </div>
       </div>
     </div>
@@ -668,7 +659,7 @@
 
     <div class="card" style="margin-bottom:0">
       <div class="card-header">
-        <div class="card-title">人员成果统计排行（区分组内独立 vs 跨组/外部合作）</div>
+        <div class="card-title">人员成果统计排行（区分未记录合作单位 vs 跨组/外部合作）</div>
         <div class="seg-tabs">
           <button class="seg-tab active" onclick="switchRankMode('advisor', this)">内外部导师</button>
           <button class="seg-tab" onclick="switchRankMode('student', this)">学生/毕业骨干一作</button>
@@ -679,7 +670,7 @@
 
     <div class="card" style="margin-bottom:0">
       <div class="card-header">
-        <div class="card-title">内外部合作属性 & 导师合作层级分布</div>
+        <div class="card-title">合作单位与导师署名分布</div>
       </div>
       <div id="coopChart" class="chart-box"></div>
     </div>
@@ -717,14 +708,13 @@
     </div>
   </div>
 
-  <div class="footer-note">
-    朱荣院士课题组论文与专利分析插件 · 纯本地浏览器运行（数据绝不上传至任何外部服务器） · 适配《朱荣院士课题组_论文与专利资料库_v2完整真实版.xlsx》
-  </div>
+
 </div>
 
 <div id="toast" class="toast"></div>
 
 <script src="cms-data.js"></script>
+<script src="network-affiliations.js"></script>
 <script src="network-data.js"></script>
 <script>
 // ============================================================================
@@ -739,24 +729,26 @@ let CURRENT_RANK_MODE = "advisor"; // 'advisor' | 'student'
 
 // Role Categories & Executive Palette
 const ROLE_ORDER = [
-  "院士核心",
-  "内部导师",
+  "院士",
+  "导师",
   "全重协同导师",
-  "优秀毕业博士",
-  "内部学生/成员",
+  "毕业生",
+  "学生",
   "校内跨组导师",
   "外部合作导师",
-  "外部合作者"
+  "外部合作者",
+  "实验室工作人员"
 ];
 const ROLE_COLORS = {
-  "院士核心": "#1B365D",
-  "内部导师": "#2B6CB0",
+  "院士": "#1B365D",
+  "导师": "#0D9488",
   "全重协同导师": "#0D9488",
-  "优秀毕业博士": "#D69E2E",
-  "内部学生/成员": "#4299E1",
+  "毕业生": "#D69E2E",
+  "学生": "#397CD1",
   "校内跨组导师": "#7C3AED",
   "外部合作导师": "#DC2626",
-  "外部合作者": "#64748B"
+  "外部合作者": "#64748B",
+  "实验室工作人员": "#475569"
 };
 
 const ORG_CAT_ORDER = ["组内核心导师", "校内跨组合作", "校外高校/科研院所", "校外企业合作"];
@@ -828,7 +820,7 @@ function initApp() {
 
   let hoverTimer;
   networkChart.on('mouseover', params => {
-    if(params.dataType !== 'node') return;
+    if(params.dataType !== 'node' || CURRENT_GRAPH_MODE !== "force") return;
     clearTimeout(hoverTimer);
     hoverTimer=setTimeout(()=>{
       const option=networkChart.getOption();
@@ -895,16 +887,16 @@ function getPersonInfo(name, roleMap) {
     if (splitNames(it.internalAdvisors).includes(name)) isIntAdv = true;
     if (splitNames(it.externalAdvisors).includes(name)) isExtAdv = true;
   });
-  if (isIntAdv) return { name, role: "内部导师", org: "本课题组", bio: "自动识别为内部导师" };
+  if (isIntAdv) return { name, role: "导师", org: "本课题组", bio: "自动识别为导师" };
   if (isExtAdv) return { name, role: "外部合作导师", org: "合作单位", bio: "自动识别为外部/跨组导师" };
-  return { name, role: "内部学生/成员", org: "课题组/合作成员", bio: "可在Excel《人员角色字典》完善角色" };
+  return { name, role: "学生", org: "课题组/合作成员", bio: "" };
 }
 
 function populatePersonDropdown() {
   const sel = document.getElementById("fPerson");
   const curVal = sel.value;
   const roleMap = buildRoleMap();
-  const priorityRoles = ["院士核心", "内部导师", "全重协同导师", "优秀毕业博士", "校内跨组导师", "外部合作导师"];
+  const priorityRoles = ["院士", "导师", "全重协同导师", "校内跨组导师", "外部合作导师"];
   const namesSet = new Set();
   (APP_DATA.people || []).forEach(p => {
     if (priorityRoles.includes(p.role)) namesSet.add(p.name);
@@ -987,12 +979,10 @@ function renderKPIs() {
   const journals = new Set(papers.map(x => x.journal).filter(Boolean));
   const topSci = papers.filter(x => String(x.tier || "").includes("一区")).length;
   const totalCit = papers.reduce((s, x) => s + (Number(x.citations) || 0), 0);
-  const extItems = FILTERED_ITEMS.filter(x => x.coopAttr && x.coopAttr !== "组内独立");
+  const extItems = FILTERED_ITEMS.filter(x => x.institutions.length);
   const extRate = FILTERED_ITEMS.length ? ((extItems.length / FILTERED_ITEMS.length) * 100).toFixed(1) : "0.0";
-  const advJoint = FILTERED_ITEMS.filter(x => x.advisorMode === "内部导师+外部/跨组导师").length;
+  const advJoint = FILTERED_ITEMS.filter(x => x.advisorMode === "本组导师与校外单位").length;
 
-  const extAdvs = new Set();
-  FILTERED_ITEMS.forEach(x => splitNames(x.externalAdvisors).forEach(n => extAdvs.add(n)));
 
   document.getElementById("kpiPapers").textContent = papers.length;
   document.getElementById("kpiLangSplit").textContent = `英文 ${enCnt} 篇 / 中文 ${cnCnt} 篇`;
@@ -1003,11 +993,11 @@ function renderKPIs() {
   document.getElementById("kpiCitations").textContent = totalCit.toLocaleString();
   document.getElementById("kpiCitNote").textContent = totalCit > 0
     ? `篇均引用 ${(papers.length ? (totalCit / papers.length).toFixed(1) : "0.0")} 次`
-    : "待在Excel P列补录被引后自动更新";
+    : "暂无被引数据";
   document.getElementById("kpiExtRate").textContent = `${extRate}%`;
-  document.getElementById("kpiExtDetail").textContent = `跨组/校外合作共 ${extItems.length} 项`;
+  document.getElementById("kpiExtDetail").textContent = `已记录校外合作共 ${extItems.length} 项`;
   document.getElementById("kpiAdvJoint").textContent = advJoint;
-  document.getElementById("kpiAdvNodes").textContent = `涉及外部/跨组导师 ${extAdvs.size} 位`;
+  document.getElementById("kpiAdvNodes").textContent = `涉及校外合作单位 ${new Set(FILTERED_ITEMS.flatMap(item => item.institutions.map(org => org.name))).size} 个`;
 }
 
 // ============================================================================
@@ -1033,7 +1023,7 @@ function renderNetwork() { if(networkChart) networkChart.__fullNetwork=null;
   const sizeBy = document.getElementById("nodeSizeBy").value;
   const curveness = (parseInt(document.getElementById("edgeCurve").value, 10) || 3) * 0.1;
 
-  const advisorOnlyRoles = new Set(["院士核心", "内部导师", "全重协同导师", "优秀毕业博士", "校内跨组导师", "外部合作导师"]);
+  const advisorOnlyRoles = new Set(["院士", "导师", "全重协同导师", "校内跨组导师", "外部合作导师"]);
 
   const nodeStats = {}; // name -> { count, papers, patents, citations, role, org }
   const edgeMap = {};   // "A||B" -> weight
@@ -1098,7 +1088,7 @@ function renderNetwork() { if(networkChart) networkChart.__fullNetwork=null;
 
   // Always keep core advisors even if isolated under strict filter
   let nodesRaw = Object.values(nodeStats).filter(n =>
-    minWeight === 1 || connectedNodes.has(n.name) || n.role === "院士核心" || n.role === "内部导师"
+    minWeight === 1 || connectedNodes.has(n.name) || n.role === "院士" || n.role === "导师"
   );
 
   // Sort nodes by Role Order then count desc (makes Circular Layout look super structured!)
@@ -1134,8 +1124,8 @@ function renderNetwork() { if(networkChart) networkChart.__fullNetwork=null;
       meta: n,
       label: {
         show: CURRENT_GRAPH_MODE === "circular" ? true : (n.count >= 2 || advisorOnlyRoles.has(n.role)),
-        fontSize: n.role === "院士核心" ? 14 : (advisorOnlyRoles.has(n.role) ? 12 : 10.5),
-        fontWeight: (n.role === "院士核心" || n.role === "内部导师") ? "bold" : "normal"
+        fontSize: n.role === "院士" ? 14 : (advisorOnlyRoles.has(n.role) ? 12 : 10.5),
+        fontWeight: (n.role === "院士" || n.role === "导师") ? "bold" : "normal"
       }
     };
   });
@@ -1220,30 +1210,25 @@ function renderOrgAdvisorGraph() {
   const edgeMap = {};
 
   FILTERED_ITEMS.forEach(item => {
-    const org = item.org || "本课题组独立";
-    const coop = item.coopAttr || "组内独立";
-    if (org === "本课题组独立") return; // Focus on actual internal-external institutional links
-    const advs = splitNames(item.internalAdvisors);
-    if (!advs.length) return;
-
-    if (!nodeMap[org]) {
-      nodeMap[org] = { name: org, cat: coop, count: 0, papers: 0, patents: 0, citations: 0, nodeType: "org" };
-    }
-    nodeMap[org].count += 1;
-    if (item.itemType === "论文") { nodeMap[org].papers++; nodeMap[org].citations += Number(item.citations) || 0; }
-    else { nodeMap[org].patents++; }
-
-    advs.forEach(a => {
-      if (!nodeMap[a]) {
-        nodeMap[a] = { name: a, cat: "组内核心导师", count: 0, papers: 0, patents: 0, citations: 0, nodeType: "person" };
+    const advisors = splitNames(item.internalAdvisors);
+    if (!advisors.length) return;
+    for (const {name:org,type} of item.institutions) {
+      const institution = nodeMap[org] ||= {name:org,cat:type,count:0,papers:0,patents:0,citations:0,nodeType:"org"};
+      institution.count++;
+      institution.papers++;
+      for (const name of advisors) {
+        const advisor = nodeMap[name] ||= {name,cat:"组内核心导师",count:0,papers:0,patents:0,citations:0,nodeType:"person"};
+        advisor.count++;
+        advisor.papers++;
+        const key = `${name}||${org}`;
+        edgeMap[key] = (edgeMap[key] || 0) + 1;
       }
-      nodeMap[a].count += 1;
-      if (item.itemType === "论文") nodeMap[a].papers++; else nodeMap[a].patents++;
-
-      const key = `${a}||${org}`;
-      edgeMap[key] = (edgeMap[key] || 0) + 1;
-    });
+    }
   });
+  if (!Object.keys(edgeMap).length) {
+    networkChart.setOption({title:{text:"当前筛选无已记录的合作单位",left:"center",top:"middle"}},true);
+    return;
+  }
 
   const nodesArr = Object.values(nodeMap).sort((a, b) => {
     const ca = ORG_CAT_ORDER.indexOf(a.cat);
@@ -1314,7 +1299,7 @@ function inspectNode(nodeData) {
   const m = nodeData.meta;
   const isOrg = nodeData.nodeType === "org";
   const related = FILTERED_ITEMS.filter(it => {
-    if (isOrg) return it.org === m.name;
+    if (isOrg) return it.institutions.some(org => org.name === m.name);
     const people = new Set([
       ...splitNames(it.allAuthors),
       ...splitNames(it.internalAdvisors),
@@ -1459,10 +1444,10 @@ function switchRankMode(mode, btn) {
 function renderPeopleChart() {
   const roleMap = buildRoleMap();
   const stats = {}; // name -> { inGroup, extCoop }
-  const advisorRoles = new Set(["院士核心", "内部导师", "全重协同导师", "校内跨组导师", "外部合作导师"]);
+  const advisorRoles = new Set(["院士", "导师", "全重协同导师", "校内跨组导师", "外部合作导师"]);
 
   FILTERED_ITEMS.forEach(it => {
-    const isExt = it.coopAttr && it.coopAttr !== "组内独立";
+    const isExt = it.institutions.length;
     if (CURRENT_RANK_MODE === "advisor") {
       const advs = Array.from(new Set([...splitNames(it.internalAdvisors), ...splitNames(it.externalAdvisors)]));
       advs.forEach(a => {
@@ -1474,7 +1459,7 @@ function renderPeopleChart() {
       const fa = it.firstAuthor;
       if (!fa) return;
       const r = getPersonInfo(fa, roleMap).role;
-      if (r === "院士核心" || r === "内部导师" || r === "校内跨组导师") return;
+      if (r === "院士" || r === "导师" || r === "校内跨组导师") return;
       if (!stats[fa]) stats[fa] = { inGroup: 0, extCoop: 0 };
       if (isExt) stats[fa].extCoop++; else stats[fa].inGroup++;
     }
@@ -1493,52 +1478,29 @@ function renderPeopleChart() {
     xAxis: { type: "value", minInterval: 1 },
     yAxis: { type: "category", data: ranked.map(x => x.name), axisLabel: { fontSize: 11.5 } },
     series: [
-      { name: "组内独立", type: "bar", stack: "p", barMaxWidth: 16, itemStyle: { color: "#2B6CB0" }, data: ranked.map(x => x.inGroup) },
+      { name: "未记录合作单位", type: "bar", stack: "p", barMaxWidth: 16, itemStyle: { color: "#2B6CB0" }, data: ranked.map(x => x.inGroup) },
       { name: "跨组/外部合作", type: "bar", stack: "p", barMaxWidth: 16, itemStyle: { color: "#D69E2E" }, data: ranked.map(x => x.extCoop) }
     ]
   }, true);
 }
 
 function renderCoopChart() {
-  const coopCounts = { "组内独立": 0, "校内跨组合作": 0, "校外高校/科研院所": 0, "校外企业合作": 0 };
-  const advCounts = { "仅内部导师": 0, "内部导师+外部/跨组导师": 0 };
-
-  FILTERED_ITEMS.forEach(it => {
-    if (coopCounts[it.coopAttr] !== undefined) coopCounts[it.coopAttr]++;
-    if (advCounts[it.advisorMode] !== undefined) advCounts[it.advisorMode]++;
-  });
-
+  const ring = (field, name, radius, colors) => {
+    const counts = new Map();
+    FILTERED_ITEMS.forEach(item => counts.set(item[field], (counts.get(item[field]) || 0) + 1));
+    return {name,type:"pie",radius,center:["50%","44%"],stillShowZeroSum:false,
+      label:{show:false},data:Object.entries(colors).filter(([label]) => counts.has(label))
+        .map(([label,color]) => ({name:label,value:counts.get(label),itemStyle:{color}}))};
+  };
   coopChart.setOption({
-    tooltip: { trigger: "item", formatter: "{a}<br/><b>{b}</b>: {c} 项 ({d}%)" },
-    legend: { bottom: 4, textStyle: { fontSize: 11 } },
-    series: [
-      {
-        name: "导师合作层级",
-        type: "pie",
-        selectedMode: "single",
-        radius: [0, "38%"],
-        center: ["50%", "45%"],
-        label: { position: "inner", fontSize: 11, color: "#fff", formatter: "{b}\n{d}%" },
-        data: [
-          { value: advCounts["仅内部导师"], name: "仅内部导师", itemStyle: { color: "#1B365D" } },
-          { value: advCounts["内部导师+外部/跨组导师"], name: "内外导师联合", itemStyle: { color: "#DC2626" } }
-        ]
-      },
-      {
-        name: "内外部合作属性",
-        type: "pie",
-        radius: ["50%", "72%"],
-        center: ["50%", "45%"],
-        label: { fontSize: 11.5, formatter: "{b}: {c} ({d}%)" },
-        data: [
-          { value: coopCounts["组内独立"], name: "组内独立", itemStyle: { color: "#3182CE" } },
-          { value: coopCounts["校内跨组合作"], name: "校内跨组合作", itemStyle: { color: "#7C3AED" } },
-          { value: coopCounts["校外高校/科研院所"], name: "校外高校/科研院所", itemStyle: { color: "#E53E3E" } },
-          { value: coopCounts["校外企业合作"], name: "校外企业合作", itemStyle: { color: "#D69E2E" } }
-        ]
-      }
+    title: FILTERED_ITEMS.length ? undefined : {text:"当前筛选无成果",left:"center",top:"middle"},
+    tooltip:{trigger:"item",formatter:"{a}<br/>{b}：{c} 项 ({d}%)"},
+    legend:{bottom:4,type:"scroll",textStyle:{fontSize:11}},
+    series:[
+      ring("advisorMode","导师署名",[0,"34%"],{"本组导师署名":"#163C56","本组导师与校外单位":"#0D9488","未关联本组导师":"#83939A"}),
+      ring("coopAttr","已记录合作单位",["46%","73%"],{"未记录合作单位":"#C1CFD6","校外高校/科研院所":"#487FD0","校外企业合作":"#D08133","校外高校及企业合作":"#7455A7"})
     ]
-  }, true);
+  },true);
 }
 
 // ============================================================================
@@ -1591,7 +1553,7 @@ function renderTable() {
         ${r.externalAdvisors ? `<div style="color:#DC2626"><b>外/跨：</b>${r.externalAdvisors}</div>` : ""}
       </td>
       <td>
-        <span class="tag ${coopTagClass(r.coopAttr)}">${r.coopAttr || "组内独立"}</span>
+        <span class="tag ${coopTagClass(r.coopAttr)}">${r.coopAttr || "未记录合作单位"}</span>
         <div style="font-size:11.5px;color:#475569;margin-top:3px">${r.org || "-"}</div>
       </td>
       <td style="text-align:right;font-weight:700">${r.itemType==='论文' ? (r.citations || 0) : "-"}</td>
@@ -1601,43 +1563,6 @@ function renderTable() {
       </td>
     </tr>
   `).join("");
-}
-
-// ============================================================================
-// 8. EXCEL DRAG & DROP + SHEETJS PARSER (Supports Infinite User Additions!)
-// ============================================================================
-function exportGraphPNG() {
-  if (!networkChart) return;
-  const url = networkChart.getDataURL({
-    type: "png",
-    pixelRatio: 2,
-    backgroundColor: "#FFFFFF"
-  });
-  const a = document.createElement("a");
-  const modeNames = { force: "力导向合作网络图", circular: "环形合作关系图", org: "导师合作单位图谱" };
-  a.href = url;
-  a.download = `朱荣院士课题组_${modeNames[CURRENT_GRAPH_MODE] || "图谱"}.png`;
-  a.click();
-  showToast("已导出 2 倍高清 PNG 图谱，可直接插入 PPT 或申报材料！");
-}
-
-function exportFilteredCSV() {
-  const headers = ["类型","编号","年份","题目","语种","期刊/专利状态","第一作者/发明人","全部作者","涉及内部导师","涉及外部导师","导师合作模式","内外部合作属性","合作单位","被引次数","卷期/DOI/专利号"];
-  const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const lines = [headers.map(esc).join(",")];
-  FILTERED_ITEMS.forEach(r => {
-    lines.push([
-      r.itemType, r.id, r.year, r.title, r.lang, r.journal, r.firstAuthor,
-      r.allAuthors, r.internalAdvisors, r.externalAdvisors, r.advisorMode,
-      r.coopAttr, r.org, r.citations, r.doi
-    ].map(esc).join(","));
-  });
-  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "朱荣院士课题组_筛选明细导出.csv";
-  a.click();
-  showToast(`已导出当前筛选结果（共 ${FILTERED_ITEMS.length} 条记录）`);
 }
 
 // Start

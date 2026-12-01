@@ -1160,6 +1160,36 @@ window.SITE_CMS = {
           "zh": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 英文期刊(待补刊名), 2014.",
           "en": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 英文期刊(待补刊名), 2014.",
           "url": "https://scholar.google.com/scholar?q=%22Study%20on%20Indirect%20Measuring%20Technology%20of%20EAF%20Steelmaking%20Decarburization%20Rate%20by%20Off-gas%20Analysis%20Technique%22"
+        },
+        {
+          "zh": "Junlin He; Chao Feng; Tao Lin; Mingwei Tu; Rong Zhu; Yanhong Wang; Huapeng Yang; Shanghai Yi; Guangsheng Wei; Xiaoling Wang; Jie Zhang. A review of catalytic conversion of carbon dioxide to gas: Applications, challenges, and future development directions. Journal of CO2 Utilization, 2026. DOI: 10.1016/j.jcou.2026.103355",
+          "en": "Junlin He; Chao Feng; Tao Lin; Mingwei Tu; Rong Zhu; Yanhong Wang; Huapeng Yang; Shanghai Yi; Guangsheng Wei; Xiaoling Wang; Jie Zhang. A review of catalytic conversion of carbon dioxide to gas: Applications, challenges, and future development directions. Journal of CO2 Utilization, 2026. DOI: 10.1016/j.jcou.2026.103355",
+          "url": "https://doi.org/10.1016/j.jcou.2026.103355"
+        },
+        {
+          "zh": "Zhiyong Liu; Xin Ren; Ruimin Zhao; Bin Tong; Mingwei Tu; Kai Dong; Rong Zhu; Guangsheng Wei. Effects of Injection Parameters on Temperature Drop and Heat Compensation Efficiency during Bottom Injection of Carbonaceous Materials in High-Scrap-Ratio Trials. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04062-8",
+          "en": "Zhiyong Liu; Xin Ren; Ruimin Zhao; Bin Tong; Mingwei Tu; Kai Dong; Rong Zhu; Guangsheng Wei. Effects of Injection Parameters on Temperature Drop and Heat Compensation Efficiency during Bottom Injection of Carbonaceous Materials in High-Scrap-Ratio Trials. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04062-8",
+          "url": "https://link.springer.com/article/10.1007/s11663-026-04062-8"
+        },
+        {
+          "zh": "王润哲; 朱荣; 昌欢. 废钢中Zn、Sn元素脱除技术研究进展. 特殊钢, 2025. DOI: 10.20057/j.1003-8620.n250505",
+          "en": "王润哲; 朱荣; 昌欢. 废钢中Zn、Sn元素脱除技术研究进展. 特殊钢, 2025. DOI: 10.20057/j.1003-8620.n250505",
+          "url": "https://www.specialsteeljournal.com/zh/article/doi/10.20057/j.1003-8620.N250505/"
+        },
+        {
+          "zh": "Bo-Tao Xue; Biao Dong; Guang-Sheng Wei; Chao Feng; Xiao-Dan Zhong; Alberto N. Conejo; Hong-Bin Wang; Rong Zhu. Carbon footprint assessment of electric arc furnace steelmaking using coke oven gas-based direct reduced iron. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01976-0",
+          "en": "Bo-Tao Xue; Biao Dong; Guang-Sheng Wei; Chao Feng; Xiao-Dan Zhong; Alberto N. Conejo; Hong-Bin Wang; Rong Zhu. Carbon footprint assessment of electric arc furnace steelmaking using coke oven gas-based direct reduced iron. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01976-0",
+          "url": "https://link.springer.com/article/10.1007/s42243-026-01976-0"
+        },
+        {
+          "zh": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu. A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis. Ironmaking & Steelmaking, 2026. DOI: 10.1177/03019233261429765",
+          "en": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu. A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis. Ironmaking & Steelmaking, 2026. DOI: 10.1177/03019233261429765",
+          "url": "https://journals.sagepub.com/doi/10.1177/03019233261429765"
+        },
+        {
+          "zh": "Chengjin Han; Guangsheng Wei; Rong Zhu; Qisheng Wang; Dexi Xiao. Comprehensive review of biomass applications in DRI-based electric arc furnace steelmaking. International Journal of Hydrogen Energy, 2026. DOI: 10.1016/j.ijhydene.2025.153109",
+          "en": "Chengjin Han; Guangsheng Wei; Rong Zhu; Qisheng Wang; Dexi Xiao. Comprehensive review of biomass applications in DRI-based electric arc furnace steelmaking. International Journal of Hydrogen Energy, 2026. DOI: 10.1016/j.ijhydene.2025.153109",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0360319925061129"
         }
       ],
       "projects": [
@@ -1649,6 +1679,16 @@ window.SITE_CMS = {
           "zh": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 英文期刊(待补刊名), 2014.",
           "en": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 英文期刊(待补刊名), 2014.",
           "url": "https://scholar.google.com/scholar?q=%22Study%20on%20Indirect%20Measuring%20Technology%20of%20EAF%20Steelmaking%20Decarburization%20Rate%20by%20Off-gas%20Analysis%20Technique%22"
+        },
+        {
+          "zh": "Zhiyong Liu; Xin Ren; Ruimin Zhao; Bin Tong; Mingwei Tu; Kai Dong; Rong Zhu; Guangsheng Wei. Effects of Injection Parameters on Temperature Drop and Heat Compensation Efficiency during Bottom Injection of Carbonaceous Materials in High-Scrap-Ratio Trials. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04062-8",
+          "en": "Zhiyong Liu; Xin Ren; Ruimin Zhao; Bin Tong; Mingwei Tu; Kai Dong; Rong Zhu; Guangsheng Wei. Effects of Injection Parameters on Temperature Drop and Heat Compensation Efficiency during Bottom Injection of Carbonaceous Materials in High-Scrap-Ratio Trials. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04062-8",
+          "url": "https://link.springer.com/article/10.1007/s11663-026-04062-8"
+        },
+        {
+          "zh": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu. A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis. Ironmaking & Steelmaking, 2026. DOI: 10.1177/03019233261429765",
+          "en": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu. A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis. Ironmaking & Steelmaking, 2026. DOI: 10.1177/03019233261429765",
+          "url": "https://journals.sagepub.com/doi/10.1177/03019233261429765"
         }
       ],
       "projects": [
@@ -2218,6 +2258,41 @@ window.SITE_CMS = {
           "zh": "魏光升; 朱荣. Study on the Impact Characteristics of Coherent Supersonic Jet and Conventional Supersonic Jet in EAF Steelmaking Process. Metallurgical and Materials Transactions B, 2018.",
           "en": "魏光升; 朱荣. Study on the Impact Characteristics of Coherent Supersonic Jet and Conventional Supersonic Jet in EAF Steelmaking Process. Metallurgical and Materials Transactions B, 2018.",
           "url": "https://faculty.ustb.edu.cn/weiguangsheng/zh_CN/lwcg/123302/content/3604.htm"
+        },
+        {
+          "zh": "Junlin He; Chao Feng; Tao Lin; Mingwei Tu; Rong Zhu; Yanhong Wang; Huapeng Yang; Shanghai Yi; Guangsheng Wei; Xiaoling Wang; Jie Zhang. A review of catalytic conversion of carbon dioxide to gas: Applications, challenges, and future development directions. Journal of CO2 Utilization, 2026. DOI: 10.1016/j.jcou.2026.103355",
+          "en": "Junlin He; Chao Feng; Tao Lin; Mingwei Tu; Rong Zhu; Yanhong Wang; Huapeng Yang; Shanghai Yi; Guangsheng Wei; Xiaoling Wang; Jie Zhang. A review of catalytic conversion of carbon dioxide to gas: Applications, challenges, and future development directions. Journal of CO2 Utilization, 2026. DOI: 10.1016/j.jcou.2026.103355",
+          "url": "https://doi.org/10.1016/j.jcou.2026.103355"
+        },
+        {
+          "zh": "Zhiyong Liu; Xin Ren; Ruimin Zhao; Bin Tong; Mingwei Tu; Kai Dong; Rong Zhu; Guangsheng Wei. Effects of Injection Parameters on Temperature Drop and Heat Compensation Efficiency during Bottom Injection of Carbonaceous Materials in High-Scrap-Ratio Trials. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04062-8",
+          "en": "Zhiyong Liu; Xin Ren; Ruimin Zhao; Bin Tong; Mingwei Tu; Kai Dong; Rong Zhu; Guangsheng Wei. Effects of Injection Parameters on Temperature Drop and Heat Compensation Efficiency during Bottom Injection of Carbonaceous Materials in High-Scrap-Ratio Trials. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04062-8",
+          "url": "https://link.springer.com/article/10.1007/s11663-026-04062-8"
+        },
+        {
+          "zh": "Bo-Tao Xue; Biao Dong; Guang-Sheng Wei; Chao Feng; Xiao-Dan Zhong; Alberto N. Conejo; Hong-Bin Wang; Rong Zhu. Carbon footprint assessment of electric arc furnace steelmaking using coke oven gas-based direct reduced iron. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01976-0",
+          "en": "Bo-Tao Xue; Biao Dong; Guang-Sheng Wei; Chao Feng; Xiao-Dan Zhong; Alberto N. Conejo; Hong-Bin Wang; Rong Zhu. Carbon footprint assessment of electric arc furnace steelmaking using coke oven gas-based direct reduced iron. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01976-0",
+          "url": "https://link.springer.com/article/10.1007/s42243-026-01976-0"
+        },
+        {
+          "zh": "Botao Xue; Ceng Li; Shenghai Han; Guangsheng Wei; Chengjin Han; Feng Chao. Numerical Simulation of Biochar Utilization and Combustion in Electric Arc Furnace Steelmaking. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04289-5",
+          "en": "Botao Xue; Ceng Li; Shenghai Han; Guangsheng Wei; Chengjin Han; Feng Chao. Numerical Simulation of Biochar Utilization and Combustion in Electric Arc Furnace Steelmaking. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04289-5",
+          "url": "https://link.springer.com/article/10.1007/s11663-026-04289-5"
+        },
+        {
+          "zh": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu. A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis. Ironmaking & Steelmaking, 2026. DOI: 10.1177/03019233261429765",
+          "en": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu. A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis. Ironmaking & Steelmaking, 2026. DOI: 10.1177/03019233261429765",
+          "url": "https://journals.sagepub.com/doi/10.1177/03019233261429765"
+        },
+        {
+          "zh": "Chengjin Han; Guangsheng Wei; Rong Zhu; Qisheng Wang; Dexi Xiao. Comprehensive review of biomass applications in DRI-based electric arc furnace steelmaking. International Journal of Hydrogen Energy, 2026. DOI: 10.1016/j.ijhydene.2025.153109",
+          "en": "Chengjin Han; Guangsheng Wei; Rong Zhu; Qisheng Wang; Dexi Xiao. Comprehensive review of biomass applications in DRI-based electric arc furnace steelmaking. International Journal of Hydrogen Energy, 2026. DOI: 10.1016/j.ijhydene.2025.153109",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0360319925061129"
+        },
+        {
+          "zh": "孙佳豪; 冯超; 魏光升; 王冠博; 王金亮; 冯小明; 陈国强; 张本亮. 典型转炉炼钢固体废弃物高效循环利用技术研究. 钢铁, 2027（拟刊）. DOI: 10.13228/j.boyuan.issn1001-0963.20260104",
+          "en": "孙佳豪; 冯超; 魏光升; 王冠博; 王金亮; 冯小明; 陈国强; 张本亮. 典型转炉炼钢固体废弃物高效循环利用技术研究. 钢铁, 2027（拟刊）. DOI: 10.13228/j.boyuan.issn1001-0963.20260104",
+          "url": "https://doi.org/10.13228/j.boyuan.issn1001-0963.20260104"
         }
       ],
       "patents": [
@@ -2540,6 +2615,26 @@ window.SITE_CMS = {
           "zh": "李伟峰; 朱荣; 董凯; 胡绍岩; 魏光升; 冯超. Effect of CO2 Mix Ratios on Materials and Heat Balances of Bottom-Blowing O2–CaO Converter. The Minerals, Metals & Materials Series (TMS), 2020.",
           "en": "李伟峰; 朱荣; 董凯; 胡绍岩; 魏光升; 冯超. Effect of CO2 Mix Ratios on Materials and Heat Balances of Bottom-Blowing O2–CaO Converter. The Minerals, Metals & Materials Series (TMS), 2020.",
           "url": "https://scholar.google.com/scholar?q=%22Effect%20of%20CO2%20Mix%20Ratios%20on%20Materials%20and%20Heat%20Balances%20of%20Bottom-Blowing%20O2%E2%80%93CaO%20Converter%22"
+        },
+        {
+          "zh": "Junlin He; Chao Feng; Tao Lin; Mingwei Tu; Rong Zhu; Yanhong Wang; Huapeng Yang; Shanghai Yi; Guangsheng Wei; Xiaoling Wang; Jie Zhang. A review of catalytic conversion of carbon dioxide to gas: Applications, challenges, and future development directions. Journal of CO2 Utilization, 2026. DOI: 10.1016/j.jcou.2026.103355",
+          "en": "Junlin He; Chao Feng; Tao Lin; Mingwei Tu; Rong Zhu; Yanhong Wang; Huapeng Yang; Shanghai Yi; Guangsheng Wei; Xiaoling Wang; Jie Zhang. A review of catalytic conversion of carbon dioxide to gas: Applications, challenges, and future development directions. Journal of CO2 Utilization, 2026. DOI: 10.1016/j.jcou.2026.103355",
+          "url": "https://doi.org/10.1016/j.jcou.2026.103355"
+        },
+        {
+          "zh": "Bo-Tao Xue; Biao Dong; Guang-Sheng Wei; Chao Feng; Xiao-Dan Zhong; Alberto N. Conejo; Hong-Bin Wang; Rong Zhu. Carbon footprint assessment of electric arc furnace steelmaking using coke oven gas-based direct reduced iron. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01976-0",
+          "en": "Bo-Tao Xue; Biao Dong; Guang-Sheng Wei; Chao Feng; Xiao-Dan Zhong; Alberto N. Conejo; Hong-Bin Wang; Rong Zhu. Carbon footprint assessment of electric arc furnace steelmaking using coke oven gas-based direct reduced iron. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01976-0",
+          "url": "https://link.springer.com/article/10.1007/s42243-026-01976-0"
+        },
+        {
+          "zh": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu. A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis. Ironmaking & Steelmaking, 2026. DOI: 10.1177/03019233261429765",
+          "en": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu. A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis. Ironmaking & Steelmaking, 2026. DOI: 10.1177/03019233261429765",
+          "url": "https://journals.sagepub.com/doi/10.1177/03019233261429765"
+        },
+        {
+          "zh": "孙佳豪; 冯超; 魏光升; 王冠博; 王金亮; 冯小明; 陈国强; 张本亮. 典型转炉炼钢固体废弃物高效循环利用技术研究. 钢铁, 2027（拟刊）. DOI: 10.13228/j.boyuan.issn1001-0963.20260104",
+          "en": "孙佳豪; 冯超; 魏光升; 王冠博; 王金亮; 冯小明; 陈国强; 张本亮. 典型转炉炼钢固体废弃物高效循环利用技术研究. 钢铁, 2027（拟刊）. DOI: 10.13228/j.boyuan.issn1001-0963.20260104",
+          "url": "https://doi.org/10.13228/j.boyuan.issn1001-0963.20260104"
         }
       ],
       "patents": [
@@ -3430,6 +3525,90 @@ window.SITE_CMS = {
       "source": "https://sklam.ustb.edu.cn/sysgk/gzzd/jszlyjy/8df2280f0c0c47f2892464657d459bd7.htm",
       "phone": "",
       "email": "shenhanlin@ustb.edu.cn"
+    },
+    {
+      "id": "sun-hongyan",
+      "demo": false,
+      "group": "导师",
+      "name": {
+        "zh": "孙红艳",
+        "en": "Hongyan Sun"
+      },
+      "role": {
+        "zh": "博士后",
+        "en": "Postdoctoral researcher"
+      },
+      "photo": "assets/people/sun-hongyan.jpg",
+      "intro": {
+        "zh": "绿色低碳炼钢团队博士后。",
+        "en": "Postdoctoral researcher with the Green and Low-Carbon Steelmaking Group."
+      },
+      "affiliation": {
+        "zh": "北京科技大学绿色低碳炼钢团队",
+        "en": "Green and Low-Carbon Steelmaking Group, University of Science and Technology Beijing"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 90,
+      "websites": [],
+      "phone": "",
+      "email": ""
+    },
+    {
+      "id": "li-shuoyang",
+      "demo": false,
+      "group": "导师",
+      "name": {
+        "zh": "李硕阳",
+        "en": "Shuoyang Li"
+      },
+      "role": {
+        "zh": "博士后",
+        "en": "Postdoctoral researcher"
+      },
+      "photo": "assets/people/li-shuoyang.jpg",
+      "intro": {
+        "zh": "绿色低碳炼钢团队博士后。",
+        "en": "Postdoctoral researcher with the Green and Low-Carbon Steelmaking Group."
+      },
+      "affiliation": {
+        "zh": "北京科技大学绿色低碳炼钢团队",
+        "en": "Green and Low-Carbon Steelmaking Group, University of Science and Technology Beijing"
+      },
+      "office": {
+        "zh": "",
+        "en": ""
+      },
+      "fields": [],
+      "experience": [],
+      "students": {
+        "zh": "",
+        "en": ""
+      },
+      "entryYear": "",
+      "graduationYear": "",
+      "papers": [],
+      "patents": [],
+      "projects": [],
+      "awards": [],
+      "_order": 100,
+      "websites": [],
+      "phone": "",
+      "email": ""
     }
   ],
   "students": [
@@ -10641,27 +10820,146 @@ window.SITE_CMS = {
     {
       "zh": "国家科技进步二等奖：基于二氧化碳资源化利用的绿色洁净炼钢技术及应用",
       "en": "State Science and Technology Progress Award, Second Prize: Green and clean steelmaking technology based on CO₂ resource utilization and its application",
+      "id": "award-1",
+      "date": "",
+      "project": {
+        "zh": "",
+        "en": ""
+      },
+      "certificate": "",
       "_order": 10
     },
     {
       "zh": "国家科技进步二等奖：绿色高效电弧炉炼钢技术与装备开发应用",
       "en": "State Science and Technology Progress Award, Second Prize: Development and application of green, efficient EAF steelmaking technology and equipment",
+      "id": "award-2",
+      "date": "",
+      "project": {
+        "zh": "",
+        "en": ""
+      },
+      "certificate": "",
       "_order": 20
     },
     {
       "zh": "国家科技进步二等奖：电弧炉炼钢复合吹炼技术的研究及应用",
       "en": "State Science and Technology Progress Award, Second Prize: Research and application of combined-blowing EAF steelmaking technology",
+      "id": "award-3",
+      "date": "",
+      "project": {
+        "zh": "",
+        "en": ""
+      },
+      "certificate": "",
       "_order": 30
     },
     {
       "zh": "国家科技进步二等奖：高钒高耐磨合金及复合技术的工程化应用",
       "en": "State Science and Technology Progress Award, Second Prize: Engineering applications of high-vanadium wear-resistant alloys and composite technologies",
+      "id": "award-4",
+      "date": "",
+      "project": {
+        "zh": "",
+        "en": ""
+      },
+      "certificate": "",
       "_order": 40
     },
     {
       "zh": "教育部技术发明一等奖：基于烟尘减量与钢质洁净的CO₂炼钢技术",
       "en": "Ministry of Education Technological Invention Award, First Prize: CO₂ steelmaking technology for dust reduction and steel cleanliness",
+      "id": "award-5",
+      "date": "",
+      "project": {
+        "zh": "",
+        "en": ""
+      },
+      "certificate": "",
       "_order": 50
+    },
+    {
+      "zh": "第三十届全国发明展览会金奖",
+      "en": "Gold Award · 30th National Exhibition of Inventions",
+      "id": "competition-inventions-2026",
+      "date": "2026-09",
+      "project": {
+        "zh": "钢铁流程 CO₂ 捕集与资源化利用",
+        "en": "CO₂ capture and utilization in iron and steel production"
+      },
+      "certificate": "assets/awards/competition-62.jpg",
+      "_order": 60
+    },
+    {
+      "zh": "第九届全国大学生冶金科技竞赛特等奖（硕博组）",
+      "en": "Special Prize · 9th National Collegiate Metallurgy Science and Technology Competition (Graduate Division)",
+      "id": "competition-metallurgy-9-b342",
+      "date": "2026-08",
+      "project": {
+        "zh": "转炉 O₂–CO₂–生物质协同低碳炼钢关键技术及综合效益评价",
+        "en": "Low-carbon converter steelmaking with oxygen, carbon dioxide and biomass: key technologies and benefits"
+      },
+      "certificate": "assets/awards/competition-58.jpg",
+      "_order": 70
+    },
+    {
+      "zh": "第九届全国大学生冶金科技竞赛特等奖（本专组）",
+      "en": "Special Prize · 9th National Collegiate Metallurgy Science and Technology Competition (Undergraduate Division)",
+      "id": "competition-metallurgy-9-b009",
+      "date": "2026-08",
+      "project": {
+        "zh": "基于再生钢铁原料电解–氢等离子体耦合熔炼制备高纯铁技术",
+        "en": "High-purity iron from recycled ferrous feedstock via coupled electrolysis and hydrogen plasma smelting"
+      },
+      "certificate": "assets/awards/competition-60.jpg",
+      "_order": 80
+    },
+    {
+      "zh": "第九届全国大学生冶金科技竞赛二等奖（本专组）",
+      "en": "Second Prize · 9th National Collegiate Metallurgy Science and Technology Competition (Undergraduate Division)",
+      "id": "competition-metallurgy-9-b104",
+      "date": "2026-08",
+      "project": {
+        "zh": "基于 SMA-UNet++ 图形处理的冶金加热炉火焰状态评估模型",
+        "en": "SMA-UNet++ image processing model for flame assessment in metallurgical furnaces"
+      },
+      "certificate": "assets/awards/competition-59.jpg",
+      "_order": 90
+    },
+    {
+      "zh": "北京市大学生工程实践与创新能力竞赛特等奖",
+      "en": "Special Prize · Beijing College Students Engineering Practice and Innovation Competition",
+      "id": "competition-engineering-2026",
+      "date": "2026-05",
+      "project": {
+        "zh": "未来技术探索赛项",
+        "en": "Future Technology Exploration Track"
+      },
+      "certificate": "assets/awards/competition-57.jpg",
+      "_order": 100
+    },
+    {
+      "zh": "第八届全国大学生冶金科技竞赛特等奖（研究生组）",
+      "en": "Special Prize · 8th National Collegiate Metallurgy Science and Technology Competition (Graduate Division)",
+      "id": "competition-metallurgy-8-b040",
+      "date": "2025-08",
+      "project": {
+        "zh": "基于氢等离子体中空电极的电弧炉炼钢高效控氮技术",
+        "en": "Efficient nitrogen control in electric arc furnace steelmaking using a hollow electrode for hydrogen plasma"
+      },
+      "certificate": "assets/awards/competition-61.jpg",
+      "_order": 110
+    },
+    {
+      "zh": "第八届全国大学生冶金科技竞赛二等奖（研究生组）",
+      "en": "Second Prize · 8th National Collegiate Metallurgy Science and Technology Competition (Graduate Division)",
+      "id": "competition-metallurgy-8-b356",
+      "date": "2025-08",
+      "project": {
+        "zh": "基于钢铁冶炼流程绿色低能耗处理钢渣固定二氧化碳工艺技术研究",
+        "en": "Low-energy steel slag treatment for carbon dioxide fixation in iron and steel production"
+      },
+      "certificate": "assets/awards/competition-47.jpg",
+      "_order": 120
     }
   ],
   "overview": [
@@ -17834,6 +18132,296 @@ window.SITE_CMS = {
         "Rong Zhu",
         "董凯",
         "Kai Dong"
+      ]
+    },
+    {
+      "id": "paper-xlsx-ba03cd5c734be005",
+      "year": 2026,
+      "title": {
+        "zh": "A review of catalytic conversion of carbon dioxide to gas: Applications, challenges, and future development directions",
+        "en": "A review of catalytic conversion of carbon dioxide to gas: Applications, challenges, and future development directions"
+      },
+      "authors": "Junlin He; Chao Feng; Tao Lin; Mingwei Tu; Rong Zhu; Yanhong Wang; Huapeng Yang; Shanghai Yi; Guangsheng Wei; Xiaoling Wang; Jie Zhang",
+      "journal": "Journal of CO2 Utilization",
+      "doi": "10.1016/j.jcou.2026.103355",
+      "citation": "Junlin He; Chao Feng; Tao Lin; Mingwei Tu; Rong Zhu; Yanhong Wang; Huapeng Yang; Shanghai Yi; Guangsheng Wei; Xiaoling Wang; Jie Zhang. A review of catalytic conversion of carbon dioxide to gas: Applications, challenges, and future development directions. Journal of CO2 Utilization, 2026. DOI: 10.1016/j.jcou.2026.103355",
+      "personIds": [
+        "feng",
+        "zhu",
+        "wei"
+      ],
+      "categories": [
+        "carbon",
+        "resources"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://doi.org/10.1016/j.jcou.2026.103355",
+      "userConfirmed": false,
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 189,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22A%20review%20of%20catalytic%20conversion%20of%20carbon%20dioxide%20to%20gas%3A%20Applications%2C%20challenges%2C%20and%20future%20development%20directions%22",
+      "peopleNames": [
+        "冯超",
+        "Chao Feng",
+        "朱荣",
+        "Rong Zhu",
+        "魏光升",
+        "Guangsheng Wei"
+      ]
+    },
+    {
+      "id": "paper-xlsx-31a3759fc3b355af",
+      "year": 2026,
+      "title": {
+        "zh": "Effects of Injection Parameters on Temperature Drop and Heat Compensation Efficiency during Bottom Injection of Carbonaceous Materials in High-Scrap-Ratio Trials",
+        "en": "Effects of Injection Parameters on Temperature Drop and Heat Compensation Efficiency during Bottom Injection of Carbonaceous Materials in High-Scrap-Ratio Trials"
+      },
+      "authors": "Zhiyong Liu; Xin Ren; Ruimin Zhao; Bin Tong; Mingwei Tu; Kai Dong; Rong Zhu; Guangsheng Wei",
+      "journal": "Metallurgical and Materials Transactions B",
+      "doi": "10.1007/s11663-026-04062-8",
+      "citation": "Zhiyong Liu; Xin Ren; Ruimin Zhao; Bin Tong; Mingwei Tu; Kai Dong; Rong Zhu; Guangsheng Wei. Effects of Injection Parameters on Temperature Drop and Heat Compensation Efficiency during Bottom Injection of Carbonaceous Materials in High-Scrap-Ratio Trials. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04062-8",
+      "personIds": [
+        "dong",
+        "zhu",
+        "wei"
+      ],
+      "categories": [
+        "jets"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://link.springer.com/article/10.1007/s11663-026-04062-8",
+      "userConfirmed": false,
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 190,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22Effects%20of%20Injection%20Parameters%20on%20Temperature%20Drop%20and%20Heat%20Compensation%20Efficiency%20during%20Bottom%20Injection%20of%20Carbonaceous%20Materials%20in%20High-Scrap-Ratio%20Trials%22",
+      "peopleNames": [
+        "董凯",
+        "Kai Dong",
+        "朱荣",
+        "Rong Zhu",
+        "魏光升",
+        "Guangsheng Wei"
+      ]
+    },
+    {
+      "id": "paper-xlsx-6769b7ed21e4b2fc",
+      "year": 2025,
+      "title": {
+        "zh": "废钢中Zn、Sn元素脱除技术研究进展",
+        "en": "Research Progress on the Removal Technologies of Zn and Sn Elements from Scrap Steel"
+      },
+      "authors": "王润哲; 朱荣; 昌欢",
+      "journal": "特殊钢",
+      "doi": "10.20057/j.1003-8620.n250505",
+      "citation": "王润哲; 朱荣; 昌欢. 废钢中Zn、Sn元素脱除技术研究进展. 特殊钢, 2025. DOI: 10.20057/j.1003-8620.n250505",
+      "personIds": [
+        "zhu"
+      ],
+      "categories": [],
+      "featured": false,
+      "cover": "",
+      "url": "https://www.specialsteeljournal.com/zh/article/doi/10.20057/j.1003-8620.N250505/",
+      "userConfirmed": false,
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 191,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22Research%20Progress%20on%20the%20Removal%20Technologies%20of%20Zn%20and%20Sn%20Elements%20from%20Scrap%20Steel%22",
+      "peopleNames": [
+        "朱荣",
+        "Rong Zhu"
+      ]
+    },
+    {
+      "id": "paper-xlsx-7dba0507ce2b3881",
+      "year": 2026,
+      "title": {
+        "zh": "Carbon footprint assessment of electric arc furnace steelmaking using coke oven gas-based direct reduced iron",
+        "en": "Carbon footprint assessment of electric arc furnace steelmaking using coke oven gas-based direct reduced iron"
+      },
+      "authors": "Bo-Tao Xue; Biao Dong; Guang-Sheng Wei; Chao Feng; Xiao-Dan Zhong; Alberto N. Conejo; Hong-Bin Wang; Rong Zhu",
+      "journal": "Journal of Iron and Steel Research International",
+      "doi": "10.1007/s42243-026-01976-0",
+      "citation": "Bo-Tao Xue; Biao Dong; Guang-Sheng Wei; Chao Feng; Xiao-Dan Zhong; Alberto N. Conejo; Hong-Bin Wang; Rong Zhu. Carbon footprint assessment of electric arc furnace steelmaking using coke oven gas-based direct reduced iron. Journal of Iron and Steel Research International, 2026. DOI: 10.1007/s42243-026-01976-0",
+      "personIds": [
+        "wei",
+        "feng",
+        "zhu"
+      ],
+      "categories": [
+        "eaf"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://link.springer.com/article/10.1007/s42243-026-01976-0",
+      "userConfirmed": false,
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 192,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22Carbon%20footprint%20assessment%20of%20electric%20arc%20furnace%20steelmaking%20using%20coke%20oven%20gas-based%20direct%20reduced%20iron%22",
+      "peopleNames": [
+        "魏光升",
+        "Guangsheng Wei",
+        "冯超",
+        "Chao Feng",
+        "朱荣",
+        "Rong Zhu"
+      ]
+    },
+    {
+      "id": "paper-xlsx-83900f2a84cce73d",
+      "year": 2026,
+      "title": {
+        "zh": "Numerical Simulation of Biochar Utilization and Combustion in Electric Arc Furnace Steelmaking",
+        "en": "Numerical Simulation of Biochar Utilization and Combustion in Electric Arc Furnace Steelmaking"
+      },
+      "authors": "Botao Xue; Ceng Li; Shenghai Han; Guangsheng Wei; Chengjin Han; Feng Chao",
+      "journal": "Metallurgical and Materials Transactions B",
+      "doi": "10.1007/s11663-026-04289-5",
+      "citation": "Botao Xue; Ceng Li; Shenghai Han; Guangsheng Wei; Chengjin Han; Feng Chao. Numerical Simulation of Biochar Utilization and Combustion in Electric Arc Furnace Steelmaking. Metallurgical and Materials Transactions B, 2026. DOI: 10.1007/s11663-026-04289-5",
+      "personIds": [
+        "wei"
+      ],
+      "categories": [
+        "eaf",
+        "jets"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://link.springer.com/article/10.1007/s11663-026-04289-5",
+      "userConfirmed": false,
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 193,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22Numerical%20Simulation%20of%20Biochar%20Utilization%20and%20Combustion%20in%20Electric%20Arc%20Furnace%20Steelmaking%22",
+      "peopleNames": [
+        "魏光升",
+        "Guangsheng Wei"
+      ]
+    },
+    {
+      "id": "paper-xlsx-6c3b9cca4daf596c",
+      "year": 2026,
+      "title": {
+        "zh": "A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis",
+        "en": "A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis"
+      },
+      "authors": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu",
+      "journal": "Ironmaking & Steelmaking",
+      "doi": "10.1177/03019233261429765",
+      "citation": "Botao Xue; Biao Dong; Guangsheng Wei; Kai Dong; Chao Feng; Hongbin Wang; Rong Zhu. A case study on biomass steelmaking in electric arc furnaces: Mass, energy and emission analysis. Ironmaking & Steelmaking, 2026. DOI: 10.1177/03019233261429765",
+      "personIds": [
+        "wei",
+        "dong",
+        "feng",
+        "zhu"
+      ],
+      "categories": [
+        "eaf"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://journals.sagepub.com/doi/10.1177/03019233261429765",
+      "userConfirmed": false,
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 194,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22A%20case%20study%20on%20biomass%20steelmaking%20in%20electric%20arc%20furnaces%3A%20Mass%2C%20energy%20and%20emission%20analysis%22",
+      "peopleNames": [
+        "魏光升",
+        "Guangsheng Wei",
+        "董凯",
+        "Kai Dong",
+        "冯超",
+        "Chao Feng",
+        "朱荣",
+        "Rong Zhu"
+      ]
+    },
+    {
+      "id": "paper-xlsx-78b653834d309062",
+      "year": 2026,
+      "title": {
+        "zh": "Comprehensive review of biomass applications in DRI-based electric arc furnace steelmaking",
+        "en": "Comprehensive review of biomass applications in DRI-based electric arc furnace steelmaking"
+      },
+      "authors": "Chengjin Han; Guangsheng Wei; Rong Zhu; Qisheng Wang; Dexi Xiao",
+      "journal": "International Journal of Hydrogen Energy",
+      "doi": "10.1016/j.ijhydene.2025.153109",
+      "citation": "Chengjin Han; Guangsheng Wei; Rong Zhu; Qisheng Wang; Dexi Xiao. Comprehensive review of biomass applications in DRI-based electric arc furnace steelmaking. International Journal of Hydrogen Energy, 2026. DOI: 10.1016/j.ijhydene.2025.153109",
+      "personIds": [
+        "wei",
+        "zhu"
+      ],
+      "categories": [
+        "eaf"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0360319925061129",
+      "userConfirmed": false,
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 195,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22Comprehensive%20review%20of%20biomass%20applications%20in%20DRI-based%20electric%20arc%20furnace%20steelmaking%22",
+      "peopleNames": [
+        "魏光升",
+        "Guangsheng Wei",
+        "朱荣",
+        "Rong Zhu"
+      ]
+    },
+    {
+      "id": "paper-xlsx-31fb187d003bf86f",
+      "year": 2027,
+      "title": {
+        "zh": "典型转炉炼钢固体废弃物高效循环利用技术研究",
+        "en": "Efficient recycling technology of typical solid wastes from converter steelmaking"
+      },
+      "authors": "孙佳豪; 冯超; 魏光升; 王冠博; 王金亮; 冯小明; 陈国强; 张本亮",
+      "journal": "钢铁",
+      "doi": "10.13228/j.boyuan.issn1001-0963.20260104",
+      "citation": "孙佳豪; 冯超; 魏光升; 王冠博; 王金亮; 冯小明; 陈国强; 张本亮. 典型转炉炼钢固体废弃物高效循环利用技术研究. 钢铁, 2027（拟刊）. DOI: 10.13228/j.boyuan.issn1001-0963.20260104",
+      "personIds": [
+        "feng",
+        "wei"
+      ],
+      "categories": [
+        "converter",
+        "resources"
+      ],
+      "featured": false,
+      "cover": "",
+      "url": "https://doi.org/10.13228/j.boyuan.issn1001-0963.20260104",
+      "userConfirmed": false,
+      "abstract": {
+        "zh": "",
+        "en": ""
+      },
+      "_order": 196,
+      "scholarUrl": "https://scholar.google.com/scholar?q=%22Efficient%20recycling%20technology%20of%20typical%20solid%20wastes%20from%20converter%20steelmaking%22",
+      "peopleNames": [
+        "冯超",
+        "Chao Feng",
+        "魏光升",
+        "Guangsheng Wei"
       ]
     }
   ]

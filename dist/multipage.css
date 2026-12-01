@@ -87,3 +87,13 @@ html[lang=en] .page-heading h1{font-size:43px}html[lang=en] .article-header h1{f
   border-radius: .5rem;
 }
 .home-video-card a { display: inline-block; margin-top: .65rem; text-decoration: underline; }
+
+.competition-awards{margin-block:3rem}
+.competition-awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;list-style:none;padding:0;margin:20px 0}
+.competition-awards-grid li{border:1px solid #d7e4e8;background:#fff;min-width:0}
+.competition-certificate{display:grid;place-items:center;height:270px;background:#f2f6f7;padding:12px}
+.competition-certificate img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.competition-award-caption{padding:16px}
+.competition-award-caption time{color:#476572;font: .85rem ui-monospace,monospace}
+.competition-award-caption h3{margin:.45rem 0;color:#062d42}
+.competition-award-caption p{margin:.5rem 0 0}

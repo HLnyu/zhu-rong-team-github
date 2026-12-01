@@ -24,16 +24,6 @@ const patentDirections = {
   'ZL202110098327.7':['resources'], 'JP7664653':['resources']
 };
 
-// Each dated label points to a paper supporting that step in the timeline.
-const researchMilestones = {
-  converter: [['paper-003','顶底复吹 CO₂','Combined top and bottom CO₂ blowing'],['paper-016','转炉煤气燃烧与 CO₂ 富集','Converter gas combustion and CO₂ enrichment'],['paper-006','百吨转炉氧枪结构与流场','Lance design and flow in a 100 t converter']],
-  eaf: [['dong-official-9','用烟气分析测量电炉脱碳速率','Off-gas measurement of EAF decarburization'],['wei-official-2020','电炉浸没式喷嘴模拟与布置','Modelling and arrangement of submerged EAF nozzles'],['paper-009','氢氩混合气电弧脱氮','Arc-assisted nitrogen removal with H₂–Ar']],
-  process: [['paper-011','燃料喷吹与电炉余热回收能效','Fuel injection and heat recovery efficiency'],['paper-009','钢液脱氮工艺研究','Nitrogen removal from molten steel']],
-  carbon: [['paper-003','转炉复吹 CO₂','Combined CO₂ blowing in converters'],['paper-015','钢铁企业碳捕集与利用案例','Carbon capture and utilization in steel plants'],['paper-010','不锈钢冶炼 CO₂ 循环流程模型','CO₂ recycling model for stainless steelmaking']],
-  resources: [['shen-official-7','以二次铝灰协同处理酸洗污泥','Treatment of pickling sludge with secondary aluminum dross'],['shen-official-3','铝灰还原赤泥并制备金属陶瓷','Cermet production from red mud and aluminum dross'],['shen-official-2','赤泥、铝灰与焚烧飞灰协同利用','Combined use of red mud, aluminum dross and incineration fly ash']],
-  jets: [['paper-002','枪位与熔池冲击凹坑模拟','Lance height and impact cavity simulation'],['zhao-official-2','超音速集束射流伴随气研究','Shrouding gas in supersonic coherent jets'],['liu-official-1','百吨转炉中心喷吹 CaO–O₂','Central CaO–O₂ injection in a 100 t converter']]
-};
-
 function archivePatents() {
   return [...(cms?.archivePatents || [])].sort((a,b) => b.date.localeCompare(a.date) || a.number.localeCompare(b.number));
 }
@@ -108,11 +98,14 @@ function archiveNetwork(person) {
 function archiveProfileRecords(person) {
   const papers = allPublications().filter(paper => paper.personIds.includes(person.id)).sort((a,b) => (b.year || 0) - (a.year || 0));
   const patents = archivePatents().filter(patent => patent.personIds.includes(person.id));
+  const tabs = [
+    ['author-papers', `${t('论文','Publications')} · ${papers.length}`, papers.length ? publicationYearGroups(papers) : `<p>${t('成果待补录。','Publication records are pending.')}</p>`],
+    ['fingerprint', 'Fingerprint', authorFingerprint(person,papers)],
+    ['network', 'Network', authorNetwork(person,papers)]
+  ];
   return `<section class="academic-profile-records author-academic-records" id="academic-records"><h2>${t('学术成果','Research outputs')}</h2>
-    <nav class="author-section-links" aria-label="${t('作者学术记录','Author academic record')}"><a href="#author-papers">${t('论文','Publications')} · ${papers.length}</a><a href="#fingerprint">Fingerprint</a><a href="#network">Network</a></nav>
-    <details id="author-papers" open><summary>${t('论文','Publications')} · ${papers.length}</summary>${papers.length ? publicationYearGroups(papers) : `<p>${t('成果待补录。','Publication records are pending.')}</p>`}</details>
-    <details id="fingerprint" class="author-panel"><summary>Fingerprint <span>${t('研究主题','Research topics')}</span></summary>${authorFingerprint(person,papers)}</details>
-    <details id="network" class="author-panel"><summary>Network <span>${t('合作网络','Collaborations')}</span></summary>${authorNetwork(person,papers)}</details>
+    <div class="author-section-links" role="tablist" aria-label="${t('学术成果','Research outputs')}">${tabs.map(([id,label],index) => `<button type="button" role="tab" id="tab-${id}" aria-controls="${id}" aria-selected="${index===0}" tabindex="${index===0 ? 0 : -1}">${label}</button>`).join('')}</div>
+    <div class="author-tab-content">${tabs.map(([id,,body],index) => `<section class="author-tab-panel" role="tabpanel" id="${id}" aria-labelledby="tab-${id}" tabindex="0" ${index ? 'hidden' : ''}>${body}</section>`).join('')}</div>
     ${patents.length ? `<details class="author-panel"><summary>${t('专利','Patents')} · ${patents.length}</summary>${archiveRecordList(patents,archivePatentLink)}</details>` : ''}</section>`;
 }
 
@@ -145,34 +138,21 @@ function renderAcademicMember() {
     records: archiveProfileRecords(person)
   };
   return titleBlock('ACADEMIC PROFILE',person.name.zh,person.name.en||person.name.zh,copy(person.role))+peopleNav()+`<section class="section page-body academic-member-layout${profileLayoutClass(person)}">
-    <aside>${person.photo ? `<img class="profile-large-photo" src="${escapeHtml(person.photo)}" alt="${copy(person.name)}">` : ''}${person.affiliation?.zh ? `<p>${copy(person.affiliation)}</p>` : ''}${facultyWebLinks(person)}<p><a href="${academicGroup(person)}.html">${t('返回人员名录','Back to directory')}</a></p></aside>
+    <aside>${person.photo ? `<img class="profile-large-photo" src="${escapeHtml(person.photo)}" alt="${copy(person.name)}">` : ''}${profileContact(person)}${person.affiliation?.zh ? `<p>${copy(person.affiliation)}</p>` : ''}${facultyWebLinks(person)}<p><a href="${academicGroup(person)}.html">${t('返回人员名录','Back to directory')}</a></p></aside>
     <article>${orderedProfileSections(person,['bio','experience','records'],sections)}</article></section>`;
 }
 
 function renderResearchTimeline(group) {
-  const papers = allPublications().filter(paper => paper.categories.includes(group.id));
-  const patents = archivePatents().filter(patent => patent.categories.includes(group.id));
-  const entries = [...papers.map(item => ({year:Number(item.year), item, render:archivePaperItem})),
-    ...patents.map(item => ({year:Number(item.date.slice(0,4)), item, render:archivePatentLink}))];
-  const years = [...new Set(entries.map(entry => entry.year).filter(Boolean))].sort((a,b) => a-b);
-  const undated = entries.filter(entry => !entry.year);
-  const people = [...new Set([...papers,...patents].flatMap(record => record.personIds))];
+  const years = new Map();
+  for (const paper of allPublications().filter(paper => paper.year && paper.categories.includes(group.id))) {
+    if (!years.has(paper.year)) years.set(paper.year, []);
+    years.get(paper.year).push(paper);
+  }
   return `<section class="academic-timeline" id="development"><h2>${t('研究发展时间轴','Research timeline')}</h2>
-    <p>${t('按现有论文年份和专利资料中的日期排列。点开年份可追溯成果。','Follow the dated publications and patents. Expand a year to trace the underlying records.')}</p>
-    ${years.length ? `<p class="academic-range">${years[0]} — ${years.at(-1)}</p>` : ''}
-    <ol>${years.map((year,index) => {
-      const entriesForYear = entries.filter(entry => entry.year === year);
-      const previous = years[index-1];
-      const gap = previous && year - previous > 1 ? `<li class="academic-gap">${previous+1}${year-previous>2 ? `–${year-1}` : ''} · ${t('暂无已入库的带日期记录','No dated records catalogued')}</li>` : '';
-      const milestones = (researchMilestones[group.id] || []).flatMap(([id,zh,en]) => {
-        const paper = papers.find(record => record.id === id && Number(record.year) === year);
-        return paper ? [`<a href="${academicPaperLink(paper)}">${t(zh,en)}</a>`] : [];
-      });
-      return `${gap}<li><details ${index === 0 || index === years.length-1 ? 'open' : ''}><summary><time datetime="${year}">${year}</time><span>${entriesForYear.length} ${t('项成果','records')}</span></summary>${archiveRecordList(entriesForYear,entry => entry.render(entry.item))}</details>${milestones.length ? `<div class="academic-links">${milestones.join('')}</div>` : ''}</li>`;
-    }).join('')}</ol>
-    ${undated.length ? `<details><summary>${t('日期待补录','Date pending')} · ${undated.length}</summary>${archiveRecordList(undated,entry => entry.render(entry.item))}</details>` : ''}
-    ${people.length ? `<h3>${t('关联成员','Linked team members')}</h3><p class="academic-related-people">${academicLinks(people)}</p>` : ''}
-  </section>`;
+    <ol class="research-wave">${[...years].sort(([a],[b]) => a-b).map(([year,papers]) => `
+      <li class="research-wave-year"><div class="research-wave-entry"><time datetime="${year}">${year}</time>
+        <ul>${papers.map(paper => `<li><a href="${academicPaperLink(paper)}">${copy(paper.title)}</a></li>`).join('')}</ul>
+      </div></li>`).join('')}</ol></section>`;
 }
 
 function renderArchive() {
@@ -207,15 +187,37 @@ function renderArchive() {
 }
 
 function bindArchive() {
-  const openPanel = () => {
-    const id = (location.hash || '').slice(1);
-    if (['fingerprint','network','author-papers'].includes(id)) {
-      const panel = document.getElementById(id);
-      if (panel) { panel.open = true; panel.scrollIntoView({block:'start'}); }
-    }
-  };
-  window.onhashchange = openPanel;
-  openPanel();
+  const tabs = [...document.querySelectorAll('.author-section-links [role="tab"]')];
+  if (tabs.length) {
+    const activate = (selected, updateUrl) => {
+      tabs.forEach(tab => {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', active);
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      });
+      if (updateUrl) history.replaceState(null,'','#'+selected.getAttribute('aria-controls'));
+    };
+    const syncHash = () => activate(tabs.find(tab => tab.getAttribute('aria-controls') === location.hash.slice(1)) || tabs[0], false);
+    window.addEventListener('hashchange', syncHash);
+    syncHash();
+    tabs.forEach((tab,index) => {
+      tab.addEventListener('click', () => activate(tab,true));
+      tab.addEventListener('keydown', event => {
+        const offset = {ArrowLeft:-1,ArrowRight:1}[event.key];
+        const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : offset ? tabs[(index+offset+tabs.length)%tabs.length] : null;
+        if (next) { event.preventDefault(); activate(next,true); next.focus(); }
+      });
+    });
+  }
+  const wave = page === 'research-detail' ? document.querySelector?.('.research-wave') : null;
+  if (wave && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => {
+      if (isIntersecting) { target.classList.add('is-visible'); observer.unobserve(target); }
+    }), {rootMargin:'0px 0px -35px'});
+    wave.classList.add('research-wave-motion');
+    wave.querySelectorAll('.research-wave-year').forEach(year => observer.observe(year));
+  }
   const search = page === 'archive' && academicQuery.get('view') === 'patents'
     ? document.getElementById('archive-patent-search') : null;
   if (search) {

@@ -2,6 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {readXlsx}=require('./read-xlsx.cjs');
 const ROOT=path.resolve(__dirname,'..'),DEFAULT_FILE=path.join(ROOT,'content','网站内容管理.xlsx');
 const DEFAULT_PEOPLE_FILE=path.join(ROOT,'content','people','人员管理.xlsx');
+const awardColumns=['获奖时间','项目中文','项目英文','证书图片'];
 const peopleColumns=['进入团队时间','离开团队时间','导师姓名中文','导师姓名英文','副导师姓名中文','副导师姓名英文','教育经历中文','教育经历英文','工作经历中文','工作经历英文','主页布局','主页栏目顺序'];
 const schemas={
  论文分区:['编号','状态','名称中文','名称英文','排序'],
@@ -24,7 +25,7 @@ function importWorkbook(file=DEFAULT_FILE,out=path.join(ROOT,'dist')){
   sheets.set('人员',peopleSheet);
  }
  const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(ROOT,'dist/content.js'),'utf8')+'\n'+fs.readFileSync(path.join(ROOT,'dist/updates.js'),'utf8')+'\nglobalThis.base={profiles};',context);const base=new Map(context.base.profiles.map(p=>[p.id,JSON.parse(JSON.stringify(p))]));
- const rows={};for(const [name,columns] of Object.entries(schemas)){const sheet=sheets.get(name);if(!sheet)throw Error('缺少工作表：'+name);const header=sheet[2]||[];const fields=name==='人员'?[...columns,...peopleColumns.filter(h=>header.includes(h,columns.length))]:columns;columns.forEach((h,i)=>{if(header[i]!==h)throw Error(`${name} 第3行表头第${i+1}列应为“${h}”，请保留表头。`);});rows[name]=sheet.slice(3).map((cells,index)=>{const row={_row:index+4,_sheet:name};for(const field of fields){const v=cells?.[header.indexOf(field)]??'';if(v&&typeof v==='object'&&v.formula)throw Error(`${name} 第${index+4}行请填写文字或数值，不使用公式。`);row[field]=typeof v==='string'?v.trim():v;}return row;}).filter(r=>fields.some(h=>r[h]!==''));}
+ const rows={};for(const [name,columns] of Object.entries(schemas)){const sheet=sheets.get(name);if(!sheet)throw Error('缺少工作表：'+name);const header=sheet[2]||[];const optional=name==='人员'?peopleColumns:name==='科研奖项'?awardColumns:[];const fields=[...columns,...optional.filter(h=>header.includes(h,columns.length))];columns.forEach((h,i)=>{if(header[i]!==h)throw Error(`${name} 第3行表头第${i+1}列应为“${h}”，请保留表头。`);});rows[name]=sheet.slice(3).map((cells,index)=>{const row={_row:index+4,_sheet:name};for(const field of fields){const v=cells?.[header.indexOf(field)]??'';if(v&&typeof v==='object'&&v.formula)throw Error(`${name} 第${index+4}行请填写文字或数值，不使用公式。`);row[field]=typeof v==='string'?v.trim():v;}return row;}).filter(r=>fields.some(h=>r[h]!==''));}
  const fail=(r,msg)=>{throw Error(`${r._sheet} 第${r._row}行：${msg}`);};
  const text=(r,k,required=false)=>{const v=String(r[k]??'').trim();if(required&&!v)fail(r,`请填写“${k}”。`);return v;};
  const id=(r,k='编号')=>{const v=text(r,k,true);if(!/^[a-z][a-z0-9-]{0,63}$/.test(v))fail(r,`${k}请用小写英文字母开头，仅含字母、数字和短横线，最多64位。`);return v;};
@@ -63,7 +64,10 @@ function importWorkbook(file=DEFAULT_FILE,out=path.join(ROOT,'dist')){
  const allPeopleIds=new Set(rows['人员'].map(r=>text(r,'编号'))),lookup=new Map(people.map(p=>[p.id,p])),types={论文:'papers',专利:'patents',项目:'projects',奖项:'awards'};for(const r of sorted(rows['学术条目'].map(r=>({...r,_order:order(r)})))){if(!allPeopleIds.has(text(r,'人员编号')))fail(r,'人员编号在人员表中不存在。');if(!enabled(r))continue;const key=types[text(r,'类型')];if(!key)fail(r,'类型应为论文、专利、项目或奖项。');lookup.get(text(r,'人员编号'))?.[key].push(pair(r,'内容中文','内容英文',true));}
  const results=sorted(rows['科研成果'].filter(enabled).map(r=>({id:id(r),title:pair(r,'标题中文','标题英文',true),body:pair(r,'正文中文','正文英文',true),image:picture(r,'展示图片'),metric:pair(r,'亮点中文','亮点英文'),_order:order(r)})));
  const metrics=sorted(rows['展示指标'].map(r=>({id:id(r),value:text(r,'数值',true),label:pair(r,'说明中文','说明英文',true),_order:order(r)})));for(const required of ['enterprises','projects','papers','patents','standards','books','national-awards'])if(!metrics.some(m=>m.id===required))throw Error('展示指标缺少固定编号：'+required);
- const awards=sorted(rows['科研奖项'].filter(enabled).map(r=>({...pair(r,'奖项中文','奖项英文',true),_order:order(r)})));
+ const awards=sorted(rows['科研奖项'].filter(enabled).map(r=>({
+  ...pair(r,'奖项中文','奖项英文',true),id:id(r),date:teamDate(r,'获奖时间'),
+  project:pair(r,'项目中文','项目英文'),certificate:picture(r,'证书图片'),_order:order(r)
+ })));
  const overview=sorted(rows['团队概况'].filter(enabled).map(r=>({...pair(r,'正文中文','正文英文',true),_order:order(r)})));
  unique('论文分区');unique('论文库');
  const publicationCategories=sorted(rows['论文分区'].filter(enabled).map(r=>({id:id(r),title:pair(r,'名称中文','名称英文',true),_order:order(r)})));
