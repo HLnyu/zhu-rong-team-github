@@ -5608,5 +5608,33 @@
       "en": ""
     },
     "_order": 203
+  },
+  {
+    "id": "paper-xlsx-31fb187d003bf86f",
+    "year": 2027,
+    "title": {
+      "zh": "典型转炉炼钢固体废弃物高效循环利用技术研究",
+      "en": "Efficient recycling technology of typical solid wastes from converter steelmaking"
+    },
+    "authors": "孙佳豪; 冯超; 魏光升; 王冠博; 王金亮; 冯小明; 陈国强; 张本亮",
+    "journal": "钢铁",
+    "doi": "10.13228/j.boyuan.issn1001-0963.20260104",
+    "categories": [
+      "converter",
+      "resources"
+    ],
+    "personIds": [
+      "feng",
+      "wei"
+    ],
+    "citation": "孙佳豪; 冯超; 魏光升; 王冠博; 王金亮; 冯小明; 陈国强; 张本亮. 典型转炉炼钢固体废弃物高效循环利用技术研究. 钢铁, 2027（拟刊）. DOI: 10.13228/j.boyuan.issn1001-0963.20260104",
+    "featured": false,
+    "cover": "",
+    "url": "https://doi.org/10.13228/j.boyuan.issn1001-0963.20260104",
+    "abstract": {
+      "zh": "",
+      "en": ""
+    },
+    "_order": 198
   }
 ]
