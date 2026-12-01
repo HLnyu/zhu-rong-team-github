@@ -12,10 +12,16 @@ function timelineAuthors(paper) {
   }).join(', ');
 }
 
+function archiveTimelinePaper(paper) {
+  return `<article class="paper-row timeline-paper" id="${escapeHtml(paper.id)}" style="--topic-color:${researchColor(paper.categories?.[0])}">
+    <div class="timeline-paper-title"><span class="timeline-paper-name">${copy(paper.title)}</span></div>
+  </article>`;
+}
+
 function timelinePaper(paper) {
   const categories = paper.categories || [];
   return `<article class="paper-row timeline-paper" id="${escapeHtml(paper.id)}" style="--topic-color:${researchColor(categories[0])}">
-    <div class="timeline-paper-title"><a href="${academicPaperLink(paper)}">${copy(paper.title)}</a><span class="timeline-topic-dots">${categories.map(id => {
+    <div class="timeline-paper-title"><a href="${escapeHtml(paperTarget(paper))}" target="_blank" rel="noopener noreferrer">${copy(paper.title)}</a><span class="timeline-topic-dots">${categories.map(id => {
       const topic = cms.publicationCategories.find(topic => topic.id === id);
       return topic ? `<a href="publications.html?theme=${encodeURIComponent(id)}" style="--topic-color:${researchColor(id)}" aria-label="${copy(topic.title)}" title="${copy(topic.title)}"></a>` : '';
     }).join('')}</span></div>
@@ -23,14 +29,14 @@ function timelinePaper(paper) {
   </article>`;
 }
 
-function publicationYearGroups(papers) {
+function publicationYearGroups(papers, renderPaper = archiveTimelinePaper) {
   const groups = new Map();
   for (const paper of papers) {
     const year = paper.year || t('待补录','Undated');
     if (!groups.has(year)) groups.set(year,[]);
     groups.get(year).push(paper);
   }
-  return [...groups].map(([year,records]) => `<section class="paper-year-group"><h2 class="paper-year-heading">${escapeHtml(year)}</h2><div>${records.map(timelinePaper).join('')}</div></section>`).join('');
+  return [...groups].map(([year,records]) => `<section class="paper-year-group"><h2 class="paper-year-heading">${escapeHtml(year)}</h2><div>${records.map(renderPaper).join('')}</div></section>`).join('');
 }
 
 function authorFingerprint(person, papers) {

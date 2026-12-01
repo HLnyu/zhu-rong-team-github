@@ -99,7 +99,7 @@ function archiveProfileRecords(person) {
   const papers = allPublications().filter(paper => paper.personIds.includes(person.id)).sort((a,b) => (b.year || 0) - (a.year || 0));
   const patents = archivePatents().filter(patent => patent.personIds.includes(person.id));
   const tabs = [
-    ['author-papers', `${t('论文','Publications')} · ${papers.length}`, papers.length ? publicationYearGroups(papers) : `<p>${t('成果待补录。','Publication records are pending.')}</p>`],
+    ['author-papers', `${t('论文','Publications')} · ${papers.length}`, papers.length ? publicationYearGroups(papers,timelinePaper) : `<p>${t('成果待补录。','Publication records are pending.')}</p>`],
     ['fingerprint', 'Fingerprint', authorFingerprint(person,papers)],
     ['network', 'Network', authorNetwork(person,papers)]
   ];
@@ -161,7 +161,7 @@ function renderArchive() {
   const person = academicPerson(academicQuery.get('person'));
   const paper = allPublications().find(record => record.id === academicQuery.get('paper'));
   if (paper) return titleBlock('ACADEMIC ARCHIVE','论文详情','Publication record') + archiveNav('publications') +
-    `<section class="section page-body academic-paper">${publicationRow(paper)}<div class="academic-links">${archiveTopicLinks(paper.categories)}</div></section>`;
+    `<section class="section page-body academic-paper">${publicationYearGroups([paper])}</section>`;
   if (academicQuery.has('paper')) return titleBlock('ACADEMIC ARCHIVE','论文记录暂不可查看','Publication record unavailable') + archiveNav('publications') +
     `<section class="section page-body"><a href="publications.html">${t('查找已核验论文','Browse verified papers')}</a></section>`;
 
