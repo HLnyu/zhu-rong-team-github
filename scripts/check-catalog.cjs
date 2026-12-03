@@ -13,11 +13,11 @@ for(const who of data.faculty)assert(catalog.filter(p,{person:who.id}).every(p=>
 assert(catalog.filter(p,{theme:'carbon',person:'zhu',year:2014}).length>0);
 const sorted=catalog.filter(p);assert(sorted.every((x,i)=>!i||Number(sorted[i-1].year)>=Number(x.year)));
 function render(page,language='zh',search=''){
- const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',hidden:false,setAttribute(){},scrollIntoView(){}});return nodes.get(id);};
+ const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',hidden:false,setAttribute(){},scrollIntoView(){},querySelector:()=>null});return nodes.get(id);};
  const detailId=page==='profile'?(search||'zhu'):page==='member'?(new URLSearchParams(search).get('id')||''):'converter';
  const document={body:{dataset:{page,id:detailId}},documentElement:{},getElementById:node,querySelectorAll:()=>[]};
- const context=vm.createContext({console,URL,URLSearchParams,PublicationCatalog:catalog,document,localStorage:{getItem:()=>language},location:{search:page==='profile'?'':search,href:'https://example.test/'+page+'.html'+search},history:{replaceState(){}}});context.window=context;
- for(const file of ['content.js','updates.js','cms-data.js','explorer.js','academic.js','publication-timeline.js'])vm.runInContext(fs.readFileSync(path.join(root,'dist',file),'utf8'),context,{filename:file});
+ const context=vm.createContext({clearInterval(){},console,URL,URLSearchParams,PublicationCatalog:catalog,document,localStorage:{getItem:()=>language},location:{search:page==='profile'?'':search,href:'https://example.test/'+page+'.html'+search},history:{replaceState(){}}});context.window=context;
+ for(const file of ['content.js','updates.js','cms-data.js','explorer.js','academic.js','publication-timeline.js','news/views.js'])vm.runInContext(fs.readFileSync(path.join(root,'dist',file),'utf8'),context,{filename:file});
  const site=fs.readFileSync(path.join(root,'dist/site.js'),'utf8');vm.runInContext(site.slice(0,site.indexOf("const menu=document.getElementById('menu')")),context,{filename:'site.js'});
  vm.runInContext('render()',context);return {context,nodes,main:node('main').innerHTML};
 }
