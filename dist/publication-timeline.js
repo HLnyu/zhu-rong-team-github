@@ -25,22 +25,22 @@ function timelinePaper(paper) {
       const topic = cms.publicationCategories.find(topic => topic.id === id);
       return topic ? `<a href="publications.html?theme=${encodeURIComponent(id)}" style="--topic-color:${researchColor(id)}" aria-label="${copy(topic.title)}" title="${copy(topic.title)}"></a>` : '';
     }).join('')}</span></div>
-    <p class="timeline-paper-meta"><span>${escapeHtml(paper.journal)}</span>${timelineAuthors(paper)}</p>
+    <p class="timeline-paper-meta">${paper.journal ? `<span>${escapeHtml(paper.journal)}</span>` : ''}${timelineAuthors(paper)}</p>
   </article>`;
 }
 
 function publicationYearGroups(papers, renderPaper = archiveTimelinePaper) {
   const groups = new Map();
   for (const paper of papers) {
-    const year = paper.year || t('待补录','Undated');
+    const year = paper.year || '';
     if (!groups.has(year)) groups.set(year,[]);
     groups.get(year).push(paper);
   }
-  return [...groups].map(([year,records]) => `<section class="paper-year-group"><h2 class="paper-year-heading">${escapeHtml(year)}</h2><div>${records.map(renderPaper).join('')}</div></section>`).join('');
+  return [...groups].map(([year,records]) => `<section class="paper-year-group">${year ? `<h2 class="paper-year-heading">${escapeHtml(year)}</h2>` : ''}<div>${records.map(renderPaper).join('')}</div></section>`).join('');
 }
 
 function authorFingerprint(person, papers) {
-  if (!papers.length) return `<p class="signature-empty">${t('论文记录待补充。','Publication records are pending.')}</p>`;
+  if (!papers.length) return '';
   const years = [...new Set(papers.map(paper => paper.year).filter(Boolean))].sort((a,b) => a-b);
   const topics = cms.publicationCategories.map(topic => ({...topic, papers:papers.filter(paper => paper.categories.includes(topic.id))})).filter(topic => topic.papers.length);
   return `<p class="signature-caption">${t('已入库论文的主题分布','Topics in catalogued publications')} · ${papers.length}</p>
@@ -53,7 +53,7 @@ function authorFingerprint(person, papers) {
 
 function authorNetwork(person, papers) {
   const peers = academicPeople().filter(peer => peer.id !== person.id).map(peer => ({peer,shared:papers.filter(paper => paper.personIds.includes(peer.id))})).filter(row => row.shared.length).sort((a,b) => b.shared.length-a.shared.length || a.peer.id.localeCompare(b.peer.id));
-  if (!peers.length) return `<p class="signature-empty">${t('共同署名记录待补充。','Coauthorship records are pending.')}</p>`;
+  if (!peers.length) return '';
   const shown = peers.slice(0,10);
   const points = shown.map((row,index) => ({...row,x:320+222*Math.cos(index*2*Math.PI/shown.length-Math.PI/2),y:206+142*Math.sin(index*2*Math.PI/shown.length-Math.PI/2)}));
   return `<p class="signature-caption">${t('共同署名','Coauthorship')} · ${peers.length} ${t('位成员','members')}</p>

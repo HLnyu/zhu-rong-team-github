@@ -1,0 +1,130 @@
+[
+  {
+    "id": "hbis-workstation",
+    "date": "2026-11-19",
+    "kind": {
+      "zh": "团队动态",
+      "en": "Team news"
+    },
+    "title": {
+      "zh": "朱荣院士河北省（河钢）工作站揭牌成立",
+      "en": "Academician Rong Zhu’s Hebei (HBIS) Workstation inaugurated"
+    },
+    "summary": {
+      "zh": "11月17日，朱荣院士河北省（河钢）工作站在河钢集团张宣科技揭牌。工作站将推进钢铁绿色低碳技术联合攻关与工程化应用。",
+      "en": "The workstation was inaugurated at HBIS Zhangxuan Technology on November 17 to advance joint research and industrial applications in low-carbon steelmaking."
+    },
+    "source": {
+      "zh": "北京科技大学科研院",
+      "en": "USTB Office of Scientific Research"
+    },
+    "paragraphs": [
+      {
+        "zh": "北京科技大学校长吕昭平、中国工程院院士朱荣、河钢集团党委书记兼董事长刘键等出席成立大会。揭牌前，吕昭平一行调研了张宣科技氢冶金示范项目，并参观了工作站实验室。",
+        "en": "USTB President Zhaoping Lü, Academician Rong Zhu and HBIS Chairman Jian Liu attended the inauguration. Before the ceremony, the USTB delegation visited the hydrogen metallurgy demonstration project and workstation laboratory."
+      },
+      {
+        "zh": "工作站将围绕氢冶金、低碳电弧炉冶炼、二氧化碳资源化利用和高端特种钢材研发开展校企联合攻关，并推进人才联合培养。",
+        "en": "USTB and HBIS will collaborate on hydrogen metallurgy, low-carbon electric arc furnace steelmaking, carbon dioxide utilization and advanced specialty steels, as well as joint training."
+      }
+    ],
+    "links": [
+      {
+        "url": "https://research.ustb.edu.cn/xwdt/036d18195a034cbd8ccf284cd45b0820.htm",
+        "label": {
+          "zh": "北京科技大学科研院报道",
+          "en": "USTB report"
+        }
+      },
+      {
+        "url": "http://css.hebei.gov.cn/2026-11/23/content_9583998.htm",
+        "label": {
+          "zh": "河北省政府网站相关链接",
+          "en": "Hebei government link"
+        }
+      },
+      {
+        "url": "http://m.article.reader.club/ycbnews/1127/257505.shtml",
+        "label": {
+          "zh": "相关媒体链接",
+          "en": "Related media link"
+        }
+      }
+    ],
+    "image": "news/assets/hbis-workstation.jpg",
+    "imageAlt": {
+      "zh": "朱荣院士河北省（河钢）工作站成立大会现场",
+      "en": "Inauguration of the Academician Rong Zhu Hebei (HBIS) Workstation"
+    },
+    "caption": {
+      "zh": "工作站成立大会现场。图片来源：所提供的报道 PDF。",
+      "en": "Workstation inauguration. Photo from the supplied report."
+    },
+    "gallery": [
+      {
+        "image": "news/assets/hbis-workstation-visit.jpg",
+        "caption": {
+          "zh": "与会人员现场调研。图片来源：所提供的报道 PDF。",
+          "en": "Attendees during a site visit. Photo from the supplied report."
+        }
+      }
+    ]
+  },
+  {
+    "id": "da-xiansheng",
+    "date": "2026-12-01",
+    "kind": {
+      "zh": "视频专题",
+      "en": "Video feature"
+    },
+    "title": {
+      "zh": "《大先生》｜走近朱荣院士",
+      "en": "Da Xiansheng | In conversation with Academician Rong Zhu"
+    },
+    "summary": {
+      "zh": "废钢如何炼成高品质钢材？跟随北京卫视科学文化节目《大先生》，从朱荣院士的研究出发，了解钢铁冶金如何迈向低碳。",
+      "en": "How can scrap become high-quality steel? This feature introduces Academician Rong Zhu’s research on low-carbon steelmaking alongside Beijing Satellite TV’s science programme."
+    },
+    "paragraphs": [
+      {
+        "zh": "朱荣院士长期从事炼钢与喷射冶金研究。他带领团队开发的电弧炉复合吹炼技术已在钢铁企业实现产业化应用。以废钢为主要原料的电炉短流程，是理解钢铁行业如何降低碳排放的一条技术路径。",
+        "en": "Rong Zhu has long worked on steelmaking and jet metallurgy. His team’s combined blowing technology for electric arc furnaces has been adopted by steel producers. Short-route electric arc furnace steelmaking based on scrap offers one way to understand how the industry can reduce emissions."
+      }
+    ],
+    "links": [
+      {
+        "url": "https://weixin.qq.com/sph/A4aiIImb59",
+        "label": {
+          "zh": "在微信视频号观看预告",
+          "en": "Watch the trailer on WeChat Channels"
+        }
+      },
+      {
+        "url": "https://haokan.baidu.com/v?pd=wisenatural&vid=9828726172635155313",
+        "label": {
+          "zh": "好看视频观看入口",
+          "en": "Watch on Haokan Video"
+        }
+      },
+      {
+        "url": "https://mp.weixin.qq.com/s/jOvSVZ607YgBD6D2lbAltA",
+        "label": {
+          "zh": "微信公众号报道",
+          "en": "WeChat article"
+        }
+      },
+      {
+        "url": "https://news.ustb.edu.cn/info/1241/75290.htm",
+        "label": {
+          "zh": "延伸阅读｜为钢铁冶金行业降碳赋能",
+          "en": "Further reading: Lowering emissions in steelmaking"
+        }
+      }
+    ],
+    "image": "assets/zhu-rong.jpg",
+    "imageAlt": {
+      "zh": "朱荣院士肖像",
+      "en": "Portrait of Academician Rong Zhu"
+    }
+  }
+]

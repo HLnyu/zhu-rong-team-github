@@ -51,7 +51,7 @@ function archiveRecordList(records, renderRecord) {
 }
 
 function archivePaperItem(paper) {
-  return `<a href="${academicPaperLink(paper)}">${copy(paper.title)}</a><span>${escapeHtml(paper.journal)}${paper.year ? ` · ${paper.year}` : ''}</span>`;
+  return `<a href="${academicPaperLink(paper)}">${copy(paper.title)}</a><span>${[escapeHtml(paper.journal),paper.year].filter(Boolean).join(' · ')}</span>`;
 }
 
 function archiveSupervisorNames(person) {
@@ -72,8 +72,8 @@ function archiveTree() {
       }
     }
     const cohortLabel = id === 'students' ? t('入学','enrolled') : t('毕业或离队','graduated or left');
-    const branches = cohorts.size ? [...cohorts].sort(([a],[b]) => b.localeCompare(a)).map(([year,people]) =>
-      `<li><details><summary>${year ? `${year} · ${cohortLabel}` : t('年份待补录','Year pending')} <span>${people.length}</span></summary><ul>${memberLinks(people)}</ul></details></li>`).join('') : memberLinks(members);
+    const branches = cohorts.size ? [...cohorts].sort(([a],[b]) => b.localeCompare(a)).map(([year,people]) => year ?
+      `<li><details><summary>${year} · ${cohortLabel} <span>${people.length}</span></summary><ul>${memberLinks(people)}</ul></details></li>` : memberLinks(people)).join('') : memberLinks(members);
     return `<li><details ${id === 'people' ? 'open' : ''}><summary>${t(zh,en)} <span>${members.length}</span></summary><p><a href="${id}.html">${t('查看名录','Open directory')}</a></p><ul>${branches}</ul></details></li>`;
   }).join('')}</ul></div>`;
 }
@@ -90,8 +90,8 @@ function archiveNetwork(person) {
   })).filter(branch => branch.papers.length || branch.patents.length)
     .sort((a,b) => b.papers.length + b.patents.length - a.papers.length - a.patents.length);
   return `<div class="academic-tree"><strong>${academicPersonLink(person)}</strong><ul>
-    <li><details open><summary>${t('指导关系','Supervision')}</summary><div class="academic-tree-content">${supervision.length ? supervision.map(academicPersonLink).join(' · ') : t('现有资料暂未记录可关联的指导关系。','No linked supervision records are available yet.')}</div></details></li>
-    <li><details open><summary>${t('共同成果','Joint work')} <span>${branches.length}</span></summary>${branches.length ? `<ul>${branches.map(branch => `<li><details><summary>${copy(branch.other.name)} <span>${branch.papers.length} ${t('篇论文','papers')} · ${branch.patents.length} ${t('项专利','patents')}</span></summary><div class="academic-tree-content">${academicPersonLink(branch.other)}${archiveRecordList(branch.papers,archivePaperItem)}${archiveRecordList(branch.patents,archivePatentLink)}</div></details></li>`).join('')}</ul>` : `<p class="academic-tree-content">${t('现有资料暂未关联共同成果。','No joint work is linked in the current records.')}</p>`}</details></li>
+${supervision.length ? `    <li><details open><summary>${t('指导关系','Supervision')}</summary><div class="academic-tree-content">${supervision.map(academicPersonLink).join(' · ')}</div></details></li>` : ''}
+    <li><details open><summary>${t('共同成果','Joint work')} <span>${branches.length}</span></summary>${branches.length ? `<ul>${branches.map(branch => `<li><details><summary>${copy(branch.other.name)} <span>${branch.papers.length} ${t('篇论文','papers')} · ${branch.patents.length} ${t('项专利','patents')}</span></summary><div class="academic-tree-content">${academicPersonLink(branch.other)}${archiveRecordList(branch.papers,archivePaperItem)}${archiveRecordList(branch.patents,archivePatentLink)}</div></details></li>`).join('')}</ul>` : ''}</details></li>
   </ul></div>`;
 }
 
@@ -99,13 +99,14 @@ function archiveProfileRecords(person) {
   const papers = allPublications().filter(paper => paper.personIds.includes(person.id)).sort((a,b) => (b.year || 0) - (a.year || 0));
   const patents = archivePatents().filter(patent => patent.personIds.includes(person.id));
   const tabs = [
-    ['author-papers', `${t('论文','Publications')} · ${papers.length}`, papers.length ? publicationYearGroups(papers,timelinePaper) : `<p>${t('成果待补录。','Publication records are pending.')}</p>`],
+    ['author-papers', `${t('论文','Publications')} · ${papers.length}`, publicationYearGroups(papers,timelinePaper)],
     ['fingerprint', 'Fingerprint', authorFingerprint(person,papers)],
     ['network', 'Network', authorNetwork(person,papers)]
-  ];
+  ].filter(([, , body]) => body);
+  if (!tabs.length && !patents.length) return '';
   return `<section class="academic-profile-records author-academic-records" id="academic-records"><h2>${t('学术成果','Research outputs')}</h2>
-    <div class="author-section-links" role="tablist" aria-label="${t('学术成果','Research outputs')}">${tabs.map(([id,label],index) => `<button type="button" role="tab" id="tab-${id}" aria-controls="${id}" aria-selected="${index===0}" tabindex="${index===0 ? 0 : -1}">${label}</button>`).join('')}</div>
-    <div class="author-tab-content">${tabs.map(([id,,body],index) => `<section class="author-tab-panel" role="tabpanel" id="${id}" aria-labelledby="tab-${id}" tabindex="0" ${index ? 'hidden' : ''}>${body}</section>`).join('')}</div>
+    ${tabs.length ? `<div class="author-section-links" role="tablist" aria-label="${t('学术成果','Research outputs')}">${tabs.map(([id,label],index) => `<button type="button" role="tab" id="tab-${id}" aria-controls="${id}" aria-selected="${index===0}" tabindex="${index===0 ? 0 : -1}">${label}</button>`).join('')}</div>
+    <div class="author-tab-content">${tabs.map(([id,,body],index) => `<section class="author-tab-panel" role="tabpanel" id="${id}" aria-labelledby="tab-${id}" tabindex="0" ${index ? 'hidden' : ''}>${body}</section>`).join('')}</div>` : ''}
     ${patents.length ? `<details class="author-panel"><summary>${t('专利','Patents')} · ${patents.length}</summary>${archiveRecordList(patents,archivePatentLink)}</details>` : ''}</section>`;
 }
 
@@ -148,6 +149,7 @@ function renderResearchTimeline(group) {
     if (!years.has(paper.year)) years.set(paper.year, []);
     years.get(paper.year).push(paper);
   }
+  if (!years.size) return '';
   return `<section class="academic-timeline" id="development"><h2>${t('研究发展时间轴','Research timeline')}</h2>
     <ol class="research-wave">${[...years].sort(([a],[b]) => a-b).map(([year,papers]) => `
       <li class="research-wave-year"><div class="research-wave-entry"><time datetime="${year}">${year}</time>
@@ -172,7 +174,7 @@ function renderArchive() {
       ${person ? `<p>${academicPersonLink(person)} · <a href="archive.html?view=patents">${t('查看全部专利','Show all patents')}</a></p>` : ''}
       <label class="academic-control">${t('检索专利','Search patents')}<input id="archive-patent-search" type="search" placeholder="${t('专利号、标题或姓名','Number, title or name')}"></label>
       <p id="archive-patent-count" aria-live="polite"></p>
-      ${patents.map(patent => `<article class="academic-patent" id="${escapeHtml(patent.number)}" data-patent><p class="academic-range">${escapeHtml(patent.number)} · ${escapeHtml(patent.date || t('日期待核验','Date pending'))}</p><h3>${lang === 'zh' ? escapeHtml(patent.title) : copy(patent.entry)}</h3><p>${copy(patent.entry)}</p>
+      ${patents.map(patent => `<article class="academic-patent" id="${escapeHtml(patent.number)}" data-patent><p class="academic-range">${escapeHtml(patent.number)}${patent.date ? ' · ' + escapeHtml(patent.date) : ''}</p><h3>${lang === 'zh' ? escapeHtml(patent.title) : copy(patent.entry)}</h3><p>${copy(patent.entry)}</p>
       <p>${t('资料关联成员','Members linked in the source')} · ${academicLinks(patent.personIds)}</p><div class="academic-links">${archiveTopicLinks(patent.categories)}</div></article>`).join('')}`;
   } else if (view === 'network') {
     body = `<h2>Network</h2><p style="font-size:12px;color:#62747d"><a href="network-analysis.html" target="_blank" rel="noopener">全屏查看</a></p><iframe title="Network · 论文与专利合作网络" src="network-analysis.html" style="width:100%;height:1600px;border:0" loading="lazy"></iframe>`;

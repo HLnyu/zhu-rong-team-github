@@ -1,4 +1,3 @@
-// Generated from the website workbooks and verified publications.
 window.SITE_CMS = {
   "homeVideos": [],
   "archivePatents": [
@@ -722,8 +721,8 @@ window.SITE_CMS = {
           "url": "https://doi.org/10.1088/1742-6596/2890/1/012034"
         },
         {
-          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
-          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
           "url": "https://doi.org/10.1002/srin.202300457"
         },
         {
@@ -747,8 +746,8 @@ window.SITE_CMS = {
           "url": "https://doi.org/10.1007/s12613-015-1054-6"
         },
         {
-          "zh": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    \u003csub>2\u003c/sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
-          "en": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    \u003csub>2\u003c/sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
+          "zh": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    <sub>2</sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
+          "en": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    <sub>2</sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
           "url": "https://doi.org/10.1080/03019233.2021.1972738"
         },
         {
@@ -972,8 +971,8 @@ window.SITE_CMS = {
           "url": "https://scholar.google.com/scholar?q=%22%E7%82%BC%E9%92%A2%E8%BF%87%E7%A8%8B%E6%B0%94-%E5%9B%BA%E6%B7%B7%E5%90%88%E5%96%B7%E5%B0%84%E5%8A%A8%E5%8A%9B%E5%AD%A6%E7%89%B9%E6%80%A7%E7%A0%94%E7%A9%B6%22"
         },
         {
-          "zh": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 中文期刊(待补刊名), 2021.",
-          "en": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 中文期刊(待补刊名), 2021.",
+          "zh": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 2021.",
+          "en": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 2021.",
           "url": "https://scholar.google.com/scholar?q=%22%E7%94%B5%E5%BC%A7%E7%82%89%E7%82%BC%E9%92%A2%E6%99%BA%E8%83%BD%E5%8C%96%E6%8A%80%E6%9C%AF%E7%9A%84%E5%8F%91%E5%B1%95%22"
         },
         {
@@ -1157,8 +1156,8 @@ window.SITE_CMS = {
           "url": "https://scholar.google.com/scholar?q=%22Effect%20of%20shrouding%20CH4%20flow%20rate%20on%20flow%20field%20and%20stirring%20ability%20of%20coherent%20jet%20in%20steelmaking%20process%22"
         },
         {
-          "zh": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 英文期刊(待补刊名), 2014.",
-          "en": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 英文期刊(待补刊名), 2014.",
+          "zh": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 2014.",
+          "en": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 2014.",
           "url": "https://scholar.google.com/scholar?q=%22Study%20on%20Indirect%20Measuring%20Technology%20of%20EAF%20Steelmaking%20Decarburization%20Rate%20by%20Off-gas%20Analysis%20Technique%22"
         },
         {
@@ -1476,8 +1475,8 @@ window.SITE_CMS = {
           "url": "https://doi.org/10.1016/j.jenvman.2025.125934"
         },
         {
-          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
-          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
           "url": "https://doi.org/10.1002/srin.202300457"
         },
         {
@@ -1676,8 +1675,8 @@ window.SITE_CMS = {
           "url": "https://scholar.google.com/scholar?q=%22Effect%20of%20Side-blowing%20Arrangement%20on%20Flow%20Field%20and%20Vanadium%20Extraction%20Rate%20in%20Converter%20Steelmaking%20Process%22"
         },
         {
-          "zh": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 英文期刊(待补刊名), 2014.",
-          "en": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 英文期刊(待补刊名), 2014.",
+          "zh": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 2014.",
+          "en": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 2014.",
           "url": "https://scholar.google.com/scholar?q=%22Study%20on%20Indirect%20Measuring%20Technology%20of%20EAF%20Steelmaking%20Decarburization%20Rate%20by%20Off-gas%20Analysis%20Technique%22"
         },
         {
@@ -1985,8 +1984,8 @@ window.SITE_CMS = {
           "url": "https://doi.org/10.1007/978-3-030-36830-2_10"
         },
         {
-          "zh": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    \u003csub>2\u003c/sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
-          "en": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    \u003csub>2\u003c/sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
+          "zh": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    <sub>2</sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
+          "en": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    <sub>2</sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
           "url": "https://doi.org/10.1080/03019233.2021.1972738"
         },
         {
@@ -1995,8 +1994,8 @@ window.SITE_CMS = {
           "url": "https://doi.org/10.1007/s11663-018-1417-2"
         },
         {
-          "zh": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO\u003csub>2\u003c/sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
-          "en": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO\u003csub>2\u003c/sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
+          "zh": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO<sub>2</sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
+          "en": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO<sub>2</sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
           "url": "https://doi.org/10.1021/acs.accounts.5c00348"
         },
         {
@@ -2155,8 +2154,8 @@ window.SITE_CMS = {
           "url": "https://scholar.google.com/scholar?q=%22%E7%82%BC%E9%92%A2%E8%BF%87%E7%A8%8B%E6%B0%94-%E5%9B%BA%E6%B7%B7%E5%90%88%E5%96%B7%E5%B0%84%E5%8A%A8%E5%8A%9B%E5%AD%A6%E7%89%B9%E6%80%A7%E7%A0%94%E7%A9%B6%22"
         },
         {
-          "zh": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 中文期刊(待补刊名), 2021.",
-          "en": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 中文期刊(待补刊名), 2021.",
+          "zh": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 2021.",
+          "en": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 2021.",
           "url": "https://scholar.google.com/scholar?q=%22%E7%94%B5%E5%BC%A7%E7%82%89%E7%82%BC%E9%92%A2%E6%99%BA%E8%83%BD%E5%8C%96%E6%8A%80%E6%9C%AF%E7%9A%84%E5%8F%91%E5%B1%95%22"
         },
         {
@@ -2527,8 +2526,8 @@ window.SITE_CMS = {
           "url": "https://doi.org/10.1088/1742-6596/3202/1/012017"
         },
         {
-          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
-          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
           "url": "https://doi.org/10.1002/srin.202300457"
         },
         {
@@ -3314,8 +3313,8 @@ window.SITE_CMS = {
           "url": "https://doi.org/10.1007/s11663-018-1375-8"
         },
         {
-          "zh": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 中文期刊(待补刊名), 2021.",
-          "en": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 中文期刊(待补刊名), 2021.",
+          "zh": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 2021.",
+          "en": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 2021.",
           "url": "https://scholar.google.com/scholar?q=%22%E7%94%B5%E5%BC%A7%E7%82%89%E7%82%BC%E9%92%A2%E6%99%BA%E8%83%BD%E5%8C%96%E6%8A%80%E6%9C%AF%E7%9A%84%E5%8F%91%E5%B1%95%22"
         },
         {
@@ -6586,8 +6585,8 @@ window.SITE_CMS = {
       "graduationYear": "",
       "papers": [
         {
-          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
-          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
           "url": "https://doi.org/10.1002/srin.202300457"
         }
       ],
@@ -8053,8 +8052,8 @@ window.SITE_CMS = {
       "graduationYear": "",
       "papers": [
         {
-          "zh": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    \u003csub>2\u003c/sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
-          "en": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    \u003csub>2\u003c/sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
+          "zh": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    <sub>2</sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
+          "en": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    <sub>2</sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
           "url": "https://doi.org/10.1080/03019233.2021.1972738"
         },
         {
@@ -8280,8 +8279,8 @@ window.SITE_CMS = {
           "url": "https://doi.org/10.1007/s11663-018-1417-2"
         },
         {
-          "zh": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO\u003csub>2\u003c/sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
-          "en": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO\u003csub>2\u003c/sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
+          "zh": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO<sub>2</sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
+          "en": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO<sub>2</sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
           "url": "https://doi.org/10.1021/acs.accounts.5c00348"
         },
         {
@@ -8563,8 +8562,8 @@ window.SITE_CMS = {
       "graduationYear": "",
       "papers": [
         {
-          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
-          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "zh": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+          "en": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
           "url": "https://doi.org/10.1002/srin.202300457"
         }
       ],
@@ -10679,6 +10678,134 @@ window.SITE_CMS = {
       ],
       "screenshot": "assets/news-gold-award-source.jpg",
       "_order": 20
+    },
+    {
+      "id": "hbis-workstation",
+      "date": "2026-11-19",
+      "kind": {
+        "zh": "团队动态",
+        "en": "Team news"
+      },
+      "title": {
+        "zh": "朱荣院士河北省（河钢）工作站揭牌成立",
+        "en": "Academician Rong Zhu’s Hebei (HBIS) Workstation inaugurated"
+      },
+      "summary": {
+        "zh": "11月17日，朱荣院士河北省（河钢）工作站在河钢集团张宣科技揭牌。工作站将推进钢铁绿色低碳技术联合攻关与工程化应用。",
+        "en": "The workstation was inaugurated at HBIS Zhangxuan Technology on November 17 to advance joint research and industrial applications in low-carbon steelmaking."
+      },
+      "source": {
+        "zh": "北京科技大学科研院",
+        "en": "USTB Office of Scientific Research"
+      },
+      "paragraphs": [
+        {
+          "zh": "北京科技大学校长吕昭平、中国工程院院士朱荣、河钢集团党委书记兼董事长刘键等出席成立大会。揭牌前，吕昭平一行调研了张宣科技氢冶金示范项目，并参观了工作站实验室。",
+          "en": "USTB President Zhaoping Lü, Academician Rong Zhu and HBIS Chairman Jian Liu attended the inauguration. Before the ceremony, the USTB delegation visited the hydrogen metallurgy demonstration project and workstation laboratory."
+        },
+        {
+          "zh": "工作站将围绕氢冶金、低碳电弧炉冶炼、二氧化碳资源化利用和高端特种钢材研发开展校企联合攻关，并推进人才联合培养。",
+          "en": "USTB and HBIS will collaborate on hydrogen metallurgy, low-carbon electric arc furnace steelmaking, carbon dioxide utilization and advanced specialty steels, as well as joint training."
+        }
+      ],
+      "links": [
+        {
+          "url": "https://research.ustb.edu.cn/xwdt/036d18195a034cbd8ccf284cd45b0820.htm",
+          "label": {
+            "zh": "北京科技大学科研院报道",
+            "en": "USTB report"
+          }
+        },
+        {
+          "url": "http://css.hebei.gov.cn/2026-11/23/content_9583998.htm",
+          "label": {
+            "zh": "河北省政府网站相关链接",
+            "en": "Hebei government link"
+          }
+        },
+        {
+          "url": "http://m.article.reader.club/ycbnews/1127/257505.shtml",
+          "label": {
+            "zh": "相关媒体链接",
+            "en": "Related media link"
+          }
+        }
+      ],
+      "image": "news/assets/hbis-workstation.jpg",
+      "imageAlt": {
+        "zh": "朱荣院士河北省（河钢）工作站成立大会现场",
+        "en": "Inauguration of the Academician Rong Zhu Hebei (HBIS) Workstation"
+      },
+      "caption": {
+        "zh": "工作站成立大会现场。图片来源：所提供的报道 PDF。",
+        "en": "Workstation inauguration. Photo from the supplied report."
+      },
+      "gallery": [
+        {
+          "image": "news/assets/hbis-workstation-visit.jpg",
+          "caption": {
+            "zh": "与会人员现场调研。图片来源：所提供的报道 PDF。",
+            "en": "Attendees during a site visit. Photo from the supplied report."
+          }
+        }
+      ]
+    },
+    {
+      "id": "da-xiansheng",
+      "date": "2026-12-01",
+      "kind": {
+        "zh": "视频专题",
+        "en": "Video feature"
+      },
+      "title": {
+        "zh": "《大先生》｜走近朱荣院士",
+        "en": "Da Xiansheng | In conversation with Academician Rong Zhu"
+      },
+      "summary": {
+        "zh": "废钢如何炼成高品质钢材？跟随北京卫视科学文化节目《大先生》，从朱荣院士的研究出发，了解钢铁冶金如何迈向低碳。",
+        "en": "How can scrap become high-quality steel? This feature introduces Academician Rong Zhu’s research on low-carbon steelmaking alongside Beijing Satellite TV’s science programme."
+      },
+      "paragraphs": [
+        {
+          "zh": "朱荣院士长期从事炼钢与喷射冶金研究。他带领团队开发的电弧炉复合吹炼技术已在钢铁企业实现产业化应用。以废钢为主要原料的电炉短流程，是理解钢铁行业如何降低碳排放的一条技术路径。",
+          "en": "Rong Zhu has long worked on steelmaking and jet metallurgy. His team’s combined blowing technology for electric arc furnaces has been adopted by steel producers. Short-route electric arc furnace steelmaking based on scrap offers one way to understand how the industry can reduce emissions."
+        }
+      ],
+      "links": [
+        {
+          "url": "https://weixin.qq.com/sph/A4aiIImb59",
+          "label": {
+            "zh": "在微信视频号观看预告",
+            "en": "Watch the trailer on WeChat Channels"
+          }
+        },
+        {
+          "url": "https://haokan.baidu.com/v?pd=wisenatural&vid=9828726172635155313",
+          "label": {
+            "zh": "好看视频观看入口",
+            "en": "Watch on Haokan Video"
+          }
+        },
+        {
+          "url": "https://mp.weixin.qq.com/s/jOvSVZ607YgBD6D2lbAltA",
+          "label": {
+            "zh": "微信公众号报道",
+            "en": "WeChat article"
+          }
+        },
+        {
+          "url": "https://news.ustb.edu.cn/info/1241/75290.htm",
+          "label": {
+            "zh": "延伸阅读｜为钢铁冶金行业降碳赋能",
+            "en": "Further reading: Lowering emissions in steelmaking"
+          }
+        }
+      ],
+      "image": "assets/zhu-rong.jpg",
+      "imageAlt": {
+        "zh": "朱荣院士肖像",
+        "en": "Portrait of Academician Rong Zhu"
+      }
     }
   ],
   "results": [
@@ -10711,8 +10838,8 @@ window.SITE_CMS = {
       },
       "image": "",
       "metric": {
-        "zh": "钢水氮含量 \u003c45 ppm",
-        "en": "Steel nitrogen \u003c45 ppm"
+        "zh": "钢水氮含量 <45 ppm",
+        "en": "Steel nitrogen <45 ppm"
       },
       "_order": 20
     },
@@ -13935,13 +14062,13 @@ window.SITE_CMS = {
       "id": "paper-xlsx-59b735e5b2edf9b1",
       "year": 2023,
       "title": {
-        "zh": "High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking",
-        "en": "High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking"
+        "zh": "High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking",
+        "en": "High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking"
       },
       "authors": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu",
       "journal": "steel research international",
       "doi": "10.1002/srin.202300457",
-      "citation": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O\u003csub>2\u003c/sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
+      "citation": "Chunyang Wang; Kai Dong; Zhitao Xue; Changliang Zhao; Shunkuan Guan; Guohui Ding; Chao Feng; Rong Zhu. High‐Efficiency Dephosphorization by Bottom‐Blown O<sub>2</sub>‐CaO Process for Semi‐Steelmaking. steel research international, 2023. DOI: 10.1002/srin.202300457",
       "personIds": [
         "zhu",
         "dong",
@@ -14145,13 +14272,13 @@ window.SITE_CMS = {
       "id": "paper-xlsx-d0cad6af87d60d6e",
       "year": 2021,
       "title": {
-        "zh": "Reaction mechanism of CO/CO\n                    \u003csub>2\u003c/sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process",
-        "en": "Reaction mechanism of CO/CO\n                    \u003csub>2\u003c/sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process"
+        "zh": "Reaction mechanism of CO/CO\n                    <sub>2</sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process",
+        "en": "Reaction mechanism of CO/CO\n                    <sub>2</sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process"
       },
       "authors": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei",
       "journal": "Ironmaking &amp; Steelmaking",
       "doi": "10.1080/03019233.2021.1972738",
-      "citation": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    \u003csub>2\u003c/sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
+      "citation": "Wenhe Wu; Rong Zhu; Hongyang Wang; Chunyang Wang; Guangsheng Wei. Reaction mechanism of CO/CO\n                    <sub>2</sub>\n                    with low-carbon aluminium-killed molten steel during the ladle furnace (LF) refining process. Ironmaking &amp; Steelmaking, 2021. DOI: 10.1080/03019233.2021.1972738",
       "personIds": [
         "zhu",
         "wei",
@@ -14226,13 +14353,13 @@ window.SITE_CMS = {
       "id": "paper-xlsx-5ec02142d8d4fe9d",
       "year": 2025,
       "title": {
-        "zh": "Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO\u003csub>2\u003c/sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production",
-        "en": "Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO\u003csub>2\u003c/sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production"
+        "zh": "Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO<sub>2</sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production",
+        "en": "Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO<sub>2</sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production"
       },
       "authors": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han",
       "journal": "Accounts of Chemical Research",
       "doi": "10.1021/acs.accounts.5c00348",
-      "citation": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO\u003csub>2\u003c/sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
+      "citation": "Qiannan Li; Guangsheng Wei; Jian Qi; Kun Zhao; Baochen Han. Multi-Catalytic-Field Assisted Conversion of Low-Concentration CO<sub>2</sub> in Steel Byproduct Gas for Synergistic Steel-Chemical Production. Accounts of Chemical Research, 2025. DOI: 10.1021/acs.accounts.5c00348",
       "personIds": [
         "wei",
         "alumni-024"
@@ -16471,9 +16598,9 @@ window.SITE_CMS = {
         "en": "电弧炉炼钢智能化技术的发展"
       },
       "authors": "朱荣; 魏光升; 刘润藻",
-      "journal": "中文期刊(待补刊名)",
+      "journal": "",
       "doi": "",
-      "citation": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 中文期刊(待补刊名), 2021.",
+      "citation": "朱荣; 魏光升; 刘润藻. 电弧炉炼钢智能化技术的发展. 2021.",
       "personIds": [
         "zhu",
         "wei",
@@ -18106,9 +18233,9 @@ window.SITE_CMS = {
         "en": "Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique"
       },
       "authors": "董凯; 刘文娟; 朱荣",
-      "journal": "英文期刊(待补刊名)",
+      "journal": "",
       "doi": "",
-      "citation": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 英文期刊(待补刊名), 2014.",
+      "citation": "董凯; 刘文娟; 朱荣. Study on Indirect Measuring Technology of EAF Steelmaking Decarburization Rate by Off-gas Analysis Technique. 2014.",
       "personIds": [
         "zhu",
         "dong"

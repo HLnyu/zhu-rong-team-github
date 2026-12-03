@@ -90,8 +90,11 @@ function importWorkbook(file=DEFAULT_FILE,out=path.join(ROOT,'dist')){
   if(cover&&(!/^assets\/[a-z0-9/_-]+\.(png|jpe?g|webp|gif|svg)$/i.test(cover)||!fs.existsSync(path.join(out,cover))))invalid();
   paperIds.add(paper.id);
   if(paper.doi)dois.add(paper.doi.toLowerCase());
-  return {id:paper.id,year:paper.year,title:{zh:paper.title.zh,en:paper.title.en},authors:paper.authors,journal:paper.journal,
-   doi:paper.doi||'',citation:paper.citation,personIds:paper.personIds.filter(id=>lookup.has(id)),categories:paper.categories,
+  const missingJournal = /^(?:中文|英文)期刊\(待补刊名\)$/.test(paper.journal);
+  const journal = missingJournal ? '' : paper.journal;
+  const citation = missingJournal ? paper.citation.replace(paper.journal + ', ', '') : paper.citation;
+  return {id:paper.id,year:paper.year,title:{zh:paper.title.zh,en:paper.title.en},authors:paper.authors,journal,
+   doi:paper.doi||'',citation,personIds:paper.personIds.filter(id=>lookup.has(id)),categories:paper.categories,
    featured:paper.featured===true,cover,url:paper.url||'',userConfirmed:paper.userConfirmed===true,abstract:{zh:paper.abstract?.zh||'',en:paper.abstract?.en||''},_order:index+1};
  }).filter(paper=>paper.personIds.length||paper.userConfirmed);
  for(const paper of publications)paper.scholarUrl='https://scholar.google.com/scholar?q='+encodeURIComponent('"'+paper.title.en+'"');
